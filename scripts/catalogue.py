@@ -46,8 +46,12 @@ def render(entries):
                         for lang in ("zh", "en")]
             label = ("OEIS " if r["problem"].startswith("A") else "") + r["problem"]
             sources = f"[{label}]({r['source']}) · [提交版本 / Snapshot]({r['archive']})"
+            if fork_pr := r.get("left_fork_pr"):
+                sources += f" · [个人 Left 分叉 PR / Left fork PR]({fork_pr})"
             if submission := r.get("upstream_submission"):
                 sources += f" · [上游 PR / Upstream PR]({submission['pr']})"
+            if related := r.get("related_research_submission"):
+                sources += f" · [相关研究 PR / Related research PR]({related['pr']})"
             lines.append(f"| {title}<br>{scope} | {editions[0]} | {editions[1]} | "
                          f"[.lean](lean/Proofs/{module}.lean) | {sources} |")
         lines.append("")

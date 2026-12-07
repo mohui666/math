@@ -16,6 +16,8 @@
 
 蛇从角点连出第一条边，可以保证终局至少有 38 条边。猎人从全部 84 种开局都能把终局限制在 38 条边以内。两份策略证书分别由 Lean 和 C++ 程序逐步复核。[中文证明](preprints/zh/A394517Seven.pdf) · [证书与复核命令](computations/A394517) · [OEIS A394517](https://oeis.org/A394517)
 
+7×7 的证书已归档到个人 Left 分叉。Left to Solve 官方登记的同名题要求证明 6×6 的值为 31。[个人 Left 归档](https://github.com/mohui666/open-math-agents/tree/b5af328cbc4ae5a3d8365ac28c47c7aad99ba74a/research/oeis-a394517) · [官方 6×6 题面](https://lefttosolve.com/p/mo-244949)
+
 ### 随机子图中的桥
 
 对每条边独立保留一半，两个指定顶点之间的桥数期望可以超过顶点数立方根的任意常数倍。反例反复替换一个 108 个顶点、213 条边的图。两套独立的精确计数程序给出基础图的连通概率和导数，Lean 从这两个计数推出反例。[中文证明](preprints/zh/BridgeCubeRoot.pdf) · [原题](https://mathoverflow.net/questions/356093)
