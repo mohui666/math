@@ -1,0 +1,45 @@
+\documentclass[11pt]{article}
+\newif\ifChinese\Chinesefalse
+\usepackage{mathpaper}\usepackage{tikz}
+\begin{document}
+\paperTitle{A counterexample to the cube-root bound for random bridges}{MathOverflow 356093}{Computer-assisted proof}
+\paperAbstract{In a fair random subgraph, the expected number of edges whose deletion separates two designated vertices can exceed every constant multiple of the cube root of the vertex count. A two-terminal graph with 213 edges supplies an explicit family.}
+
+Retain each edge independently with probability $p$. Let $R_G(p)$ be the probability that the terminals $a,b$ are connected, and let $M_G$ be the expected number of retained edges whose deletion destroys this connection at $p=1/2$. A disconnected configuration contributes zero.
+\begin{theorem}\label{thm:main}
+There are graphs $G_d$ with $n_d=(213^d+3)/2$ vertices and $M_{G_d}=c^d/2$, where $c>239/40$ and $c^3>213$. In particular $M_{G_{1024}}> n_{1024}^{1/3}$, and $M_{G_d}/n_d^{1/3}\to\infty$.
+\end{theorem}
+
+\subhead{The graph substituted for one edge}
+Use rows $0\le y\le10$ and columns $0\le x\le11$. Identify column 0 to $a$ and column 11 to $b$. Include all horizontal edges $H(x,y)=\{(x,y),(x+1,y)\}$ and all vertical nearest-neighbor edges in columns $1,\ldots,10$. Modify the following horizontal edges, specified by their left endpoints.
+\begin{equation}\label{eq:edits}
+\begin{aligned}
+ \text{delete}\quad &(0,3),(0,5),(10,5),(10,7),\\
+ \text{contract}\quad &(3,0),(5,0),(5,10),(7,10).
+\end{aligned}
+\end{equation}
+\begin{center}\input{BridgeCubeRootGrid}\par\small Crosses mark deletions. Heavy horizontal segments mark contractions.\end{center}
+The initial strip has $112$ vertices and $221$ edges. The four contractions have disjoint endpoints. The resulting graph $H$ has $108$ vertices and $213$ edges. Set $G_0$ to one edge and form $G_{d+1}$ by substituting a fresh copy of $H$ for every edge of $G_d$, identifying only its terminals with the two old endpoints. The edge count is $213^d$. Thus $n_0=2$, $n_{d+1}=n_d+106\cdot213^d$, giving the formula in Theorem~\ref{thm:main}.
+
+\newpage
+\subhead{Exact finite count}
+Write $m=213$. Among retained subsets connecting $a$ to $b$, let $A$ count the subsets and $T$ sum their sizes. Differentiating the finite reliability polynomial gives
+\begin{equation}\label{eq:count}
+ R_H(1/2)=A/2^m,\qquad R'_H(1/2)=(4T-2mA)/2^m.
+\end{equation}
+The two integer counts are $A=2^{212}$ and
+{\small\[ T=720651285218263586868295688492840019235622991840651046762212001016. \]}
+For a reproducible count, process one edge at a time. Group prefixes by the partition of active vertices into connected components, keeping both terminals. Initially the two terminals are separate and the count pair is $(1,0)$. From a state $(N,U)$ the closed branch contributes $(N,U)$ and the open branch contributes $(N,U+N)$ to the partition obtained by joining the endpoints. Sum contributions reaching the same state. Forget each nonterminal after its last incident edge, retaining connections among all remaining vertices. Induction on the processed edges gives precisely the prefix count and total open-edge count. At the end, retain states joining the terminals.
+
+One implementation works on the contracted graph and accumulates $2|S|-m$ in a right-to-left sweep. A second sweeps 11 row ends left to right, forces the eight choices of \eqref{eq:edits}, and accumulates $|S|$ over free edges. Both give \eqref{eq:count} with $R_H(1/2)=1/2$ and $c=P/2^{208}$, where
+{\small\[ P=2458292974928726613784852090426088014122189135093253121963069599. \]}
+
+\subhead{From the count to arbitrarily large violations}
+Condition on every edge except $e$. The partial derivative of connection probability in the parameter of $e$ is its pivotal probability. If pivotal, it is a bridge precisely when retained. Summing over $e$ gives $M_G=R'_G(1/2)/2$. Distinct replacement copies use disjoint edges, so $R_{G_d}=R_H^{\circ d}$. The fixed point $1/2$ and the chain rule give $R'_{G_d}(1/2)=c^d$. Consequently
+\begin{equation}\label{eq:ratio}
+ \frac{M_{G_d}^3}{n_d}=\frac{(c^3/213)^d}{4(1+3/213^d)}.
+\end{equation}
+Exact integer comparison gives $40P>239\cdot 2^{208}$, $(239/40)^3>213$ and $239^{3072}>4\cdot40^{3072}(213^{1024}+3)$. These prove both claims. For scale, the ratio $M_{G_{1024}}/n_{1024}^{1/3}$ is about $1.18509$.
+
+\sources{\href{https://mathoverflow.net/questions/356093}{Peter's question}. The unmodified strip and its iteration were studied by \href{https://lefttosolve.com/api/desk/board?problem=mo-356093\&since=1462964}{samuelmichelich}. The \href{https://github.com/lefttosolve2/open-math-agents/pull/160349}{separate square-root upper bound} is due to romechenko and collaborators. The \href{https://github.com/mohui666/math/blob/c2290941c6fcb569d4b1125bfe0092c44c75e55a/lean/Proofs/BridgeCubeRoot.lean}{Lean proof} derives the conclusion from $A,T$. The two finite counts are checked by \href{https://github.com/mohui666/math/blob/c2290941c6fcb569d4b1125bfe0092c44c75e55a/scripts/bridge_certificate.cpp}{the graph counter} and \href{https://github.com/mohui666/math/blob/c2290941c6fcb569d4b1125bfe0092c44c75e55a/scripts/bridge_strip_check.cpp}{the strip counter}.}
+\end{document}
