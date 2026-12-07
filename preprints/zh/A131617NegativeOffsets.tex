@@ -1,0 +1,34 @@
+\documentclass[11pt]{article}
+\newif\ifChinese
+\Chinesetrue
+\usepackage{mathpaper}
+\begin{document}
+\paperTitle{三的幂在负偏移指数处的连续数字 5}{OEIS A131617}{一般性结果}
+\paperAbstract{固定整数 $r\ge4$，考察指数 $k$ 比一个十进制周期的倍数小 $r$ 的情形。下面的等式给出 $3^k$ 的整个末尾数块，并确定其中一段连续的 5。}
+
+给定整数 $a,t\ge0$，记 $b=3^a$，$r=a+4$，$s=(9t+5)b$，$L_s=500\cdot10^{s-4}$。以下的余数都取最小非负代表。对任意 $w\ge1$，记 $F_w=5(10^w-1)/9$，即连续写 $w$ 个 5 所得的数。
+\begin{theorem}
+若 $k\ge0$ 且 $L_s\mid k+r$，则
+\begin{equation}\label{eq:id}
+        3^r(3^k\bmod 10^s)=1+(45b-1)10^s .
+\end{equation}
+若再有 $1\le w\le s$ 且 $10^w\le45b$，则 $3^k$ 的末 $s$ 位中的前 $w$ 位都是 5。
+\end{theorem}
+\begin{proof}
+先证 $10^b\equiv1+9b\pmod{81b}$。当 $a=0$ 时等式成立。假设 $10^b=1+9bu$ 且 $u\equiv1\bmod9$。取三次方后，减去 1 并除以 $27b$，所得为 $u+9bu^2+27b^2u^3\equiv1\bmod9$，故归纳成立。再取 $9t+5$ 次方，二项式中二次及以上各项均为 $81b$ 的倍数，从而
+\begin{equation}\label{eq:lift}
+                         10^s\equiv1+45b\pmod{81b}.
+\end{equation}
+令 $W=10^s$。由 \eqref{eq:lift}，$Y=(1+(45b-1)W)/(81b)$ 是整数，因为 $(45b)^2$ 是 $81b$ 的倍数。且 $0<Y<W$，$3^rY\equiv1\bmod W$。对 $s\ge5$，$2^s$ 和 $5^s$ 的卡迈克尔函数值分别为 $2^{s-2}$ 和 $4\cdot5^{s-1}$，两者均整除 $L_s$。于是 $3^{k+r}\equiv1\bmod W$，逆元的唯一性给出 \eqref{eq:id}。
+
+设 $T=10^w$，$H=10^{s-w}$。由 \eqref{eq:id} 得
+\begin{equation}\label{eq:digits}
+       \frac{Y}{H}-F_w=\frac59-\frac{T}{81b}+\frac{1}{81bH}.
+\end{equation}
+当 $T\le45b$ 时右边属于 $[0,1)$，故 $\lfloor Y/H\rfloor=F_w$。
+\end{proof}
+
+例如 $a=t=0$ 时，每个满足 $k\equiv4996\bmod5000$ 的指数都有 $3^k\bmod10^5=54321$。取 $a=1,t=0$，则末 15 位中的前两位为 55。固定 $r$ 并改变 $t$ 可以指定多个数位区间，再取 $k+r$ 为相应周期的公倍数，可使这些数块同时出现。A131617 对所有 $k>91$ 的猜想仍开放。
+
+\sources{\href{https://oeis.org/A131617}{OEIS 原题}\enspace\textperiodcentered\enspace\href{https://github.com/mohui666/math/blob/e3cff9793730e6b89e505d115a151dfa3da761a8/lean/Proofs/A131617NegativeOffsets.lean}{Lean 证明}}
+\end{document}

@@ -20,6 +20,21 @@
     "result_en": "A digit at a fixed offset persists for a density-one set of multipliers. Arbitrarily long runs of consecutive exponents share a five."
   },
   {
+    "module": "A131617NegativeOffsets",
+    "problem": "A131617",
+    "section": "一般性结果",
+    "title": "三的幂在负偏移指数处的连续数字 5",
+    "result": "给出负偏移指数族的十进制末位精确公式，并证明指定区间内的数字全为 5。",
+    "source": "https://oeis.org/A131617",
+    "archive": "https://github.com/mohui666/math/blob/e3cff9793730e6b89e505d115a151dfa3da761a8/lean/Proofs/A131617NegativeOffsets.lean",
+    "theorems": [
+      "A131617NegativeOffsets.suffix_identity",
+      "A131617NegativeOffsets.suffix_block"
+    ],
+    "title_en": "Strings of fives at negative exponent offsets",
+    "result_en": "An exact decimal residue determines a prescribed string of consecutive fives for infinitely many exponents."
+  },
+  {
     "module": "A131617IntervalOne",
     "problem": "A131617",
     "section": "有限区间证明",
