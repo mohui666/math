@@ -134,6 +134,28 @@
     "left_fork_pr": "https://github.com/mohui666/open-math-agents/pull/5"
   },
   {
+    "module": "A131617LeadingTrailing",
+    "problem": "A131617",
+    "section": "一般性结果",
+    "title": "低位避开 5 时的首位分布与例外数上界",
+    "result": "任意 N 个连续指数中的例外数为 O(N^0.934526)。筛选约 1.4 log₁₀ N 个低位全部避开 5 后，有效数字仍服从本福特分布。Lean 核对分块双射和数字能量，调和分析证明见文稿。",
+    "source": "https://oeis.org/A131617",
+    "archive": "https://github.com/mohui666/open-math-agents/blob/3b3424bf8125e243881d03297af2f58061367da0/research/oeis-a131617/A131617LeadingTrailing.lean",
+    "theorems": [
+      "A131617LeadingTrailing.low_lift",
+      "A131617LeadingTrailing.rectangular_block",
+      "A131617LeadingTrailing.high_permutation",
+      "A131617LeadingTrailing.mask_energies",
+      "A131617LeadingTrailing.mask_energy_le"
+    ],
+    "title_en": "Benford significands after excluding low fives and a uniform exceptional-set bound",
+    "result_en": "An interval of N exponents has O(N^0.934526) exceptions. Conditioning on about 1.4 log₁₀ N low places omitting five preserves the Benford limit. Lean checks the block permutation and digit energies. The harmonic analysis is proved in the manuscripts.",
+    "related_research_submission": {
+      "pr": "https://github.com/lefttosolve2/open-math-agents/pull/220695"
+    },
+    "left_fork_pr": "https://github.com/mohui666/open-math-agents/pull/8"
+  },
+  {
     "module": "A131617DigitFrequency",
     "problem": "A131617",
     "section": "一般性结果",

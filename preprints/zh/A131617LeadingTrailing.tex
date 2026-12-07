@@ -1,0 +1,79 @@
+\documentclass[11pt]{article}
+\newif\ifChinese\Chinesetrue
+\usepackage{mathpaper}
+\newcommand{\ee}[1]{\mathrm e^{2\pi i #1}}
+\begin{document}
+\paperTitle{三的幂在低位避开 5 时的有效数字分布}{OEIS A131617}{任意指数区间上的一致估计}
+\paperAbstract{任意连续 $N$ 个指数中，至多 $O(N^{0.934526})$ 个指数 $k$ 使 $3^k$ 完全避开数字 5。即使预先筛去指定的约 $1.4\log_{10}N$ 个低位中出现 5 的幂，留下的数仍服从本福特首位分布。证明估计允许指数集合的傅里叶变换，并单独控制约分后分母很小的频率。}
+个位编号为零。记 $E(I)=\#\{k\in I:3^k\text{ 的各位均非 }5\}$，取
+\[
+ \alpha=\log_{10}9,\quad c=1-\alpha,\quad s=\tfrac12(1+\log_{10}(253/125)),
+ \qquad \beta_*={s\over s+c}=0.93452578\ldots .
+\]
+\begin{theorem}\label{th:joint}
+在任意连续 $N$ 个非负整数构成的区间 $I$ 中，取 $Q=10^m\le N^{7/5}$，保留满足 $3^k$ 第 $4$ 至 $m+3$ 位均非 5 的指数。对每个固定区间 $J\subset[0,1)$，保留指数中满足 $\{k\log_{10}3\}\in J$ 的比例趋于 $|J|$，对 $I$ 的起点和 $m$ 一致成立。此外，存在可有效确定的常数 $\eta>0$ 使 $E(I)\ll N^{\beta_*-\eta}$。
+\end{theorem}
+科学记数法下，$3^k$ 的有效数字构成的尾数是 $10^{\{k\log_{10}3\}}\in[1,10)$。例如，经低位筛选后，首位是 5 的比例仍趋于 $\log_{10}(6/5)$。还存在 $\gamma>0$，使每个充分大的区间 $[X,2X]$ 都有指数 $k$，其幂 $3^k$ 的前 $\lfloor\gamma\log_{10}X\rfloor$ 个有效数字和最后 $\lfloor1.4\log_{10}X\rfloor$ 位都没有 5。判断这些幂是否含 5 需要考察内部数位。
+
+\subhead{带权的数字掩码}
+令 $D=\{0,1,2,3,4,6,7,8,9\}$，$G(t)=\sum_{d\in D}\ee{dt}$，$D_m$ 为允许前补零、全部 $m$ 位都在 $D$ 内的余数集。定义算子
+\[
+ (Lf)(t)=\tfrac1{10}\sum_{a=0}^9 |G((t+a)/10)| f((t+a)/10).
+\]
+整数证书给出有正下界的有界阶梯函数 $f$，使得 $Lf\le(253/125)f$。把圆周等分为 $H=2400$ 格，各格权重为 $v_i$。输入格 $i$ 的第 $a$ 个分支落在格 $\lfloor(i+aH)/10\rfloor$ 中。用十进制分块证明中的有理余弦和整数平方根上界估计像区间中点的 $|G|$。由于 $|G|$ 的利普希茨常数至多 $2\pi\sum_{d\in D}d=80\pi$，加上 $4\pi/H$ 即覆盖长 $1/(10H)$ 的整个像区间。程序此处采用 $\pi<22/7$，并把矩阵元素全部向上舍入。正整数权重最小为 $703138735$，最大为 $10^9$。经精确算术验证，最大的带权行比为
+\[
+ {7275122942427588367\over3595803385000000000}<253/125.
+\]
+迭代产生候选权重，证明只依赖最后的整数不等式。由正性和归纳法得 $L^m1\ll(253/125)^m$。在零的 $10^m$ 个原像上求 $m$ 个数字掩码的乘积之和，即得
+\begin{equation}\label{eq:mask}
+ \sum_{u\bmod Q}\left|\sum_{x\in D_m}\ee{ux/Q}\right|=Q(L^m1)(0)\ll Q^{2s}.
+\end{equation}
+\newpage
+\subhead{允许指数集合的傅里叶变换}
+固定 $0\le r<500$，写作 $k=r+500n$，取 $B=10^4$，$A=3^{500}$，$F(n)=\lfloor3^rA^n/B\rfloor$。十进制提升引理给出各个宽度 $b$ 上彼此相容的置换 $n\mapsto F(n)\bmod10^b$。设 $c_b=(A^{10^b}-1)/(B10^b)$，它与十互素。固定低位指数 $u$，接下来的 $l\le b$ 位满足
+\begin{equation}\label{eq:block}
+ \left\lfloor F(u+10^b t)/10^b\right\rfloor\equiv y_u+B_u t\pmod{10^l},
+ \qquad B_u=c_b\big((3^r\bmod B)+BF(u)\big).
+\end{equation}
+这里 $y_u=\lfloor F(u)/10^b\rfloor$。展开 $(1+B10^b c_b)^t$ 并保留一次项即得该式。斜率为单位，逐位归纳便得到置换。设 $P=10^l$。当 $0\le u<10^b$ 时，$F(u)\bmod P$ 的各值重数相同，且 $x\mapsto Bx\bmod P$ 的纤维大小至多为 $B$。所以逆斜率 $B_u^{-1}\bmod P$ 的重数至多为 $B10^{b-l}$。
+
+令 $W_m(n)$ 为条件 $F(n)\bmod Q\in D_m$ 的指示函数，$S_m(a)=\sum_{n\bmod Q}W_m(n)\ee{an/Q}$。由置换性 $S_m(0)=R=9^m=Q^\alpha$。取 $b=\lceil m/2\rceil$，$l=\lfloor m/2\rfloor$。在低位输出已被允许时，按 \eqref{eq:block} 对 $t$ 求和，所得模长为 $|\sum_{z\in D_l}\ee{a B_u^{-1}z/P}|$。利用逆斜率重数、模 $P$ 乘 $a$ 的重数以及 \eqref{eq:mask}，得到
+\begin{equation}\label{eq:average}
+ |S_m(a)|\ll \gcd(a,P)Q^s.
+\end{equation}
+
+另一个估计依赖约分后的分母 $q=Q/\gcd(a,Q)>1$：
+\begin{equation}\label{eq:decay}
+ |S_m(a)|/R\ll q^{-\sigma},\qquad
+ \sigma=\tfrac12\log_{10}\!\bigl(81/(10\sqrt{41})\bigr)>0.
+\end{equation}
+令 $v$ 为使 $q\mid10^v$ 的最小整数。每个允许的 $v$ 位输出恰好有 $9^{m-v}$ 个允许提升；相容置换把归一化和约化到宽度 $v$，新分子为 $a'=a10^v/Q$。素数 2 和 5 中至少一个不整除 $a'$。现在仍按上述方式拆分 $v=b+l$，令 $q'=P/\gcd(P,a')$。
+
+当 $l\ge1$，$q'$ 的某个素因子指数恰为 $l$。在乘积 $\prod_{i=0}^{l-1}|G(10^i j/q')|$ 中，逐次乘十使分母每步都缩小 $d\in\{2,5,10\}$ 倍。固定下一级频率，对第一个因子沿纤维求平均。由柯西不等式与单位根正交性，这个平均数至多为
+\[
+ \left(\sum_{z\bmod d}\#\{h\in D:h\equiv z\pmod d\}^2\right)^{1/2}\le\sqrt{41}.
+\]
+具体而言，均方只保留同余的数字对，再由三角不等式以同余对数为界。三个能量值依次为 $41,17,9$。其余因子沿纤维恒定，所以归纳给出全和上界 $q'(\sqrt{41})^l$。结合逆斜率重数和每个模 $q'$ 类的 $P/q'$ 个提升，得到 $|S_v(a')|\le B10^b(\sqrt{41})^l$。除以 $9^v$，用 $b-l\le1$ 与 $q\le10^v$ 即得 \eqref{eq:decay}。绝对常数吸收 $v\le1$ 的情形。
+\newpage
+\subhead{区间求和与最高有效位}
+取含 $L$ 个连续指标 $n$ 的区间 $K$，记 $\lambda=500\log_{10}3$，$J_K(t)=\sum_{n\in K}\ee{nt}$。有 $|J_K(t)|\le\min(L,1/(2\|t\|))$。对 $g\mid P$，考虑由 $g\mid a$ 构成的频率网格 $a/Q$。去掉距离 $-t$ 最近的一个点，按距离求调和级数，其余点上的 $|J_K(t+a/Q)|$ 总和为 $O((Q/g)\log(2Q))$。对每一类 $\gcd(a,P)=g$ 用 \eqref{eq:average}，每类至多遗漏一个最近点。当 $t=0$ 时各网格的最近点均为零，其傅里叶反演贡献恰为 $LR/Q$。
+
+对 $t=h\lambda$，$1\le|h|\le L^\delta$，取最接近 $u\lambda$ 的整数 $p$。由唯一分解 $3^{500u}10^{-p}-1\ne0$，且 $|p|\ll u$。马特维耶夫的对数线性形式定理给出 $\|u\lambda\|\gg u^{-T}$，其中 $T\ge1$ 是可有效确定的常数。取 $\delta=1/(4(2T+1))$。若最近点的既约分母 $q\le L^\delta$，则 $\|h\lambda+a/Q\|\ge\|q h\lambda\|/q\gg L^{-1/4}$，从而 $|J_K|\ll L^{1/4}$。当 $q>L^\delta$ 时改用 \eqref{eq:decay} 和 $|J_K|\le L$。令 $\kappa=\sigma\delta$，傅里叶反演给出
+\begin{align}
+ \sum_{n\in K}W_m(n)&=LR/Q+O(H_Q Q^s),\label{eq:zero}\\
+ \left|\sum_{n\in K}W_m(n)\ee{h\lambda n}\right|
+ &\ll H_Q\big(Q^s+(LR/Q)L^{-\kappa}\big).\label{eq:twist}
+\end{align}
+这里 $H_Q=(1+m)^3$，因为 $P=10^l$ 有 $(l+1)^2$ 个约数。对 $Q\ll L^{7/5}$，有 $(7/5)(s+c)<1$，故两式的误差都是 $o(LR/Q)$。用等分布的傅里叶判据即得条件分布结论。在 500 个同余类中分别有 $L=N/500+O(1)$，另加的相位 $r\log_{10}3$ 为常数。
+
+对上述首尾同时避开 5 的断言，取 $r=0$，最低四位因而为 $0001$；取 $m=\lfloor1.4\log_{10}X\rfloor$。在 $[X,2X]$ 内有 $L\asymp X$。在埃尔德什–图兰差异度不等式中取截断 $\lfloor L^{\delta/2}\rfloor$，得到归一化的区间差异度 $O(X^{-d})$，其中 $d>0$。具体地，两项相对误差为 $O((\log X)^3(X^{-(1-1.4(s+c))}+X^{-\kappa}))$，求和 $1/h$ 仅增加一个对数因子。前 $\lfloor\gamma\log_{10}X\rfloor$ 位全为 1 的尾数区间对数长度为 $\asymp X^{-\gamma}$，取 $0<\gamma<d$ 即可。
+
+为估计 $E(I)$，考察最高 $t$ 位，置 $V=10^t$。允许的对数尾数属于至多 $9^t$ 个长 $O(1/V)$ 的区间。对位数较短的整数在右侧补零即可。将每个区间两端扩大 $1/V$，取并集的指示函数与积分为 1 的 $V$ 阶费耶尔核作卷积，再乘以绝对常数。所得 $M$ 在原集合上至少为 1，因为该核在 $[-1/(2V),1/(2V)]$ 内的积分有正的绝对下界。于是 $0\le M\ll1$，$\widehat M(0)\ll V^{-c}$，由帕塞瓦尔恒等式和柯西不等式有 $\sum_h|\widehat M(h)|\ll V^{\alpha/2}$。其次数小于 $V$。
+
+令 $a=\alpha/2$，选 $0<\epsilon<\min(\delta/2,\kappa/(2(a+c)))$，取十的幂 $V\asymp L^\epsilon$，$Q\asymp L^x$，其中 $x=(1-(a+c)\epsilon)/(s+c)$。将 \eqref{eq:zero} 与均值相乘，其他系数用 \eqref{eq:twist} 估计。除去 $O((\log(2L))^3)$ 因子，上界为
+\[
+ LQ^{-c}V^{-c}+V^aQ^s+V^aLQ^{-c}L^{-\kappa}.
+\]
+前两项的指数同为 $\beta_*-c(s-a)\epsilon/(s+c)$；按 $\epsilon$ 的选择，第三项的指数更小。由于 $s>a$，取所得改进的一半即可吸收对数因子，定理得证。Lean 核对 \eqref{eq:block} 的矩形分块置换及三个能量值，区间与傅里叶估计见以上论证。
+\sources{\href{https://oeis.org/A131617}{OEIS A131617}\enspace\textperiodcentered\enspace\href{https://github.com/mohui666/math/blob/main/preprints/zh/A131617DecimalLift.pdf}{十进制提升引理}\enspace\textperiodcentered\enspace\href{https://www.mathnet.ru/eng/im314}{马特维耶夫（2000）}\enspace\textperiodcentered\enspace\href{https://github.com/mohui666/math/tree/main/computations/A131617DecimalLift}{整数证书}}
+\end{document}

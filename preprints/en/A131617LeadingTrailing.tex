@@ -1,0 +1,80 @@
+\documentclass[11pt]{article}
+\newif\ifChinese\Chinesefalse
+\usepackage{mathpaper}
+\newcommand{\ee}[1]{\mathrm e^{2\pi i #1}}
+\begin{document}
+\paperTitle{Benford significands after a decimal digit restriction}{OEIS A131617}{Uniform estimates for powers of three}
+\paperAbstract{In any interval of $N$ exponents, $O(N^{0.934526})$ powers of three omit the decimal digit five. Even after selecting powers in which about $1.4\log_{10}N$ specified low places all omit five, their significands still obey Benford's law. We prove this conditional law by bounding the Fourier transform of the exponent restriction, including frequencies with a small reduced denominator.}
+Number positions from zero at the units place. Write $E(I)$ for the number of $k\in I$ for which $3^k$ contains no five. Put
+\[
+ \alpha=\log_{10}9,\quad c=1-\alpha,\quad s=\tfrac12(1+\log_{10}(253/125)),
+ \qquad \beta_*={s\over s+c}=0.93452578\ldots .
+\]
+\begin{theorem}\label{th:joint}
+Let $I$ consist of $N$ consecutive nonnegative integers. For $Q=10^m\le N^{7/5}$ retain just those $k$ whose $3^k$ has no five in places $4,\ldots,m+3$. For every fixed interval $J\subset[0,1)$ the proportion of the retained exponents with $\{k\log_{10}3\}\in J$ tends to $|J|$, uniformly in $I$ and $m$. In addition, for some effective $\eta>0$, $E(I)\ll N^{\beta_*-\eta}$.
+\end{theorem}
+The significand of $3^k$ equals $10^{\{k\log_{10}3\}}$. For example, the limiting conditional proportion with first digit 5 is $\log_{10}(6/5)$. For some $\gamma>0$, every sufficiently large $[X,2X]$ even contains an exponent for which both the first $\lfloor\gamma\log_{10}X\rfloor$ significant digits and the last $\lfloor1.4\log_{10}X\rfloor$ digits omit five. Such exponents require looking inside the power to decide A131617.
+
+\subhead{A weighted digit mask}
+Let $D=\{0,1,2,3,4,6,7,8,9\}$, $G(t)=\sum_{d\in D}\ee{dt}$, and $D_m$ the residues with all $m$ padded digits in $D$. Define
+\[
+ (Lf)(t)=\tfrac1{10}\sum_{a=0}^9 |G((t+a)/10)| f((t+a)/10).
+\]
+Our integer certificate constructs a bounded positive step function with $Lf\le(253/125)f$. Divide the circle into $H=2400$ equal cells with weights $v_i$. For input cell $i$, branch $a$ has image in cell $\lfloor(i+aH)/10\rfloor$. On the image interval of length $1/(10H)$, bound $|G|$ at the midpoint by the rational cosine and square-root enclosures of the decimal-lift certificate. Add $4\pi/H$ since $|G|$ is Lipschitz with constant $2\pi\sum_{d\in D}d=80\pi$. The implementation uses $22/7$ for this upper bound on $\pi$. All matrix entries are rounded upward. The positive weights range from $703138735$ to $10^9$, and the maximum certified weighted row ratio is
+\[
+ {7275122942427588367\over3595803385000000000}<253/125 .
+\]
+The weights may be found by iteration; only the final integer comparisons are used. By induction $L^m1\ll(253/125)^m$. Summing the product of $m$ digit masks at the $10^m$ preimages of zero gives
+\begin{equation}\label{eq:mask}
+ \sum_{u\bmod Q}\left|\sum_{x\in D_m}\ee{ux/Q}\right|=Q(L^m1)(0)\ll Q^{2s}.
+\end{equation}
+\newpage
+\subhead{Fourier transform of the allowed exponents}
+Fix $0\le r<500$, write $k=r+500n$, and put $B=10^4$, $A=3^{500}$, $F(n)=\lfloor3^rA^n/B\rfloor$. The decimal-lift lemma gives a compatible permutation $n\mapsto F(n)\bmod10^b$ at every width $b$. More explicitly, with $c_b=(A^{10^b}-1)/(B10^b)$, a unit modulo ten, the upper $l\le b$ positions satisfy
+\begin{equation}\label{eq:block}
+ {\left\lfloor F(u+10^b t)/10^b\right\rfloor}\equiv y_u+B_u t\pmod{10^l},
+ \qquad B_u=c_b\big((3^r\bmod B)+BF(u)\big).
+\end{equation}
+Here $y_u=\lfloor F(u)/10^b\rfloor$. This follows by expanding $(1+B10^b c_b)^t$ through its linear term. The unit slope gives the permutation inductively one digit at a time. Each inverse slope modulo $P=10^l$ occurs at most $B10^{b-l}$ times for $0\le u<10^b$, because $F(u)\bmod P$ is uniform and $x\mapsto Bx\bmod P$ has at most $B$ preimages.
+
+Let $W_m(n)$ indicate $F(n)\bmod Q\in D_m$, and let $S_m(a)=\sum_{n\bmod Q}W_m(n)\ee{an/Q}$. Write $R=9^m=Q^\alpha$, so $S_m(0)=R$. For $b=\lceil m/2\rceil$, $l=\lfloor m/2\rfloor$, first fix the lower index $u$. If the low output is allowed, summing over $t$ in \eqref{eq:block} has absolute value
+$|\sum_{z\in D_l}\ee{a B_u^{-1}z/P}|$. Using the multiplicity bound, multiplication by $a$ on residues modulo $P$, and \eqref{eq:mask}, gives
+\begin{equation}\label{eq:average}
+ |S_m(a)|\ll \gcd(a,P) Q^s .
+\end{equation}
+
+A second bound is uniform in the reduced denominator $q=Q/\gcd(a,Q)>1$:
+\begin{equation}\label{eq:decay}
+ |S_m(a)|/R\ll q^{-\sigma},\qquad
+ \sigma=\tfrac12\log_{10}\!\bigl(81/(10\sqrt{41})\bigr)>0 .
+\end{equation}
+Take $v$ minimal with $q\mid10^v$. Since each allowed $v$-digit output has exactly $9^{m-v}$ allowed lifts, compatibility and bijectivity reduce the normalized sum to width $v$, with numerator $a'=a10^v/Q$. At least one of 2 and 5 does not divide $a'$. Now split $v=b+l$ as above and set $q'=P/\gcd(P,a')$.
+
+For $l\ge1$ one prime has valuation $l$ in $q'$. In the product $\prod_{i=0}^{l-1}|G(10^i j/q')|$, successive multiplication by ten reduces the denominator by factors $d\in\{2,5,10\}$ at every step. Averaging the first factor over a fiber, Cauchy--Schwarz and orthogonality bound it by
+\[
+ \left(\sum_{z\bmod d}\#\{h\in D:h\equiv z\pmod d\}^2\right)^{1/2}\le\sqrt{41}.
+\]
+Indeed the mean square is bounded by this sum before taking the square root, by grouping equal residues and applying the triangle inequality. The three energies are $41,17,9$. All later factors are constant on the fiber. Induction gives a complete sum at most $q'(\sqrt{41})^l$. The inverse-slope multiplicity and the $P/q'$ lifts now bound $|S_v(a')|$ by $B10^b(\sqrt{41})^l$. Dividing by $9^v$, using $b-l\le1$ and $q\le10^v$, proves \eqref{eq:decay}. Widths $v\le1$ are absorbed by the absolute constant.
+\newpage
+\subhead{Interval sums and leading places}
+Let $K$ be an interval of $L$ consecutive indices $n$, $\lambda=500\log_{10}3$, and $J_K(t)=\sum_{n\in K}\ee{nt}$. Its modulus is at most $\min(L,1/(2\|t\|))$. For $g\mid P$, consider frequencies $a/Q$ with $a$ a multiple of $g$. After removing a nearest grid point to $-t$, the sum of $|J_K(t+a/Q)|$ on that grid is $O((Q/g)\log(2Q))$ by the harmonic sum. Apply this bound separately to the class $\gcd(a,P)=g$, using \eqref{eq:average}; only one point per class can be excluded. At $t=0$ all grids have nearest point zero, which contributes exactly $LR/Q$ after Fourier inversion.
+
+For $t=h\lambda$, $1\le|h|\le L^\delta$, Matveev's theorem applied to $3^{500u}10^{-p}-1$, where $p$ is nearest to $u\lambda$, gives $\|u\lambda\|\gg u^{-T}$ for an effective fixed $T\ge1$. The expression is nonzero by unique factorization, and $|p|\ll u$. Take $\delta=1/(4(2T+1))$. At an excluded frequency of reduced denominator $q\le L^\delta$, we have $\|h\lambda+a/Q\|\ge\|q h\lambda\|/q\gg L^{-1/4}$. Thus $|J_K|\ll L^{1/4}$. For $q>L^\delta$ use \eqref{eq:decay} and $|J_K|\le L$. Writing $\kappa=\sigma\delta$, the result is
+\begin{align}
+ \sum_{n\in K} W_m(n)&=LR/Q+O(H_Q Q^s),\label{eq:zero}\\
+ \left|\sum_{n\in K}W_m(n)\ee{h\lambda n}\right|
+ &\ll H_Q\big(Q^s+(LR/Q)L^{-\kappa}\big),\label{eq:twist}
+\end{align}
+where $H_Q=(1+m)^3$. This accounts for all divisors since $P=10^l$ has $(l+1)^2$. For $Q\ll L^{7/5}$, $(7/5)(s+c)<1$, so the errors in \eqref{eq:zero} and \eqref{eq:twist} are $o(LR/Q)$. The Fourier criterion for equidistribution proves the conditional assertion. On each of the 500 classes $L=N/500+O(1)$ and the extra phase $r\log_{10}3$ is constant.
+
+For the assertion about both ends, restrict to $r=0$ so the lowest four digits are $0001$, and set $m=\lfloor1.4\log_{10}X\rfloor$. In $[X,2X]$ we have $L\asymp X$. The estimates above and the Erdős--Turán discrepancy inequality with cutoff $\lfloor L^{\delta/2}\rfloor$ give normalized interval discrepancy $O(X^{-d})$ for some $d>0$: the two relative errors are $O((\log X)^3(X^{-(1-1.4(s+c))}+X^{-\kappa}))$ and summing $1/h$ costs one logarithm. The interval of significands beginning with $\lfloor\gamma\log_{10}X\rfloor$ copies of 1 has logarithmic length $\asymp X^{-\gamma}$; take $0<\gamma<d$.
+
+For the global bound, let $t$ be the number of leading digits to examine, and $V=10^t$. The allowable logarithmic significands lie in at most $9^t$ intervals of length $O(1/V)$. Right padding with zeros covers shorter integers. Enlarge each interval by $1/V$ at each end, convolve its union's indicator with the integral-one Fejér kernel of order $V$, and multiply by an absolute constant. The result $M$ majorizes the original set: the kernel has an absolute positive mass on $[-1/(2V),1/(2V)]$. We have $0\le M\ll1$, $\widehat M(0)\ll V^{-c}$ and $\sum_h|\widehat M(h)|\ll V^{\alpha/2}$ by Parseval and Cauchy--Schwarz. The degree is less than $V$.
+
+Put $a=\alpha/2$, choose $0<\epsilon<\min(\delta/2,\kappa/(2(a+c)))$ and take $V\asymp L^\epsilon$, $Q\asymp L^x$ as powers of ten, with $x=(1-(a+c)\epsilon)/(s+c)$. Multiplying \eqref{eq:zero} by the mean and summing \eqref{eq:twist} against the other coefficients gives, up to $O((\log(2L))^3)$ factors,
+\[
+ LQ^{-c}V^{-c}+V^aQ^s+V^a LQ^{-c}L^{-\kappa}.
+\]
+The first two exponents coincide at $\beta_*-c(s-a)\epsilon/(s+c)$. The third is smaller by the choice of $\epsilon$. Since $s>a$, half of the displayed saving absorbs the logarithms. This proves the theorem. The Lean file checks \eqref{eq:block}'s rectangular permutation and the three energies. The interval and Fourier estimates are proved here.
+\sources{\href{https://oeis.org/A131617}{OEIS A131617}\enspace\textperiodcentered\enspace\href{https://github.com/mohui666/math/blob/main/preprints/en/A131617DecimalLift.pdf}{Decimal-lift lemmas}\enspace\textperiodcentered\enspace\href{https://www.mathnet.ru/eng/im314}{Matveev (2000)}\enspace\textperiodcentered\enspace\href{https://github.com/mohui666/math/tree/main/computations/A131617DecimalLift}{Exact transfer certificate}}
+\end{document}
