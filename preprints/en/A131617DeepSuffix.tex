@@ -36,5 +36,22 @@ The first $m+1$ places form the padded residue 1. The next $w$ places omit five 
 For any $L,K\ge0$, some $k>K$ has no five in the lowest $\lfloor\log_{10}k\rfloor+1+L$ places of $3^k$.
 \end{corollary}
 Take $v=L+K+1$ in Theorem~\ref{t:long}. The upper bound gives $\lfloor\log_{10}k\rfloor+1\le7v+4$, while the lower bound gives $k>K$ and $7v+4+L\le10v+5$.\hfill\qedsymbol
-\sources{\href{https://oeis.org/A131617}{OEIS A131617}\enspace\textperiodcentered\enspace\href{https://github.com/mohui666/math/blob/main/lean/Proofs/A131617DeepSuffix.lean}{Lean proof}\enspace\textperiodcentered\enspace\href{https://github.com/mohui666/math/blob/main/lean/Proofs/A131617MovingDigits.lean}{Coefficient lemma}}
+\newpage
+\subhead{A longer suffix from a five-cycle}
+\begin{theorem}\label{t:pentagon}
+For every $v\ge1$ some $10^{20v+2}\le k\le10^{27v+2}$ has no five in the lowest $40v+3$ decimal places of $3^k$.
+\end{theorem}
+Group a digit $d$ into the class $\lfloor d/2\rfloor$ in $\mathbb Z/5\mathbb Z$. If $z$ has a five at a position, the corresponding digits of $x$ and $x+z$ differ by 5 or 6 modulo 10, depending on the incoming carry. Their classes differ by 2 or 3 modulo 5. Call such classes separated.
+
+Use the five cyclic shifts $K_a$ of the integer row $(77,44,-8,-8,44)$. Each row sums to 149 and has squared norm 9,929. Two separated rows have inner product zero, by direct multiplication. This uses the orthogonal representation method for the pentagon. For a word $a$ of $w$ classes take the tensor product $F_a=\bigotimes_i K_{a_i}$. It has coordinate sum $149^w$, squared norm $9929^w$, and is orthogonal to $F_b$ whenever the words are separated in at least one coordinate. If $N$ words are pairwise separated, let $S$ be the sum of their tensors. Cauchy--Schwarz against the all-ones vector on $5^w$ coordinates gives
+\[
+ (N\cdot149^w)^2\le 5^w\lVert S\rVert^2=5^w N\cdot9929^w,
+ \qquad N\cdot22201^w\le49645^w.
+\]
+
+Fix $w=20v$ and an integer $A\ge0$. Consider the low $w$ digit classes of $jA$ for $0\le j\le10^{7v}$. If every $uA$, $1\le u\le10^{7v}$, had a five in the low block, the words of $iA$ and $jA$ would be separated for every $i<j$ by the digit of $(j-i)A$. The resulting $10^{7v}+1$ words violate the packing bound, since the integer inequality $49645^{20}<10^7\cdot22201^{20}$ may be raised to power $v$. Some positive $u\le10^{7v}$ therefore makes $uA$ omit five in all $w$ low places.
+
+Apply this to $A=C_w$ in \eqref{eq:block} and set $k=u10^{w+2}$. The lowest $w+3$ digits form the padded residue 1, and the following $w$ digits are the residue of $uC_w$. This gives the asserted $2w+3=40v+3$ places and both bounds on $k$. In particular the ratio of this guaranteed five-free length to the number of digits of $k$ is at least $(40v+3)/(27v+3)$.\hfill\qedsymbol
+
+\sources{\href{https://doi.org/10.1109/TIT.1979.1055985}{Lovász (1979)}\enspace\textperiodcentered\enspace\href{https://oeis.org/A131617}{OEIS A131617}\enspace\textperiodcentered\enspace\href{https://github.com/mohui666/math/blob/main/lean/Proofs/A131617DeepSuffix.lean}{Lean proof}\enspace\textperiodcentered\enspace\href{https://github.com/mohui666/math/blob/main/lean/Proofs/A131617MovingDigits.lean}{Coefficient lemma}}
 \end{document}

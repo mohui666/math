@@ -2,15 +2,15 @@
 \newif\ifChinese\Chinesefalse
 \usepackage{mathpaper}
 \begin{document}
-\paperTitle{A decimal five in powers of three through one hundred billion}{OEIS A131617}{Finite interval}
-\paperAbstract{Two exact scans check every exponent from 50,000,000,001 to 100,000,000,000. The complete counts, grouped by the position of the rightmost five, agree in every one-billion-exponent interval. A separate Lean check verifies the actual digit and the entire lower suffix for each interval's deepest witness.}
+\paperTitle{A decimal five in powers of three through one trillion}{OEIS A131617}{Finite interval}
+\paperAbstract{Two exact scans check every exponent from 50,000,000,001 to 1,000,000,000,000. The complete counts, grouped by the position of the rightmost five, agree in each of the 500 intervals. A separate Lean check verifies the actual digit and the entire lower suffix for each interval's deepest witness.}
 \begin{theorem}\label{t:scan}
-For every integer $50{,}000{,}000{,}000<k\le100{,}000{,}000{,}000$, the ordinary decimal expansion of $3^k$ contains a five. Throughout this interval the rightmost five has zero-based index at most 245. The maximum is attained once, at $k=94{,}173{,}046{,}165$.
+For every integer $50{,}000{,}000{,}000<k\le1{,}000{,}000{,}000{,}000$, the ordinary decimal expansion of $3^k$ contains a five. Throughout this interval the rightmost five has zero-based index at most 264. The maximum is attained once, at $k=168{,}359{,}171{,}324$.
 \end{theorem}
-This extends the preceding public check through 50 billion. For the stated extremal exponent, the lowest 245 places omit five and the digit immediately above them is five.
+This extends the preceding public check through 50 billion. For the stated extremal exponent, the lowest 264 places omit five and the digit immediately above them is five.
 
 \subhead{Two exact recurrences}
-Partition the interval into 50 adjacent groups of one billion exponents. At each group's first exponent $a$, initialize the low decimal places from $3^a$ by modular exponentiation. The first implementation uses twelve limbs of base $10^8$ (96 places); the second uses eleven limbs of base $10^9$ (99 places). In each, multiplying the stored value by three and discarding the top carry advances the residue by precisely one exponent:
+The first 50 groups have one billion exponents each and the subsequent 450 have two billion each. At each group's first exponent $a$, initialize the low decimal places from $3^a$ by modular exponentiation. The first implementation uses twelve limbs of base $10^8$ (96 places); the second uses eleven limbs of base $10^9$ (99 places). In each, multiplying the stored value by three and discarding the top carry advances the residue by precisely one exponent:
 \begin{equation}\label{eq:step}
  3^{k+1}\bmod10^w=3(3^k\bmod10^w)\bmod10^w .
 \end{equation}
@@ -18,6 +18,6 @@ A carry in the second implementation is the sum of the comparisons with $10^9$ a
 
 The first scan reads four-place lookup tables. If none of its 96 places contains a five, it recomputes $3^k\bmod10^{400}$ by GMP modular exponentiation and reads its decimal expansion. The other scan uses a three-place lookup and, past 99 places, performs its own binary squaring modulo $10^{420}$ and extracts successive three-place remainders. Each lookup starts at the units digit. Initial zero padding never supplies a five.
 
-For every group the programs agree on the count for every possible rightmost position, the maximum position and the first exponent attaining it. Each histogram sums to exactly one billion. The linked data give the combined histogram and the 50 group witnesses. Lean verifies the positions and the absence of five in the entire lower suffix by independent modular squaring. The exhaustive interval count is the computer-assisted part of Theorem~\ref{t:scan}. The unrestricted conjecture remains open.
+For every group the programs agree on the count for every possible rightmost position, the maximum position and the first exponent attaining it. Each histogram sums to the length of its group. The linked data contain both aggregate histograms and all 500 group witnesses. Lean verifies the positions and the absence of five in the entire lower suffix by independent modular squaring. The exhaustive interval count is the computer-assisted part of Theorem~\ref{t:scan}. The unrestricted conjecture remains open.
 \sources{\href{https://oeis.org/A131617}{OEIS A131617}\enspace\textperiodcentered\enspace\href{https://lefttosolve.com/api/desk/board?problem=oeis-a131617.R1.H2\&since=1549106}{pRizz's preceding 50-billion check}\enspace\textperiodcentered\enspace\href{https://github.com/mohui666/math/tree/main/computations/A131617IntervalCertificates}{Code and data}\enspace\textperiodcentered\enspace\href{https://github.com/mohui666/math/blob/main/lean/Proofs/A131617IntervalCertificates.lean}{Lean checks}}
 \end{document}

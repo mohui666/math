@@ -7,7 +7,7 @@
 | 内容 | 收录 | 证明范围 |
 | --- | ---: | --- |
 | 一般性结果 | 11 | A131617 的十进制数位定理，以及随机子图桥数立方根上界的反例。 |
-| 有限区间 | 3 | 两个各五十万指数的 Lean 证明，以及将逐项验证推进至一千亿的双程序计算。 |
+| 有限区间 | 3 | 两个各五十万指数的 Lean 证明，以及将逐项验证推进至一万亿的双程序计算。 |
 | 有限博弈 | 1 | 蛇与猎人在 $7\times7$ 棋盘上最优对弈的终局长度为 38 条边。 |
 | 条件归约 | 3 | A083557、A160433、A217157 各证明一个分支归约，每篇写明剩余的两个假设。 |
 | 既有结果的形式化 | 6 | 一项已知结果与五个已知反例的 Lean 证明，文稿注明原问题及所用论证或例子的出处。 |
@@ -36,7 +36,7 @@
 
 取任意连续 $N$ 个指数。在一段长度与 $\log N\log\log N$ 同阶的十进制数位中，5 的个数满足中心极限定理。固定多个不同位置时，数字渐近独立且均匀。[深层数位的证明](preprints/zh/A131617DigitFrequency.pdf)
 
-逐项检查已从 500 亿推进至 1,000 亿。两套程序的每段数位计数完全一致，Lean 独立核查 50 个分段见证。[区间证明](preprints/zh/A131617IntervalCertificates.pdf) · [程序和数据](computations/A131617IntervalCertificates)
+逐项检查已从 500 亿推进至 一万亿。两套程序的每段数位计数完全一致，Lean 在 Windows 独立核查 500 个分段见证。[区间证明](preprints/zh/A131617IntervalCertificates.pdf) · [程序和数据](computations/A131617IntervalCertificates)
 
 [中文版 PDF](preprints/zh/A131617MovingDigits.pdf) · [English PDF](preprints/en/A131617MovingDigits.pdf) · [Lean 证明](lean/Proofs/A131617MovingDigits.lean) · [OEIS A131617](https://oeis.org/A131617)
 
@@ -78,4 +78,4 @@ python3 scripts/catalogue.py --check
 
 任意连续 $N$ 个指数中，至多 $O(N^{0.934526})$ 个对应的幂完全避开 5。筛选约 $1.4\log_{10}N$ 个低位都没有 5 的幂后，其首位仍服从本福特分布。[中文证明](preprints/zh/A131617LeadingTrailing.pdf)
 
-若去掉指数最高位后的余数不超过一亿，任意首位位置都已验证。值不超过 99,999,999 的周期数字块可在任意补零宽度下重复；不全为 9 的块在末尾重复 30 次，还允许任意高位前缀。[重复块与首位的证明](preprints/zh/A131617PeriodicBlocks.pdf)
+若去掉指数最高位后的余数不超过十亿，任意首位位置都已验证。值不超过 99,999,999 的周期数字块可在任意补零宽度下重复；不全为 9 的块在末尾重复 30 次，还允许任意高位前缀。[重复块与首位的证明](preprints/zh/A131617PeriodicBlocks.pdf)

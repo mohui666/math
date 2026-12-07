@@ -35,5 +35,22 @@
 任取 $L,K\ge0$，都存在 $k>K$，使 $3^k$ 的最低 $\lfloor\log_{10}k\rfloor+1+L$ 位全部没有 5。
 \end{corollary}
 在定理~\ref{t:long} 中取 $v=L+K+1$。上界给出 $\lfloor\log_{10}k\rfloor+1\le7v+4$，下界给出 $k>K$，再用 $7v+4+L\le10v+5$ 即得结论。\hfill\qedsymbol
-\sources{\href{https://oeis.org/A131617}{OEIS A131617}\enspace\textperiodcentered\enspace\href{https://github.com/mohui666/math/blob/main/lean/Proofs/A131617DeepSuffix.lean}{Lean 证明}\enspace\textperiodcentered\enspace\href{https://github.com/mohui666/math/blob/main/lean/Proofs/A131617MovingDigits.lean}{系数引理}}
+\newpage
+\subhead{用五边形的正交表示延长无 5 后缀}
+\begin{theorem}\label{t:pentagon}
+对每个 $v\ge1$，都存在 $10^{20v+2}\le k\le10^{27v+2}$，使 $3^k$ 的最低 $40v+3$ 个十进制位全部没有 5。
+\end{theorem}
+将十进制数字 $d$ 分到模 5 的类别 $\lfloor d/2\rfloor$。若 $z$ 的某位为 5，则 $x+z$ 与 $x$ 的对应数字之差模 10 为 5 或 6，取决于来自低位的进位。因此对应类别之差模 5 为 2 或 3。称这样一对类别为分离的。
+
+取整数行向量 $(77,44,-8,-8,44)$ 的五个循环移位 $K_a$。各行元素和为 149，平方范数为 9,929。直接相乘可知，分离的两行内积为零。这是五边形的正交表示方法。对由 $w$ 个类别组成的字 $a$，取张量积 $F_a=\bigotimes_i K_{a_i}$。它的坐标和为 $149^w$，平方范数为 $9929^w$。若两个字至少有一个坐标分离，对应张量就正交。设有 $N$ 个两两分离的字，$S$ 是它们的张量之和。将 $S$ 与 $5^w$ 维全一向量代入柯西不等式，得到
+\[
+ (N\cdot149^w)^2\le 5^w\lVert S\rVert^2=5^w N\cdot9929^w,
+ \qquad N\cdot22201^w\le49645^w.
+\]
+
+取 $w=20v$ 及任意非负整数 $A$，考察 $jA$ 最低 $w$ 位的类别，其中 $0\le j\le10^{7v}$。假如每个 $uA$（$1\le u\le10^{7v}$）的低位块都有 5，则对每对 $i<j$，$(j-i)A$ 中这一位的 5 会使 $iA$ 与 $jA$ 在该坐标分离。由此将有 $10^{7v}+1$ 个两两分离的字。直接比较整数得 $49645^{20}<10^7\cdot22201^{20}$，两边取 $v$ 次幂即与上述上界冲突。故存在正整数 $u\le10^{7v}$，使 $uA$ 的最低 $w$ 位均无 5。
+
+在式~\eqref{eq:block} 中取 $A=C_w$、$k=u10^{w+2}$。最低 $w+3$ 位是补零后的余数 1，随后 $w$ 位给出 $uC_w$ 的余数。这就得到连续 $2w+3=40v+3$ 个无 5 的低位以及所述指数范围。无 5 后缀长度与指数位数之比至少为 $(40v+3)/(27v+3)$。\hfill\qedsymbol
+
+\sources{\href{https://doi.org/10.1109/TIT.1979.1055985}{Lovász (1979)}\enspace\textperiodcentered\enspace\href{https://oeis.org/A131617}{OEIS A131617}\enspace\textperiodcentered\enspace\href{https://github.com/mohui666/math/blob/main/lean/Proofs/A131617DeepSuffix.lean}{Lean 证明}\enspace\textperiodcentered\enspace\href{https://github.com/mohui666/math/blob/main/lean/Proofs/A131617MovingDigits.lean}{系数引理}}
 \end{document}
