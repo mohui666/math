@@ -47,7 +47,10 @@
       "BridgeCubeRoot.grid_conclusion"
     ],
     "title_en": "A counterexample to the cube-root bound for random bridges",
-    "result_en": "A 213-edge network gives an unbounded ratio of expected bridges to the cube root of the vertex count. Two exact programs verify the finite inputs to the Lean derivation."
+    "result_en": "A 213-edge network gives an unbounded ratio of expected bridges to the cube root of the vertex count. Two exact programs verify the finite inputs to the Lean derivation.",
+    "upstream_statement": "https://github.com/lefttosolve2/open-math-agents/blob/b2aee110e2475de267350580c2c07d23758203dc/statements/mo-356093.lean",
+    "note": "https://lefttosolve.com/api/desk/board?problem=mo-356093&since=1687610",
+    "archive_pr": "https://github.com/mohui666/math/pull/3"
   },
   {
     "module": "A131617IntervalOne",
