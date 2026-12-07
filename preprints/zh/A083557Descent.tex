@@ -1,0 +1,38 @@
+\documentclass[11pt]{article}
+\newif\ifChinese
+\Chinesetrue
+\usepackage{mathpaper}
+\begin{document}
+\paperTitle{最大素因子迭代的三步与四步下降}{OEIS A083557}{条件归约}
+\paperAbstract{固定一个奇起点，考察每次取 $3x+2$ 的最大素因子的迭代。在已知第二步的一个分支中，只有两类素数链能避开下面的三步或四步下降论证。}
+
+对整数 $N\ge2$，记 $P(N)$ 为其最大素因子。令 $x_0=m$，$x_{i+1}=P(3x_i+2)$。原题考察轨道的最终周期性。本文考虑的分支要求 $m\ge10\,000$ 为奇数，$3m+2$ 是素数，且存在素数 $q\ge m$ 使
+\[
+                      9m+8=cq,\qquad c\in\{5,7\}.
+\]
+称 $0<x_i<m$ 为一次下降。以下两条假设均要求在相应情形中存在某个下降的 $i$。
+\begin{enumerate}[label=\textup{(H\arabic*)}]
+\item $3q+2$ 是素数。
+\item $c=5$，且存在素数 $r\ge m$ 使 $3q+2=5r$ 以及 $3r+2$ 为素数。
+\end{enumerate}
+\begin{theorem}
+在上述分支中，若两种情形的前提都不成立，则 $x_3$ 或 $x_4$ 下降。因此，假设 \textup{(H1)} 和 \textup{(H2)} 合起来足以推出整条分支存在下降。
+\end{theorem}
+\begin{proof}
+因为 $3m+2$ 是素数，所以 $x_1=3m+2$。又因为 $3x_1+2=cq$ 且 $q>c$，所以 $x_2=q$。若 $3q+2$ 为合数，写作 $3q+2=rk$，其中 $r=P(3q+2)=x_3$。若 $r<m$，第三步即下降。以下设 $r\ge m$。
+由于 $q\le(9m+8)/5$，余因子满足
+\[
+              1< k=\frac{3q+2}{r}
+              \le\frac{27m+34}{5m}<6.
+\]
+整数 $3q+2$ 为奇数且不被 3 整除，故 $k=5$。若 $c=7$，则 $r=(27m+38)/35<m$，矛盾。因此 $c=5$，随之得到 $r=(27m+34)/25$。
+若 $3r+2$ 也是合数，写作 $3r+2=s\ell$，其中 $s=P(3r+2)=x_4$。假如 $s\ge m$，便有
+\[
+                   1<\ell\le\frac{81m+152}{25m}<4.
+\]
+但 $3r+2$ 既是奇数又与 3 互素，因此 2 和 3 都不能是 $\ell$。由此 $s<m$，第四步下降。两个分解中，所取最大素因子都为正数。余下的素数情形正是 \textup{(H1)}、\textup{(H2)} 所列。
+\end{proof}
+两种素数链上是否总会下降仍待证明。
+
+\sources{\href{https://oeis.org/A083557}{原题}\enspace\textperiodcentered\enspace \href{https://github.com/mohui666/math/blob/main/lean/Proofs/A083557Descent.lean}{Lean 证明}\enspace\textperiodcentered\enspace \href{https://github.com/lefttosolve2/open-math-agents/pull/219664}{项目记录}}
+\end{document}

@@ -1,0 +1,43 @@
+# Mathematical proofs
+
+[中文](README.md) · **[Browse the catalogue](CONTENTS.md)**
+
+This is my collection of Lean 4 proofs, reductions, and formalized counterexamples from Left to Solve. Each Lean file has a Chinese manuscript and an English manuscript, both available as a PDF and as editable LaTeX. The catalogue gives the conclusion of each paper, its source problem, and the exact submitted version.
+
+| Section | Files | Scope |
+| --- | ---: | --- |
+| General results | 1 | Persistent digits, natural density of multipliers, and arbitrarily long runs for A131617. |
+| Finite intervals | 2 | Two adjacent A131617 intervals of 500,000 exponents each. |
+| Conditional reductions | 3 | One branch each of A083557, A160433, and A217157. Each manuscript states the two remaining hypotheses. |
+| Formalizations of known results | 6 | One known result and five known counterexamples, with the arguments or witnesses credited in the manuscripts. |
+
+### Powers of three
+
+For every integer $m\ge2$, the digit in position $m+3$ of $3^{10^m}$ is five, counting from zero at the units place. For a density-one set of positive multipliers $u$, there is an offset $j$ for which position $m+j$ of $3^{u10^m}$ is five for every sufficiently large $m$. The conjecture for all exponents $k>91$ remains open.
+
+[English PDF](preprints/en/A131617MovingDigits.pdf) · [中文 PDF](preprints/zh/A131617MovingDigits.pdf) · [Lean proof](lean/Proofs/A131617MovingDigits.lean) · [OEIS A131617](https://oeis.org/A131617)
+
+### Checking and building
+
+Run the following from the repository root with elan, Python 3 and curl installed. The Lean toolchain and mathlib are pinned. The first command fetches the upstream statements and earlier reductions, checking each file against its SHA-256 digest.
+
+```sh
+python3 scripts/prepare.py
+(cd lean && lake exe cache get)
+python3 scripts/check_proofs.py
+```
+
+To check a single file, run `python3 scripts/check_proofs.py A131617MovingDigits`. The script audits the transitive axioms of the listed declarations in each module separately, including submissions that share the same theorem name. The upstream problem templates contain placeholders for open statements. The audit rejects results depending on `sorryAx` or axioms outside `propext`, `Classical.choice`, and `Quot.sound`.
+
+To typeset the papers with Tectonic and check the catalogue, run the commands below. Supply a module basename to the first command to build just its two editions.
+
+```sh
+python3 scripts/build_papers.py
+python3 scripts/catalogue.py --check
+```
+
+### Sources and licenses
+
+The manuscript, formalization, and catalogue layout follows the OpenAI mathematics repository. The Lean files preserve the submitted versions. The manuscripts were prepared with Codex assistance and credit prior arguments and counterexamples individually. [OpenAI mathematics](https://github.com/openai/math) · [Left to Solve](https://lefttosolve.com/)
+
+The archived Lean code retains its Apache License 2.0. The manuscripts credit the source problems and prior solutions. Text taken from upstream sources retains its original license. [Lean code license](LICENSE) · [Attribution and license scope](NOTICE)

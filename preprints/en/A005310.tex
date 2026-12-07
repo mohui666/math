@@ -1,0 +1,41 @@
+\documentclass[11pt]{article}
+\newif\ifChinese
+\Chinesefalse
+\usepackage{mathpaper}
+\begin{document}
+\paperTitle{A seventh-coefficient obstruction to a generating function}{OEIS A005310}{Formalization of a known counterexample}
+\paperAbstract{OEIS A005310 is obtained by taking partial sums of the coefficients of an infinite product. Exact convolution through degree seven suffices to test a proposed rational generating function.}
+
+In the ring $\mathbb Z[[X]]$ of formal power series, put
+\begin{equation}
+ F_k=1+2\sum_{j\ge1}X^{kj},\qquad
+ a_n=[X^n]\prod_{k=1}^{n}F_k^{\,k-1},\qquad
+ b_n=2\sum_{j=0}^n a_j.
+\end{equation}
+Here $a_n$ is A005309 and $b_n$ is A005310. For $n=0$ the product is empty and equals one.
+\begin{proposition}
+The series $B(X)=\sum_{n\ge0} b_nX^n$ does not satisfy
+\begin{equation}\label{eq:claim}
+   (1-3X+2X^2)B(X)=2(1-2X+2X^2).
+\end{equation}
+\end{proposition}
+\begin{proof}
+If $f_n=[X^n]F$, multiplication by one copy of $F_k$ gives
+\[
+   (T_kf)_n=f_n+2\sum_{j=1}^{\lfloor n/k\rfloor} f_{n-jk}.
+\]
+Start with $(1,0,\ldots,0)$. For $k=1,\ldots,7$, apply $T_k$ exactly $k-1$ times, retaining degrees zero to seven. Since $F_k\equiv1\pmod{X^k}$, later factors preserve the lower coefficients. This yields
+\[
+\begin{array}{c|rrrrrrrr}
+n&0&1&2&3&4&5&6&7\\\hline
+a_n&1&0&2&4&8&16&32&60\\
+b_n&2&2&6&14&30&62&126&246
+\end{array}
+\]
+The coefficient of $X^7$ on the left of \eqref{eq:claim} is $246-3\cdot126+2\cdot62=-8$. The right side has degree at most two and its seventh coefficient is zero.
+\end{proof}
+\subhead{Provenance and formalization}
+The formula is attributed to Simon Plouffe in the sequence record. An earlier disproof also compares the seventh coefficients. This version connects the coefficient-wise convolution directly to multiplication of formal series and checks the final integer calculation in the Lean kernel.
+
+\sources{\href{https://oeis.org/A005310}{Problem}\enspace\textperiodcentered\enspace \href{https://github.com/mohui666/math/blob/main/lean/Proofs/A005310.lean}{Lean proof}\enspace\textperiodcentered\enspace \href{https://github.com/lefttosolve2/open-math-agents/pull/219488}{Project record}}
+\end{document}

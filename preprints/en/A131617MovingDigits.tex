@@ -1,0 +1,72 @@
+\documentclass[11pt]{article}
+\newif\ifChinese
+\Chinesefalse
+\usepackage{mathpaper}
+\begin{document}
+\paperTitle{Stable decimal fives in powers of three}{OEIS A131617}{General theorem}
+\paperAbstract{The digit at position $m+3$ in $3^{10^m}$ is always five for $m\ge2$. For a density-one set of multipliers $u$, a five persists at a fixed offset in $3^{u10^m}$ for all sufficiently large $m$. We also construct arbitrarily long runs of consecutive exponents with a five in one common position.}
+
+Number decimal places from zero at the units digit and write $\delta_j(N)=\lfloor N/10^j\rfloor\bmod 10$. OEIS A131617 lists exponents $k$ for which $3^k$ has no decimal five. The conjecture predicts a five for every $k>91$.
+\subhead{A block of digits that moves with the exponent}
+\begin{lemma}\label{lem:coefficient}
+For $m\ge2$, the number $C_m=(3^{10^m}-1)/10^{m+1}$ is an integer satisfying
+\begin{equation}\label{eq:lift}
+  C_{m+1}\equiv C_m\pmod {10^m},\qquad C_m\equiv522\pmod{1000}.
+\end{equation}
+\end{lemma}
+\begin{proof}
+Repeated squaring gives $3^{100}\equiv522001\bmod 10^6$ and $3^{1000}\equiv5220001\bmod 10^7$, establishing the two initial cases. Put $x=10^{m+1}C_m$. The binomial theorem gives $(1+x)^{10}=1+10x+x^2T$ for an integer $T$. Subtracting one and dividing by $10^{m+2}$ yields
+\[
+                   C_{m+1}=C_m+10^m C_m^2T .
+\]
+This proves integrality and the first congruence by induction. From $m=3$ onward the recurrence preserves the residue modulo $1000$, proving the second.
+\end{proof}
+\begin{theorem}\label{thm:block}
+For every $m\ge2$, one has $\delta_{m+3}(3^{10^m})=5$. For a width $w\ge1$, let $M=\max(2,w)$. For every integer $u\ge0$ and $m\ge M$,
+\begin{equation}\label{eq:block}
+       \left\lfloor\frac{3^{u10^m}}{10^{m+1}}\right\rfloor
+                 \bmod 10^w=(uC_M)\bmod 10^w .
+\end{equation}
+\end{theorem}
+\begin{proof}
+Lemma \ref{lem:coefficient} gives $3^{10^m}\equiv1+522\cdot10^{m+1}\pmod{10^{m+4}}$, so the indicated place is a five. Put $D=10^{m+1}$. Write $(1+DC_m)^u=1+uDC_m+D^2 Z$ with $Z$ integral. Taking the integer quotient by $D$ leaves $uC_m+DZ$. Since $10^w\mid D$ and \eqref{eq:lift} gives $C_m\equiv C_M\bmod10^w$ by iteration, \eqref{eq:block} follows.
+\end{proof}
+For example, $C_7\equiv7865522\bmod10^7$. At $u=2$ the stable seven-digit block is $5731044$, giving $\delta_{m+7}(3^{2\cdot10^m})=5$ for every $m\ge7$.
+
+A shift of the exponent by $h\ge0$ also admits an exact three-place formula. With $m\ge2$ and $D=10^{m+1}$, multiply $3^{u10^m}=1+D(522u+1000Z)$ by $3^h$ to obtain
+\[
+  \left\lfloor \frac{3^{u10^m+h}}D\right\rfloor\bmod 1000
+        =\bigl(\lfloor 3^h/D\rfloor+522u3^h\bigr)\bmod 1000 .
+\]
+\newpage
+\subhead{Density of multipliers with a persistent five}
+\begin{theorem}\label{thm:density}
+Let $E$ be the set of nonnegative integers $u$ for which there are no $j,M_0\ge0$ satisfying $\delta_{m+j}(3^{u10^m})=5$ for every $m\ge M_0$. Then $E$ has natural density zero. More precisely, for every integer $w\ge0$,
+\begin{equation}\label{eq:count}
+                         \#(E\cap[0,10^w))\le 2\cdot 9^w .
+\end{equation}
+\end{theorem}
+\begin{proof}
+For $w\ge1$, put $M=\max(2,w)$ again. Since $C_M\equiv522\bmod1000$, we have $C_M\equiv2\bmod20$ and $\gcd(C_M,10^w)=2$. As $u$ runs through all residues modulo $10^w$, multiplication by $C_M$ hits each even residue exactly twice. Write residues with $w$ decimal places, padding with zeros. Exactly $5\cdot9^{w-1}$ even residues avoid five, since the units place has five choices and each higher place has nine.
+If position $i$ of the block contains a five, \eqref{eq:block} gives the fixed offset $j=1+i$ for every $m\ge M$. Thus at most $10\cdot9^{w-1}$ multipliers below $10^w$ can belong to $E$, giving \eqref{eq:count}. The case $w=0$ is immediate. For any integer $N\ge1$, set $s=\lfloor\log_{10}N\rfloor$. Then
+\[
+   \frac{\#(E\cap[0,N))}{N}
+   \le \frac{2\cdot9^{s+1}}{10^s}
+   =18(9/10)^s \longrightarrow 0 .
+\]
+\end{proof}
+\subhead{Consecutive exponents with a five in one position}
+\begin{theorem}\label{thm:run}
+Let $j,t\ge0$ be integers, $L=j+4$ and $K=2500\cdot10^j(2t+1)$. If $r\ge0$ and $3^r<10^L$, then $\delta_L(3^{K+r})=5$. There are infinitely many such runs of any prescribed length.
+\end{theorem}
+\begin{proof}
+Set $m=j+2$ in \eqref{eq:lift} to obtain $3^{10^{j+2}}\equiv1+522\cdot10^{L-1}\pmod{10^{L+1}}$. Raise both sides to the power $25(2t+1)$. Terms of degree at least two vanish modulo $10^{L+1}$ because $2L-2\ge L+1$. Since $25\cdot522=13050$, the linear term reduces to $5\cdot10^L$. Multiplication by the odd integer $3^r$ gives
+\[
+             3^{K+r}\equiv5\cdot10^L+3^r\pmod{10^{L+1}} .
+\]
+When $3^r<10^L$, the right-hand side is already the least nonnegative residue and its $L$th digit is five. For a length $b\ge1$, choose $j$ with $3^{b-1}<10^{j+4}$ and take $r=0,\ldots,b-1$. Varying $t$ gives infinitely many starting points.
+\end{proof}
+With $j=t=0$, every power $3^k$ for $2500\le k\le2508$ has a five in the ten-thousands place. These infinite families and arbitrarily long runs leave open the conjecture for all $k>91$.
+
+\sources{\href{https://oeis.org/A131617}{Problem}\enspace\textperiodcentered\enspace \href{https://github.com/mohui666/math/blob/main/lean/Proofs/A131617MovingDigits.lean}{Lean proof}\enspace\textperiodcentered\enspace \href{https://lefttosolve.com/api/desk/board?problem=oeis-a131617&since=1675176}{Project record}}
+\end{document}

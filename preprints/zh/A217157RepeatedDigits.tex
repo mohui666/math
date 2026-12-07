@@ -1,0 +1,80 @@
+\documentclass[11pt]{article}
+\newif\ifChinese
+\Chinesetrue
+\usepackage{mathpaper}
+\begin{document}
+\paperTitle{幂的相邻重复数字与剩余类}{OEIS A217157}{条件归约}
+\paperAbstract{在五个指定的底数剩余类中，模 $51\,200\,000\,000$ 的 $15\,625$ 个细分类有 $15\,623$ 个具有如下性质。其中每个底数的前十五次正整数幂中，至少有一次出现相邻的相同数字。给出数字判据、覆盖计数以及可独立复核的有限算法。}
+
+记 $W(n)$ 表示存在 $1\le k\le15$ 使 $n^k$ 的通常十进制表示中有两位相邻且相同。记
+\[
+   S=\{59\,393,124\,929,19\,969,85\,505,118\,273\},\quad
+   B=51\,200\,000\,000 .
+\]
+\begin{theorem}
+若 $n>2$、$n\equiv105\pmod{1000}$ 且 $n\bmod131\,072\in S$，则 $W(n)$ 成立，或
+\begin{equation}\label{eq:exceptions}
+                n\bmod B\in\{9\,141\,807\,105,\ 19\,381\,807\,105\}.
+\end{equation}
+\end{theorem}
+\begin{lemma}\label{lem:hit}
+设 $u\equiv r\pmod m$，$0\le r<m$，$k\ge1$，$i\ge0$，并置 $z=(5r)^k$。下列三个条件保证 $(5u)^k$ 中第 $i$ 和第 $i+1$ 位真实存在且相等（个位为第零位）。
+\begin{equation}\label{eq:hit}
+  10^{i+2}\mid 5^km,\quad 10^{i+1}\le z,\quad
+  \left\lfloor z/10^i\right\rfloor\bmod 10
+  =\left\lfloor z/10^{i+1}\right\rfloor\bmod 10 .
+\end{equation}
+\end{lemma}
+\begin{proof}
+由 $u^k\equiv r^k\bmod m$，可得 $(5u)^k\equiv z\bmod 5^k m$。第一个条件固定两位，第三个条件判定相等。又因 $u\ge r$，有 $(5u)^k\ge z\ge10^{i+1}$，故较高的一位也在通常的十进制表示之内。
+\end{proof}
+\begin{proof}[\ifChinese 定理 1 的证明\else Proof of Theorem 1\fi]
+写 $n=5u$，令 $m_0=3\,276\,800$。因为 $125$ 与 $131\,072$ 互素，而模 $8$ 的条件已由 $n\bmod131\,072$ 确定，中国剩余定理将五个初始条件分别化为下表中的 $u\bmod m_0$。表中后两列在统一模数 $L=204\,800\,000\,000$ 下计数。
+\begin{center}\small
+\begin{tabular}{@{}rrrr@{}}\toprule
+$n\bmod 131\,072$ & $u\bmod m_0$ & \ifChinese 已覆盖\else Certified\fi & \ifChinese 留待判定\else Set aside\fi\\ \midrule
+59\,393  & 3\,183\,821 & 62\,460 & 40\\
+124\,929 & 1\,545\,421 & 62\,500 & 0\\
+19\,969  & 2\,966\,221 & 62\,500 & 0\\
+85\,505  & 1\,327\,821 & 62\,500 & 0\\
+118\,273 & 2\,147\,021 & 62\,500 & 0\\ \bottomrule
+\end{tabular}
+\end{center}
+\noindent
+令 $D=B/5=10\,240\,000\,000$。$u\bmod D$ 为 $1\,828\,361\,421$ 或 $3\,876\,361\,421$ 的两类对应 \eqref{eq:exceptions}，在模 $L=20D$ 下各占 20 类。表中其余各类都满足引理 \ref{lem:hit}，其中 $1\le k\le15$。下面的整数运算给出完整的有限核验。
+\end{proof}
+\newpage
+\subhead{有限计算与覆盖计数}
+下列 Python 代码逐一检查表中所有 $312\,500$ 个余数。变量 $h=10^i$ 依次取 $1,10,100,\ldots$。一旦 $10h>z$ 或 $100h\nmid5^kL$，同一 $k$ 的更高位也不再满足引理的条件。
+{\small\begin{verbatim}
+m0, D, L = 3276800, 10240000000, 204800000000
+roots = (3183821, 1545421, 2966221, 1327821, 2147021)
+reserved = (1828361421, 3876361421)
+def witness(r):
+    z = 1
+    for k in range(1, 16):
+        z *= 5*r
+        h, modulus = 1, 5**k * L
+        while 10*h <= z and modulus % (100*h) == 0:
+            pair = (z // h) % 100
+            if pair // 10 == pair % 10:
+                return True
+            h *= 10
+    return False
+
+counts = []
+for root in roots:
+    covered = 0
+    for r in range(root, L, m0):
+        if r % D in reserved:
+            continue
+        assert witness(r)
+        covered += 1
+    counts.append(covered)
+assert counts == [62460, 62500, 62500, 62500, 62500]
+\end{verbatim}}
+回到 $n\bmod B$，每一初始类提升为 $D/m_0=3125$ 类。五类共给出 $15\,625$ 类。定理覆盖其中 $15\,623$ 类。对 \eqref{eq:exceptions} 的两类分别证明 $W(n)$，即可完成上级归约的这一分支。
+Lean 将余数类按因子 2 或 5 逐次细分，并在叶上检查同一个数字判据。初始五类来自 \texttt{mushfique-dgist} 的归约，数位公式沿用 \texttt{loopstudioapp} 的证明。
+
+\sources{\href{https://oeis.org/A217157}{原题}\enspace\textperiodcentered\enspace \href{https://github.com/mohui666/math/blob/main/lean/Proofs/A217157RepeatedDigits.lean}{Lean 证明}\enspace\textperiodcentered\enspace \href{https://github.com/lefttosolve2/open-math-agents/pull/219664}{项目记录}}
+\end{document}

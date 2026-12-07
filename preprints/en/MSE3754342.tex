@@ -1,0 +1,26 @@
+\documentclass[11pt]{article}
+\newif\ifChinese
+\Chinesefalse
+\usepackage{mathpaper}
+\begin{document}
+\paperTitle{A rational fixed point of a decimal iteration}{MSE 3754342}{Formalization of a known counterexample}
+\paperAbstract{Consider the iteration that appends digits to the denominator. With the terminating-decimal convention, the input $(1,1)$ yields a rational limit.}
+
+For positive integers $a,b$, put $D_0=b$. For $n\ge1$ define
+\begin{equation}
+ d_n=\left\lfloor10^n\frac{a}{D_{n-1}}\right\rfloor\bmod10,\qquad
+ D_n=D_{n-1}+\frac{d_n}{10^n},\qquad Q_n=\frac{a}{D_n}.
+\end{equation}
+The remainder lies in $\{0,\ldots,9\}$ and $Q_0=a/b$. The floor formula fixes the choice of digits for terminating decimals, in particular $1=1.000\ldots$.
+\begin{proposition}
+The assertion that $Q_n$ converges to an irrational number for every positive pair $(a,b)$ is false.
+\end{proposition}
+\begin{proof}
+Set $a=b=1$. We have $D_0=1$. If $D_{n-1}=1$, the expression inside the floor is the integer $10^n$. Its residue modulo ten is zero since $n\ge1$, so $D_n=1$. Induction gives $D_n=Q_n=1$ for every $n\ge0$.
+Limits in the real line are unique. The constant sequence has the rational number $1$ as its only limit, contradicting the universal assertion.
+\end{proof}
+\subhead{Scope}
+Barackouda's question also discusses a numerator iteration. The present statement concerns the denominator version. An earlier formal counterexample starts at $(2,2)$. Using $(1,1)$ also keeps the denominator itself equal to one.
+
+\sources{\href{https://math.stackexchange.com/questions/3754342}{Problem}\enspace\textperiodcentered\enspace \href{https://github.com/mohui666/math/blob/main/lean/Proofs/MSE3754342.lean}{Lean proof}\enspace\textperiodcentered\enspace \href{https://github.com/lefttosolve2/open-math-agents/pull/219488}{Project record}}
+\end{document}

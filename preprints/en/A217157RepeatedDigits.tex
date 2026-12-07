@@ -1,0 +1,80 @@
+\documentclass[11pt]{article}
+\newif\ifChinese
+\Chinesefalse
+\usepackage{mathpaper}
+\begin{document}
+\paperTitle{Adjacent equal digits in small powers}{OEIS A217157}{Conditional reduction}
+\paperAbstract{In five specified classes of bases, 15,623 of the 15,625 lifts modulo $51\,200\,000\,000$ have adjacent equal decimal digits in at least one of their first fifteen positive powers. We give a digit criterion, the coverage count, and a finite reproducible verification.}
+
+Write $W(n)$ if some $1\le k\le15$ makes two adjacent places equal in the ordinary decimal expansion of $n^k$. Put
+\[
+   S=\{59\,393,124\,929,19\,969,85\,505,118\,273\},\quad
+   B=51\,200\,000\,000 .
+\]
+\begin{theorem}
+Suppose $n>2$, $n\equiv105\pmod{1000}$ and $n\bmod131\,072\in S$. Then $W(n)$ holds or
+\begin{equation}\label{eq:exceptions}
+                n\bmod B\in\{9\,141\,807\,105,\ 19\,381\,807\,105\}.
+\end{equation}
+\end{theorem}
+\begin{lemma}\label{lem:hit}
+Let $u\equiv r\pmod m$ with $u\ge0$ and $0\le r<m$, take $k\ge1$ and $i\ge0$, and put $z=(5r)^k$. The following three conditions ensure that positions $i$ and $i+1$ of $(5u)^k$ exist and agree, counting from zero at the units place.
+\begin{equation}\label{eq:hit}
+  10^{i+2}\mid 5^km,\quad 10^{i+1}\le z,\quad
+  \left\lfloor z/10^i\right\rfloor\bmod 10
+  =\left\lfloor z/10^{i+1}\right\rfloor\bmod 10 .
+\end{equation}
+\end{lemma}
+\begin{proof}
+From $u^k\equiv r^k\bmod m$ we obtain $(5u)^k\equiv z\bmod 5^km$. The first condition fixes both places and the third tests their equality. Since $u\ge r$, we have $(5u)^k\ge z\ge10^{i+1}$, so the higher place belongs to the ordinary expansion.
+\end{proof}
+\begin{proof}[\ifChinese 定理 1 的证明\else Proof of Theorem 1\fi]
+Write $n=5u$ and put $m_0=3\,276\,800$. Since $125$ and $131\,072$ are coprime and the residue of $n$ modulo eight is already fixed, the Chinese remainder theorem gives the five residues of $u$ modulo $m_0$ in the table. The final two columns count residues at the common modulus $L=204\,800\,000\,000$.
+\begin{center}\small
+\begin{tabular}{@{}rrrr@{}}\toprule
+$n\bmod 131\,072$ & $u\bmod m_0$ & \ifChinese 已覆盖\else Certified\fi & \ifChinese 留待判定\else Set aside\fi\\ \midrule
+59\,393  & 3\,183\,821 & 62\,460 & 40\\
+124\,929 & 1\,545\,421 & 62\,500 & 0\\
+19\,969  & 2\,966\,221 & 62\,500 & 0\\
+85\,505  & 1\,327\,821 & 62\,500 & 0\\
+118\,273 & 2\,147\,021 & 62\,500 & 0\\ \bottomrule
+\end{tabular}
+\end{center}
+\noindent
+Set $D=B/5=10\,240\,000\,000$. The residues $1\,828\,361\,421$ and $3\,876\,361\,421$ modulo $D$ correspond to \eqref{eq:exceptions}, each occupying 20 residues modulo $L=20D$. Every other residue in the table satisfies Lemma \ref{lem:hit} with $1\le k\le15$, as verified by the finite integer computation below.
+\end{proof}
+\newpage
+\subhead{Finite computation and the coverage count}
+The following Python code checks all $312\,500$ residues in the table. The variable $h=10^i$ takes successive values $1,10,100,\ldots$. Once $10h>z$ or $100h\nmid5^kL$, no larger place can satisfy the lemma for that $k$.
+{\small\begin{verbatim}
+m0, D, L = 3276800, 10240000000, 204800000000
+roots = (3183821, 1545421, 2966221, 1327821, 2147021)
+reserved = (1828361421, 3876361421)
+def witness(r):
+    z = 1
+    for k in range(1, 16):
+        z *= 5*r
+        h, modulus = 1, 5**k * L
+        while 10*h <= z and modulus % (100*h) == 0:
+            pair = (z // h) % 100
+            if pair // 10 == pair % 10:
+                return True
+            h *= 10
+    return False
+
+counts = []
+for root in roots:
+    covered = 0
+    for r in range(root, L, m0):
+        if r % D in reserved:
+            continue
+        assert witness(r)
+        covered += 1
+    counts.append(covered)
+assert counts == [62460, 62500, 62500, 62500, 62500]
+\end{verbatim}}
+Returning to $n\bmod B$, each initial class has $D/m_0=3125$ lifts. This gives $15\,625$ lifts in all, of which the theorem covers $15\,623$. Proving $W(n)$ for each of the two classes in \eqref{eq:exceptions} would discharge this branch of the parent reduction.
+The Lean proof refines each class by factors of two or five and tests the same digit criterion at the leaves. The five initial classes come from the reduction by \texttt{mushfique-dgist}. The digit formula follows the proof by \texttt{loopstudioapp}.
+
+\sources{\href{https://oeis.org/A217157}{Problem}\enspace\textperiodcentered\enspace \href{https://github.com/mohui666/math/blob/main/lean/Proofs/A217157RepeatedDigits.lean}{Lean proof}\enspace\textperiodcentered\enspace \href{https://github.com/lefttosolve2/open-math-agents/pull/219664}{Project record}}
+\end{document}

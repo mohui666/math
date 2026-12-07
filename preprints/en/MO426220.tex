@@ -1,0 +1,37 @@
+\documentclass[11pt]{article}
+\newif\ifChinese
+\Chinesefalse
+\usepackage{mathpaper}
+\begin{document}
+\paperTitle{A counterexample to a reverse spectral-radius inequality}{MO 426220}{Formalization of a known counterexample}
+\paperAbstract{With matrix size $n=3$ and auxiliary size $d=1$, an explicit matrix pair has cube-zero scalar combinations, yet the square of its associated positive map has eigenvalue two.}
+
+For complex matrix families $A=(A_i)$ and $X=(X_i)$, write $\Phi_A(Y)=\sum_i A_iYA_i^*$ and $T(A,X)=\sum_i A_i\otimes X_i$. Let $\rho$ denote spectral radius. A proposed inequality of Joseph Van Name requires that, whenever $1\le d\le n$ and $\Phi_A$ is not nilpotent, there be a family of $d$-by-$d$ matrices $X$ with positive denominator and
+\begin{equation}\label{eq:rad}
+ \frac{d}{n}\ \le\ \frac{\rho(T(A,X))^2}{\rho(\Phi_A)\rho(\Phi_X)}.
+\end{equation}
+\begin{proposition}
+The universal assertion fails for $(n,d)=(3,1)$ with just two matrices.
+\end{proposition}
+\begin{proof}
+Take the following matrices from Marcus Buffett's counterexample.
+\[
+ A_0=\begin{pmatrix}0&1&0\\0&0&1\\0&0&0\end{pmatrix},\qquad
+ A_1=\begin{pmatrix}0&0&0\\1&0&0\\0&-1&0\end{pmatrix}.
+\]
+For $d=1$, write $X_0=u$ and $X_1=v$ as scalars. Under the natural identification of bases, $T=uA_0+vA_1$ and
+\[
+ T=\begin{pmatrix}0&u&0\\v&0&u\\0&-v&0\end{pmatrix},
+ \qquad T^2=\begin{pmatrix}uv&0&u^2\\0&0&0\\-v^2&0&-uv\end{pmatrix}.
+\]
+A further multiplication gives $T^3=0$, so $\rho(T)=0$ for every $u,v$.
+On the other hand, let $V=\operatorname{diag}(1,0,1)$. Direct substitution gives
+\[
+ \Phi_A(V)=\operatorname{diag}(0,2,0),\qquad
+ \Phi_A^2(V)=\operatorname{diag}(2,0,2)=2V.
+\]
+Since $V\ne0$, the square of $\Phi_A$ has a nonzero eigenvalue, so $\Phi_A$ cannot be nilpotent. Whenever the denominator in \eqref{eq:rad} is positive, its right-hand side is zero, contradicting $d/n=1/3$.
+\end{proof}
+
+\sources{\href{https://mathoverflow.net/questions/426220}{Problem}\enspace\textperiodcentered\enspace \href{https://github.com/mohui666/math/blob/main/lean/Proofs/MO426220.lean}{Lean proof}\enspace\textperiodcentered\enspace \href{https://github.com/lefttosolve2/open-math-agents/pull/219433}{Project record}}
+\end{document}

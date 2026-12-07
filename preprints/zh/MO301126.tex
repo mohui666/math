@@ -1,0 +1,40 @@
+\documentclass[11pt]{article}
+\newif\ifChinese
+\Chinesetrue
+\usepackage{mathpaper}
+\begin{document}
+\paperTitle{三个有界幂和的有限判定}{MO 301126}{既有结果的形式化}
+\paperAbstract{固定区间内样本的前两个幂和后，三次幂和的最大值可在有限个重数候选中取得。三次多项式的常数项扰动给出极值样本的形状。}
+
+设 $m\ge1$ 为整数，$a_1,a_2,a_3>0$，$U=1/4$。问题是能否找到 $x_1,\dots,x_m\in[0,U]$，使
+\begin{equation}\label{eq:moments}
+   \sum x_i=a_1,\qquad \sum x_i^2=a_2,\qquad \sum x_i^3\ge a_3 .
+\end{equation}
+\begin{theorem}
+对每个 $r=0,\ldots,m-1$，令 $z=m-1-r$，$S=a_1-zU$，$Q=a_2-zU^2$。当 $r>0$ 时，若 $(r+1)Q<S^2$ 即舍去此候选，否则令
+\begin{equation}\label{eq:candidates}
+   d=\sqrt{\frac{(r+1)Q-S^2}{r}},\qquad
+   \ell=\frac{S-d}{r+1},\qquad v=\frac{S+rd}{r+1}.
+\end{equation}
+当 $r=0$ 时取 $\ell=v=S$。式 \eqref{eq:moments} 可行，当且仅当某个候选满足 $0\le\ell\le v\le U$，且由 $r$ 个 $\ell$、一个 $v$ 和 $z$ 个 $U$ 组成的样本满足 \eqref{eq:moments}。
+\end{theorem}
+\begin{lemma}
+若 $0\le a<b\le c<U$，则可用 $[0,U]$ 中三个新数替换 $a,b,c$，保持一次和与平方和，严格增大立方和。
+\end{lemma}
+\begin{proof}
+令 $f(t)=(t-a)(t-b)(t-c)$、$h=(a+b)/2$。因为 $f(h)>0$、$f(U)>0$，取 $0<e<\min(f(h),f(U))$。由介值定理，$f(t)=e$ 分别在 $(a,h),(h,c),(c,U)$ 中有根 $x,y,z'$，这一论证也适用于 $b=c$。
+比较 $f(t)-e$ 与 $f(t)$ 的系数，根的前两个基本对称和 $s_1,s_2$ 均保持不变，乘积 $s_3$ 增加 $e$。平方和为 $s_1^2-2s_2$，立方和为 $s_1^3-3s_1s_2+3s_3$，故立方和恰增加 $3e$。
+\end{proof}
+\begin{proof}[\ifChinese 定理 1 的证明\else Proof of Theorem 1\fi]
+假设 \eqref{eq:moments} 有解。盒子 $[0,U]^m$ 中满足前两个等式的集合非空且闭，因而紧。取一个使立方和最大的向量，记其最小坐标为 $s$。若至少有两个坐标严格落在 $(s,U)$ 中，将它们按 $b\le c$ 排列，再取一个等于 $s$ 的坐标。引理给出的替换违背最大性。因此最多只有一个坐标严格介于 $s$ 与 $U$ 之间。
+将这个坐标记为 $v$，若不存在，就选一个最小坐标作为 $v$。余下坐标中，先数出 $r$ 个等于 $s$ 的，其余 $z=m-1-r$ 个全等于 $U$。于是 $S=rs+v$、$Q=rs^2+v^2$。当 $r>0$，
+\[
+    (r+1)Q-S^2=r(v-s)^2 .
+\]
+由于 $v\ge s$，式 \eqref{eq:candidates} 恢复出 $\ell=s$ 和 $v$。当 $r=0$ 时只留下一个 $v=S$，$\ell$ 没有实际重数。极大值至少等于原样本的立方和，故第三个条件也成立。反向直接取候选中的 $m$ 个数即可。
+\end{proof}
+\subhead{出处}
+问题由 Sihuang Hu 提出。\href{https://mathoverflow.net/a/333885}{River Li 的回答}将问题化为立方和极大化。此形式化沿用 Connor Anderson 的已收录证明，并将除一个指定坐标外的所有坐标用一次重数计数处理。
+
+\sources{\href{https://mathoverflow.net/questions/301126}{原题}\enspace\textperiodcentered\enspace \href{https://github.com/mohui666/math/blob/main/lean/Proofs/MO301126.lean}{Lean 证明}\enspace\textperiodcentered\enspace \href{https://github.com/lefttosolve2/open-math-agents/pull/219488}{项目记录}}
+\end{document}

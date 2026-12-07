@@ -1,0 +1,42 @@
+\documentclass[11pt]{article}
+\newif\ifChinese
+\Chinesetrue
+\usepackage{mathpaper}
+\begin{document}
+\paperTitle{三的幂的末 146 位 · 第一段}{OEIS A131617}{有限区间证明}
+\paperAbstract{通过模 $10^{146}$ 的递推和有限证书，验证所列的五十万个连续指数。本文给出覆盖区间的分块以及可独立运行的复算程序。}
+
+记 $M=10^{146}$，$r_k$ 为 $3^k$ 除以 $M$ 所得的最小非负余数。其十进制展开与 $3^k$ 的末 146 位一致，可以在左侧补零，因为补零不会引入数字 5。
+\begin{theorem}
+对每个整数 $a\le k\le b$，$r_k$ 的十进制展开都含有 5，其中
+\[
+  a=1\,000\,000\,001,\qquad b=1\,000\,500\,000.
+\]
+\end{theorem}
+\begin{proof}
+为求初值 $r_a$，使用模 $M$ 的平方乘算法。具体地，将指数写作 $e=2q+\delta$，$\delta\in\{0,1\}$，用 $(c^2)^q c^\delta$ 代替 $c^e$，每一步都取余。区间内的指数小于 $2^{32}$，所以 32 次二分足够。此后用
+\begin{equation}\label{eq:walk}
+        r_{k+1}=(3r_k)\bmod M .
+\end{equation}
+归纳即得每次检测的整数确实是 $3^k\bmod M$。检测时反复取 $x\bmod1000$ 和 $\lfloor x/1000\rfloor$，最多看 49 组。查表的第 $j$ 个二进制位对应 $0\le j<1000$，命中表示 $j$ 的三位十进制表示中有 5。Lean 对全部 1000 个表项检查了这项蕴涵。因此任何命中都对应 $x$ 的真实数位。
+把指数写成 $a+25\,000\,s+1\,000\,t+i$，其中 $0\le s<20$、$0\le t<25$、$0\le i<1\,000$。整除带余保证每个指数恰好有一组下标。在每个千项块的起点重新用平方乘算法求余数，再应用 \eqref{eq:walk}。对应 Lean 文件的 20 个证书均由内核化简为真，故这 $20\cdot25\cdot1\,000$ 项全部命中。
+\end{proof}
+\subhead{独立复算}
+下列 Python 程序直接检查十进制字符串。从右向左寻找第一个 5，个位记作第零位。本区间内，该位置的最大值是 145，首次达到该值的指数为 $1\,000\,068\,391$。这一统计量用于复核，定理本身仅要求数位存在。
+{\small\begin{verbatim}
+a, b = 1000000001, 1000500000
+M = 10**146
+x = pow(3, a, M)
+best, first = -1, None
+for k in range(a, b + 1):
+    i = str(x)[::-1].find("5")
+    assert i >= 0
+    if i > best:
+        best, first = i, k
+    x = 3*x % M
+assert (best, first) == (145, 1000068391)
+\end{verbatim}}
+此结论只覆盖所列区间。平方乘及严格求值的写法沿用早期 A131617 证书中署名 TerryFYL、woud420 的工作。
+
+\sources{\href{https://oeis.org/A131617}{原题}\enspace\textperiodcentered\enspace \href{https://github.com/mohui666/math/blob/main/lean/Proofs/A131617IntervalOne.lean}{Lean 证明}\enspace\textperiodcentered\enspace \href{https://github.com/lefttosolve2/open-math-agents/pull/219664}{项目记录}}
+\end{document}

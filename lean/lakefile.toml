@@ -1,0 +1,24 @@
+name = "mohui_math"
+version = "0.1.0"
+defaultTargets = ["Proofs"]
+
+[[require]]
+name = "mathlib"
+scope = "leanprover-community"
+rev = "v4.33.1"
+
+[[lean_lib]]
+name = "OMAStatements"
+srcDir = ".lake/registry"
+globs = ["OMAStatements.+"]
+
+[[lean_lib]]
+name = "OMAReductions"
+srcDir = ".lake/registry"
+globs = ["OMAReductions.+"]
+
+# Each proof is a separate module. Several upstream challenges use the same
+# declaration name, so the collection deliberately has no aggregate import.
+[[lean_lib]]
+name = "Proofs"
+globs = ["Proofs.+"]

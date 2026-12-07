@@ -1,0 +1,23 @@
+mohui666/math
+
+The Lean files in lean/Proofs/ reproduce versions submitted or published by
+mohui666 in the Left to Solve project. Each entry in CONTENTS.md links to its
+source problem and to the exact revision from which the file was copied.
+Original notices and acknowledgements in those files are retained.
+
+The archived Lean sources retain the Apache License, Version 2.0 (LICENSE).
+The notices for the Left to Solve registry and formalizations appear in
+NOTICE.upstream.
+
+The Chinese and English manuscripts in preprints/ and their typeset PDFs
+are published by mohui666. Original expository text, translations, and
+typesetting remain credited to this collection. Material taken or adapted
+from source texts retains its source license. For the OEIS and Stack Exchange
+material covered by NOTICE.upstream, see:
+https://creativecommons.org/licenses/by-sa/4.0/
+
+The manuscripts are new expositions of the indicated results. They link to
+OEIS, MathOverflow, or Mathematics Stack Exchange as applicable. Mathematical
+arguments and counterexamples with a known prior source are credited in the
+respective manuscripts. Credit the original contributors as well as this
+collection when reusing attributed text.

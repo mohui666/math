@@ -1,0 +1,38 @@
+\documentclass[11pt]{article}
+\newif\ifChinese
+\Chinesefalse
+\usepackage{mathpaper}
+\begin{document}
+\paperTitle{Three- and four-step descent in a greatest-prime-factor iteration}{OEIS A083557}{Conditional reduction}
+\paperAbstract{Iterate the greatest prime factor of $3x+2$ from an odd starting value. On a branch where the second iterate is known, two types of prime chain remain after a three- or four-step descent argument.}
+
+For an integer $N\ge2$, let $P(N)$ be its greatest prime factor. Set $x_0=m$ and $x_{i+1}=P(3x_i+2)$. The original question concerns eventual periodicity. We study the branch where $m\ge10\,000$ is odd, $3m+2$ is prime, and a prime $q\ge m$ satisfies
+\[
+                      9m+8=cq,\qquad c\in\{5,7\}.
+\]
+Call $0<x_i<m$ a descent. Each of the following hypotheses asserts that a descent exists in the indicated case.
+\begin{enumerate}[label=\textup{(H\arabic*)}]
+\item The number $3q+2$ is prime.
+\item We have $c=5$ and $3q+2=5r$ for a prime $r\ge m$ such that $3r+2$ is prime.
+\end{enumerate}
+\begin{theorem}
+On this branch, outside the two indicated cases, either $x_3$ or $x_4$ is a descent. Consequently \textup{(H1)} and \textup{(H2)} together imply descent throughout the branch.
+\end{theorem}
+\begin{proof}
+Primality gives $x_1=3m+2$. Since $3x_1+2=cq$ and $q>c$, we have $x_2=q$. If $3q+2$ is composite, write $3q+2=rk$ with $r=P(3q+2)=x_3$. The third iterate descends when $r<m$. Assume henceforth that $r\ge m$.
+The bound $q\le(9m+8)/5$ gives
+\[
+              1< k=\frac{3q+2}{r}
+              \le\frac{27m+34}{5m}<6.
+\]
+The integer $3q+2$ is odd and coprime to three, so $k=5$. If $c=7$, then $r=(27m+38)/35<m$, a contradiction. Hence $c=5$ and $r=(27m+34)/25$.
+If $3r+2$ is also composite, write $3r+2=s\ell$ with $s=P(3r+2)=x_4$. If $s\ge m$, then
+\[
+                   1<\ell\le\frac{81m+152}{25m}<4.
+\]
+Yet $3r+2$ is odd and coprime to three, excluding both 2 and 3 as values of $\ell$. Thus $s<m$, giving descent at the fourth step. Both greatest prime factors are positive. The remaining prime cases are precisely those in \textup{(H1)} and \textup{(H2)}.
+\end{proof}
+Descent along the two prime chains remains open in this argument.
+
+\sources{\href{https://oeis.org/A083557}{Problem}\enspace\textperiodcentered\enspace \href{https://github.com/mohui666/math/blob/main/lean/Proofs/A083557Descent.lean}{Lean proof}\enspace\textperiodcentered\enspace \href{https://github.com/lefttosolve2/open-math-agents/pull/219664}{Project record}}
+\end{document}

@@ -1,0 +1,42 @@
+\documentclass[11pt]{article}
+\newif\ifChinese
+\Chinesefalse
+\usepackage{mathpaper}
+\begin{document}
+\paperTitle{A five in the last 146 digits, interval II}{OEIS A131617}{Finite verification}
+\paperAbstract{A recurrence modulo $10^{146}$ and finite certificates verify a specified block of half a million consecutive exponents. We give the exact partition and an independently executable replay.}
+
+Write $M=10^{146}$ and let $r_k$ be the least nonnegative residue of $3^k$ modulo $M$. With leading zeros allowed it gives the last 146 places of $3^k$. Padding does not affect the presence of a five.
+\begin{theorem}
+For every integer $a\le k\le b$, the decimal expansion of $r_k$ contains a five, where
+\[
+  a=1\,000\,500\,001,\qquad b=1\,001\,000\,000.
+\]
+\end{theorem}
+\begin{proof}
+Compute $r_a$ by repeated squaring modulo $M$. Writing $e=2q+\delta$ with $\delta\in\{0,1\}$ replaces $c^e$ by $(c^2)^q c^\delta$, reducing after each multiplication. All exponents used here are below $2^{32}$, so 32 halvings suffice. Then advance by
+\begin{equation}\label{eq:walk}
+        r_{k+1}=(3r_k)\bmod M .
+\end{equation}
+By induction, the value tested at each step is exactly $3^k\bmod M$. To inspect it, repeatedly take $x\bmod1000$ and replace $x$ by $\lfloor x/1000\rfloor$, using at most 49 groups. For $0\le j<1000$, bit $j$ of the lookup mask certifies a five in the three-digit representation of $j$ whenever the bit is set. Lean checks this implication on all 1,000 table entries. A hit therefore comes from a genuine digit of $x$.
+Write each exponent as $a+25\,000\,s+1\,000\,t+i$ with $0\le s<20$, $0\le t<25$, and $0\le i<1\,000$. Euclidean division makes the representation unique. Each block of one thousand starts with an independently computed modular power and then follows \eqref{eq:walk}. The Lean kernel reduces all 20 grouped certificates to true. Together they give a hit for every one of the $20\cdot25\cdot1\,000$ entries.
+\end{proof}
+\subhead{Independent replay}
+The following Python replay inspects decimal strings directly. With units at position zero, the maximum position of the rightmost five is 127, first attained at $k=1\,000\,608\,724$. This gives a numerical cross-check of the scan.
+{\small\begin{verbatim}
+a, b = 1000500001, 1001000000
+M = 10**146
+x = pow(3, a, M)
+best, first = -1, None
+for k in range(a, b + 1):
+    i = str(x)[::-1].find("5")
+    assert i >= 0
+    if i > best:
+        best, first = i, k
+    x = 3*x % M
+assert (best, first) == (127, 1000608724)
+\end{verbatim}}
+This conclusion covers the displayed interval. The modular powering and strict-evaluation helpers follow earlier A131617 certificates crediting TerryFYL and woud420.
+
+\sources{\href{https://oeis.org/A131617}{Problem}\enspace\textperiodcentered\enspace \href{https://github.com/mohui666/math/blob/main/lean/Proofs/A131617IntervalTwo.lean}{Lean proof}\enspace\textperiodcentered\enspace \href{https://github.com/lefttosolve2/open-math-agents/pull/219664}{Project record}}
+\end{document}

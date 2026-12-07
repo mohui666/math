@@ -1,0 +1,72 @@
+\documentclass[11pt]{article}
+\newif\ifChinese
+\Chinesetrue
+\usepackage{mathpaper}
+\begin{document}
+\paperTitle{三的幂中数字 5 的位置}{OEIS A131617}{一般性结果}
+\paperAbstract{证明对每个 $m\ge2$，$3^{10^m}$ 的第 $m+3$ 位都是 5（个位为第零位）。更一般地，对自然密度为 1 的乘数 $u$，可以在所有充分大的 $3^{u10^m}$ 中指定一个固定偏移的 5。另构造任意长的连续指数段，使对应的三的幂在同一位置含 5。}
+
+个位记作第零位，令 $\delta_j(N)=\lfloor N/10^j\rfloor\bmod 10$。OEIS A131617 收录满足 $3^k$ 的十进制展开没有 5 的指数 $k$。原猜想断言每个 $k>91$ 都会出现 5。
+\subhead{随指数尺度移动的数位块}
+\begin{lemma}\label{lem:coefficient}
+若 $m\ge2$，则 $C_m=(3^{10^m}-1)/10^{m+1}$ 为整数，且
+\begin{equation}\label{eq:lift}
+  C_{m+1}\equiv C_m\pmod {10^m},\qquad C_m\equiv522\pmod{1000}.
+\end{equation}
+\end{lemma}
+\begin{proof}
+反复平方取模给出 $3^{100}\equiv522001\bmod 10^6$ 和 $3^{1000}\equiv5220001\bmod 10^7$。这给出 $C_2,C_3$ 的首两例。令 $x=10^{m+1}C_m$。由二项式展开 $(1+x)^{10}=1+10x+x^2T$，其中 $T$ 为整数。减 1 后除以 $10^{m+2}$，得
+\[
+                   C_{m+1}=C_m+10^m C_m^2T .
+\]
+这同时给出整性与第一个同余。自 $m=3$ 起，递推保留模 $1000$ 的余数，故第二式成立。
+\end{proof}
+\begin{theorem}\label{thm:block}
+对任意 $m\ge2$，有 $\delta_{m+3}(3^{10^m})=5$。对宽度 $w\ge1$，令 $M=\max(2,w)$。每当 $u\ge0$、$m\ge M$，有
+\begin{equation}\label{eq:block}
+       \left\lfloor\frac{3^{u10^m}}{10^{m+1}}\right\rfloor
+                 \bmod 10^w=(uC_M)\bmod 10^w .
+\end{equation}
+\end{theorem}
+\begin{proof}
+由引理 \ref{lem:coefficient}，$3^{10^m}\equiv1+522\cdot10^{m+1}\pmod{10^{m+4}}$，故所指位置是 5。再置 $D=10^{m+1}$。将 $(1+DC_m)^u$ 写成 $1+uDC_m+D^2 Z$，其中 $Z$ 为整数。除以 $D$ 向下取整后得 $uC_m+DZ$。因为 $10^w\mid D$，且 \eqref{eq:lift} 逐步给出 $C_m\equiv C_M\bmod10^w$，即得 \eqref{eq:block}。
+\end{proof}
+例如 $C_7\equiv7865522\bmod10^7$。取 $u=2$ 时，稳定的七位块为 $5731044$，所以每个 $m\ge7$ 都有 $\delta_{m+7}(3^{2\cdot10^m})=5$。
+
+若再将指数平移 $h\ge0$，三位块还能显式计算。对 $m\ge2$ 令 $D=10^{m+1}$，将 $3^{u10^m}=1+D(522u+1000Z)$ 乘以 $3^h$，得到
+\[
+  \left\lfloor \frac{3^{u10^m+h}}D\right\rfloor\bmod 1000
+        =\bigl(\lfloor 3^h/D\rfloor+522u3^h\bigr)\bmod 1000 .
+\]
+\newpage
+\subhead{具有固定偏移的乘数有多密}
+\begin{theorem}\label{thm:density}
+称非负整数 $u$ 具有固定偏移，若存在 $j,M_0\ge0$，使每个 $m\ge M_0$ 均有 $\delta_{m+j}(3^{u10^m})=5$。记不具有固定偏移的乘数集合为 $E$，则 $E$ 的自然密度为零。更具体地，对所有整数 $w\ge0$ 有
+\begin{equation}\label{eq:count}
+                         \#(E\cap[0,10^w))\le 2\cdot 9^w .
+\end{equation}
+\end{theorem}
+\begin{proof}
+对 $w\ge1$，仍令 $M=\max(2,w)$。由 $C_M\equiv522\bmod1000$ 得 $C_M\equiv2\bmod20$，故 $\gcd(C_M,10^w)=2$。当 $u$ 遍历模 $10^w$ 的所有剩余类时，$uC_M$ 对每个偶数剩余类恰取两次。把余数写满 $w$ 位，则其中没有 5 的偶数恰有 $5\cdot9^{w-1}$ 个，因为个位有五种选择，较高各位均有九种。
+若该块的第 $i$ 位是 5，则由 \eqref{eq:block}，对所有 $m\ge M$ 都可固定 $j=1+i$。所以在 $[0,10^w)$ 中至多 $10\cdot9^{w-1}$ 个乘数属于 $E$，从而得 \eqref{eq:count}，而 $w=0$ 时直接成立。对任意整数 $N\ge1$，取 $s=\lfloor\log_{10}N\rfloor$，便有
+\[
+   \frac{\#(E\cap[0,N))}{N}
+   \le \frac{2\cdot9^{s+1}}{10^s}
+   =18(9/10)^s \longrightarrow 0 .
+\]
+\end{proof}
+\subhead{同一位置含 5 的连续指数段}
+\begin{theorem}\label{thm:run}
+对整数 $j,t\ge0$，令 $L=j+4$，$K=2500\cdot10^j(2t+1)$。凡 $r\ge0$ 满足 $3^r<10^L$，就有 $\delta_L(3^{K+r})=5$。对任意指定长度，都有无穷多段这样的连续指数。
+\end{theorem}
+\begin{proof}
+在 \eqref{eq:lift} 中取 $m=j+2$，得 $3^{10^{j+2}}\equiv1+522\cdot10^{L-1}\pmod{10^{L+1}}$。两边取 $25(2t+1)$ 次幂。二次及更高次项都含有 $10^{2L-2}$，故取模后消失。因 $25\cdot522=13050$，一次项化为 $5\cdot10^L\bmod10^{L+1}$。两边再乘以奇数 $3^r$，得
+\[
+             3^{K+r}\equiv5\cdot10^L+3^r\pmod{10^{L+1}} .
+\]
+右端在 $3^r<10^L$ 时已经是最小非负余数，第 $L$ 位为 5。给定长度 $b\ge1$，选择 $j$ 使 $3^{b-1}<10^{j+4}$，再取 $r=0,\ldots,b-1$。改变 $t$ 即得无穷多个起点。
+\end{proof}
+取 $j=t=0$，便得到 $k=2500,\ldots,2508$ 的所有 $3^k$ 万位均为 5。原猜想还要求对每个 $k>91$ 证明某一数位为 5，这一点仍待解决。
+
+\sources{\href{https://oeis.org/A131617}{原题}\enspace\textperiodcentered\enspace \href{https://github.com/mohui666/math/blob/main/lean/Proofs/A131617MovingDigits.lean}{Lean 证明}\enspace\textperiodcentered\enspace \href{https://lefttosolve.com/api/desk/board?problem=oeis-a131617&since=1675176}{项目记录}}
+\end{document}

@@ -1,0 +1,32 @@
+\documentclass[11pt]{article}
+\newif\ifChinese
+\Chinesefalse
+\usepackage{mathpaper}
+\begin{document}
+\paperTitle{An odd-square value of the abundance function}{OEIS A188484}{Formalization of a known counterexample}
+\paperAbstract{The abundance of a positive integer is $\sigma(n)-2n$. The divisor sums of three coprime prime powers give an explicit positive odd square.}
+
+\begin{proposition}
+There is a positive integer $n$ for which $\sigma(n)-2n$ is the square of an odd integer, where $\sigma(n)=\sum_{d\mid n}d$.
+\end{proposition}
+\begin{proof}
+Take $n=550\,564=2^2\cdot7^2\cdot53^2$. Each positive divisor is uniquely of the form $2^i7^j53^k$ with $0\leq i,j,k\leq2$. Summing independently over the three exponents gives
+\[
+\begin{aligned}
+\sigma(n)&=(1+2+4)(1+7+49)(1+53+2\,809)\\
+         &=7\cdot57\cdot2\,863=1\,142\,337.
+\end{aligned}
+\]
+Hence
+\[
+   \sigma(n)-2n
+   =1\,142\,337-1\,101\,128
+   =41\,209=203^2=(2\cdot101+1)^2.
+\]
+Since $n\ge1$ and $203$ is odd, this gives the required counterexample.
+\end{proof}
+\subhead{Provenance and formalization}
+Sidney Kravitz's conjecture and its counterexamples are recorded in \href{https://oeis.org/A188484}{A188484} and \href{https://oeis.org/A188486}{A188486}. This formalization uses the known witness $550\,564$. Lean applies multiplicativity of the divisor sum to the three coprime factors in the natural numbers and verifies the final equality in the integers.
+
+\sources{\href{https://oeis.org/A188484}{Problem}\enspace\textperiodcentered\enspace \href{https://github.com/mohui666/math/blob/main/lean/Proofs/A188484.lean}{Lean proof}\enspace\textperiodcentered\enspace \href{https://github.com/lefttosolve2/open-math-agents/pull/219488}{Project record}}
+\end{document}

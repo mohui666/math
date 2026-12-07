@@ -1,0 +1,31 @@
+\documentclass[11pt]{article}
+\newif\ifChinese
+\Chinesetrue
+\usepackage{mathpaper}
+\begin{document}
+\paperTitle{阶乘之后的素数与合数偏移}{OEIS A160433}{条件归约}
+\paperAbstract{对每个阶乘，存在任意大的素数与它相差一个合数。另一个问题是首个超过 $n!+1$ 的素数与 $n!$ 之差是否总为素数。我们给出只涉及有限窗口内两类因子分解的充分条件。}
+
+固定 $n\ge0$，记 $F=n!$，将大于 $F+1$ 的素数依次记为 $p_1<p_2<\cdots$。设 $a(n)$ 为首个使 $p_i-F$ 为合数的下标 $i\ge1$。
+\begin{proposition}
+对每个界 $B$，都存在素数 $p>\max(B,F+1)$，使 $p-F$ 为合数。因此 $a(n)$ 总有定义。
+\end{proposition}
+\begin{proof}
+取素数 $q>F$，则 $\gcd(F,q)=1$。由狄利克雷算术级数定理，可取 $p\equiv F\pmod q$ 为素数，且 $p>\max(B,F+q)$。于是 $p-F$ 被 $q$ 整除且大于 $q$。该素数必出现在上述递增序列中，故合数偏移的下标集合非空。
+\end{proof}
+对所有 $n$ 和所有 $d\le F+2$，当 $F+d$ 为素数时，考虑以下两个素数间隙假设。每条都断言存在素数 $t$ 满足 $F+1<t<F+d$，对应的因子条件如下。
+\begin{enumerate}[label=\textup{(H\arabic*)}]
+\item $d=qr$，其中 $q,r$ 均为素数，且 $n<q\le r$。
+\item $d=quv$，其中 $q,u$ 为素数，$v$ 为整数，且 $n<q\le u\le v$。
+\end{enumerate}
+\begin{theorem}
+在 \textup{(H1)}、\textup{(H2)} 下，首个偏移 $p_1-F$ 是素数，因而对每个 $n\ge0$ 有 $a(n)\ge2$。
+\end{theorem}
+\begin{proof}
+由伯特兰定理，在 $(F+1,2(F+1)]$ 内至少有一个素数。故 $d=p_1-F$ 满足 $2\le d\le F+2$。若 $d$ 为合数，令 $q$ 为其最小素因子，写 $d=qr$，则 $q\le r$。若 $q\le n$，则 $q\mid F$，从而 $q\mid F+d=p_1$。这与 $q\le F<p_1$ 及 $p_1$ 为素数矛盾，故 $q>n$。
+若 $r$ 为素数，则应用 \textup{(H1)}。否则取 $u$ 为 $r$ 的最小素因子，写 $r=uv$。由最小性有 $q\le u\le v$，可用 \textup{(H2)}。两种情况下都会得到严格介于 $F+1$ 和 $p_1$ 之间的素数，与 $p_1$ 的定义矛盾。所以 $d$ 为素数。结合命题 1，下标 $a(n)$ 存在且大于 1。
+\end{proof}
+任意大合数偏移的存在是无条件的。关于首个偏移的下界仍依赖上述两个假设。
+
+\sources{\href{https://oeis.org/A160433}{原题}\enspace\textperiodcentered\enspace \href{https://github.com/mohui666/math/blob/main/lean/Proofs/A160433PrimeOffsets.lean}{Lean 证明}\enspace\textperiodcentered\enspace \href{https://github.com/lefttosolve2/open-math-agents/pull/219664}{项目记录}}
+\end{document}

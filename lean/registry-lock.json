@@ -1,0 +1,25 @@
+{
+  "revision": "a551c4a27c6c176437347d0dfa7a089d07986c3c",
+  "files": {
+    "reductions/oeis-a083557.R1.H2.R1.H1.R1.lean": "fdc6874a675c50717818876ce1e00b8d2d7afa743adfcf2b3c3fdadd5b8b911b",
+    "reductions/oeis-a083557.R1.H2.R1.lean": "a64fb1bbe435159ab9e4cc236115567af941c6b562c83c333abd288e8645536c",
+    "reductions/oeis-a083557.R1.lean": "efc300ea3b7868349dde37c712fb773a8370e661e8b42d6ad5a4d412687b74fb",
+    "reductions/oeis-a131617.R1.H2.R2.H1.R1.lean": "54fe4e6bf805c0deb2a7ffc994553b68d27a2fb04953612928e07266d04aaf46",
+    "reductions/oeis-a131617.R1.H2.R2.lean": "41ccec0bfb09af4737565df02d1cb383ad298288bd297cd3ae2f1edb42593a86",
+    "reductions/oeis-a131617.R1.lean": "1a41ad95953607682136b43113d18810fb7c24027c34db637b4abf8a247c8ef1",
+    "reductions/oeis-a160433.R1.lean": "e5984ac3c19de8f088e0887f6b87c89d1f951529ed8cf51cbad502020a8b1b6b",
+    "reductions/oeis-a217157.R1.H1.R2.H2.R1.lean": "5fc32838770bee50325c832e822e3760889b7d86679080d44b72eac2c18afd74",
+    "reductions/oeis-a217157.R1.H1.R2.lean": "56c415f23cd4f6c921f6094623ca5ee34cc59abf05b55ccaf264434f551f48b1",
+    "reductions/oeis-a217157.R1.lean": "fb942818ccdfcabdfd21a0c98e06e2467f7dce56900feff8bf8cdc45632decb6",
+    "statements/mo-301126.lean": "f5dc5e4b37bbb9a94ec0895d9bc0c70671dd5349aee3c0f6691679a224330ee8",
+    "statements/mo-426220.lean": "0ddb221a403e420d909db484b3fce66e80f692722d7e89cc99223f92d6ba4fcc",
+    "statements/mo-433111.lean": "d12eb608b867a2a788e9d991c4403a0284b2b20007e22740272d36d5b413ef1a",
+    "statements/mse-3754342.lean": "1fa0ea9e260a339fe9ab832630609df86c858473920e39796481ffc060f2057d",
+    "statements/oeis-a005310.lean": "7c4616b1e2de48f06a670a7238473e1a2831283030ffc7dec96cb6a48ab66cd2",
+    "statements/oeis-a083557.lean": "d619cebc8ec98bb496906da898ee7bade3ce4e34e5290858f5e385ba1dc46f72",
+    "statements/oeis-a131617.lean": "ec365a20c18893dd3daa69c4d7eff89dda9342162a6791b0692d0a811a3424ef",
+    "statements/oeis-a160433.lean": "c9ceae796bcfdb8a621387783f3455fb65692d3b8cd833abd856a58a28968638",
+    "statements/oeis-a188484.lean": "0fda6d70e7491610085feaf1a8a94f3ac425976f996b19d89efaee333c87ee5e",
+    "statements/oeis-a217157.lean": "183030f7b97d5b9fa1481e6d80bca6d67502363228eac810dadb5b21ff245f01"
+  }
+}

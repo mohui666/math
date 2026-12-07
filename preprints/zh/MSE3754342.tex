@@ -1,0 +1,26 @@
+\documentclass[11pt]{article}
+\newif\ifChinese
+\Chinesetrue
+\usepackage{mathpaper}
+\begin{document}
+\paperTitle{分母小数迭代的有理不动点}{MSE 3754342}{已知反例的形式化}
+\paperAbstract{只考察把小数位追加到分母的迭代。按终止小数取末尾零的约定，输入 $(1,1)$ 给出有理极限。}
+
+对正整数 $a,b$，设 $D_0=b$。对 $n\ge1$ 定义
+\begin{equation}
+ d_n=\left\lfloor10^n\frac{a}{D_{n-1}}\right\rfloor\bmod10,\qquad
+ D_n=D_{n-1}+\frac{d_n}{10^n},\qquad Q_n=\frac{a}{D_n}.
+\end{equation}
+这里余数取自 $\{0,\ldots,9\}$，且 $Q_0=a/b$。取整公式确定了终止小数的小数位，例如 $1=1.000\ldots$。
+\begin{proposition}
+“对每个正整数对 $(a,b)$，数列 $Q_n$ 都收敛到某个无理数”这一命题为假。
+\end{proposition}
+\begin{proof}
+令 $a=b=1$。起初 $D_0=1$。若 $D_{n-1}=1$，取整式中的数就是整数 $10^n$。因 $n\ge1$，其模 10 的余数为零，所以 $D_n=1$。归纳可知 $D_n=Q_n=1$ 对所有 $n\ge0$ 成立。
+实数中极限唯一，常数列的唯一极限为有理数 $1$。故这个输入已经否定全称断言。
+\end{proof}
+\subhead{问题范围}
+原题由 Barackouda 提出，还讨论了分子迭代。这里处理分母版本。先前的形式化反例从 $(2,2)$ 出发。取 $(1,1)$，使分母本身恒等于 1。
+
+\sources{\href{https://math.stackexchange.com/questions/3754342}{原题}\enspace\textperiodcentered\enspace \href{https://github.com/mohui666/math/blob/main/lean/Proofs/MSE3754342.lean}{Lean 证明}\enspace\textperiodcentered\enspace \href{https://github.com/lefttosolve2/open-math-agents/pull/219488}{项目记录}}
+\end{document}

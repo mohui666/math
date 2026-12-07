@@ -1,0 +1,50 @@
+\documentclass[11pt]{article}
+\newif\ifChinese
+\Chinesefalse
+\usepackage{mathpaper}
+\begin{document}
+\paperTitle{A divisor ordering below the cyclic half-sum bound}{MO 433111}{Formalization of a known counterexample}
+\paperAbstract{The witness uses all positive divisors of $554\,400$. In the specified cyclic order, even the sum of upper bounds rounded upward to a multiple of $10^{-5}$ falls below half the divisor count.}
+
+In a question posed by JoshuaZ, let $x_0,\ldots,x_{n-1}$ list the $n$ positive divisors of $N$ in some order, with subscripts interpreted modulo $n$. The first part of the source question asks whether one always has
+\begin{equation}\label{eq:shapiro}
+  \sum_{i=0}^{n-1}\frac{x_i}{x_{i+1}+x_{i+2}}\ \ge\ \frac n2 .
+\end{equation}
+\begin{proposition}
+For $N=554\,400$ there is an ordering in which the left side of \eqref{eq:shapiro} is at most $107.99625<108=n/2$.
+\end{proposition}
+\begin{proof}
+The factorization $N=2^5 3^2 5^2 7\cdot11$ gives $n=6\cdot3\cdot3\cdot2\cdot2=216$. Read the middle twelve columns of the table from left to right, one row after another. Each entry divides $N$ and the entries are distinct, so these 216 numbers are precisely its positive divisors.
+Put $b_i=x_{i+1}+x_{i+2}$, wrapping around from the last row to the first. Since $b_i>0$, the integer
+\[
+     h_i=\left\lfloor\frac{100\,000x_i+b_i-1}{b_i}\right\rfloor
+\]
+satisfies $100\,000x_i\le h_i b_i$. The last column gives the sum of the twelve $h_i$ for that row. For instance $h_0=\lceil100\,000\cdot792/(42+924)\rceil=81\,988$. Adding the row totals gives $\sum h_i=10\,799\,625$. Division by $100\,000$ proves the bound.
+\end{proof}
+{\centering\scriptsize\setlength{\tabcolsep}{2.1pt}\renewcommand{\arraystretch}{1.16}
+\begin{tabular}{@{}r|*{12}{r}|r@{}}\toprule
+$i$ & \multicolumn{12}{c|}{$x_i,\ldots,x_{i+11}$} & $\sum_{j=i}^{i+11} h_j$\\\midrule
+0 & 792 & 42 & 924 & 20 & 1100 & 16 & 1320 & 28 & 1540 & 32 & 1760 & 35 & 515459 \\
+12 & 2016 & 36 & 2400 & 44 & 2772 & 48 & 3168 & 56 & 3600 & 72 & 4200 & 55 & 517859 \\
+24 & 4950 & 77 & 5600 & 84 & 6600 & 525 & 7200 & 2464 & 5775 & 3150 & 4400 & 2640 & 620128 \\
+36 & 3465 & 2100 & 2520 & 1800 & 1980 & 1575 & 1584 & 1260 & 1232 & 1050 & 1008 & 840 & 715784 \\
+48 & 770 & 660 & 616 & 560 & 528 & 504 & 462 & 440 & 396 & 385 & 336 & 330 & 672712 \\
+60 & 288 & 300 & 240 & 264 & 210 & 231 & 176 & 200 & 140 & 180 & 120 & 160 & 673524 \\
+72 & 96 & 150 & 70 & 144 & 45 & 154 & 22 & 168 & 7 & 198 & 1 & 224 & 604427 \\
+84 & 2 & 252 & 3 & 280 & 4 & 315 & 5 & 360 & 6 & 400 & 8 & 450 & 536089 \\
+96 & 9 & 495 & 10 & 550 & 14 & 600 & 12 & 693 & 11 & 800 & 15 & 900 & 530293 \\
+108 & 18 & 1056 & 21 & 1200 & 24 & 1400 & 25 & 1650 & 30 & 1925 & 33 & 2310 & 511738 \\
+120 & 40 & 2800 & 50 & 3360 & 60 & 3850 & 63 & 4620 & 66 & 5544 & 75 & 6930 & 506262 \\
+132 & 90 & 7920 & 80 & 9240 & 88 & 11088 & 105 & 12320 & 126 & 13860 & 99 & 16800 & 516529 \\
+144 & 100 & 19800 & 112 & 25200 & 132 & 30800 & 175 & 36960 & 165 & 46200 & 275 & 55440 & 487616 \\
+156 & 308 & 69300 & 220 & 110880 & 350 & 277200 & 420 & 554400 & 138600 & 184800 & 92400 & 79200 & 618582 \\
+168 & 61600 & 50400 & 39600 & 34650 & 27720 & 26400 & 23100 & 22176 & 18480 & 17325 & 15840 & 15400 & 723162 \\
+180 & 13200 & 12600 & 11550 & 10080 & 9900 & 8800 & 8400 & 7700 & 7392 & 6300 & 6160 & 5280 & 681492 \\
+192 & 5040 & 3960 & 3696 & 3300 & 3080 & 2475 & 2200 & 1848 & 1680 & 1440 & 1386 & 1120 & 721260 \\
+204 & 1155 & 880 & 990 & 630 & 825 & 480 & 720 & 352 & 672 & 225 & 700 & 110 & 646709 \\
+\bottomrule\end{tabular}\par}
+\subhead{Certificate provenance}
+This version retains the previously verified 216-term ordering and its integer certificate. The earlier proof credits Solfanbtc's 288-divisor ordering as a seed for the search. Here injectivity of indexed access to a duplicate-free list supplies the bijection with the divisor set.
+
+\sources{\href{https://mathoverflow.net/questions/433111}{Problem}\enspace\textperiodcentered\enspace \href{https://github.com/mohui666/math/blob/main/lean/Proofs/MO433111.lean}{Lean proof}\enspace\textperiodcentered\enspace \href{https://github.com/lefttosolve2/open-math-agents/pull/219433}{Project record}}
+\end{document}

@@ -1,0 +1,40 @@
+\documentclass[11pt]{article}
+\newif\ifChinese
+\Chinesefalse
+\usepackage{mathpaper}
+\begin{document}
+\paperTitle{A finite test for three bounded power sums}{MO 301126}{Formalization of a known result}
+\paperAbstract{For samples in a bounded interval with prescribed first two power sums, the largest third power sum is attained among finitely many multiplicity patterns. A perturbation of a cubic polynomial determines the shape of a maximizer.}
+
+Let $m\ge1$ be an integer, let $a_1,a_2,a_3>0$, and put $U=1/4$. We ask whether there exist $x_1,\ldots,x_m\in[0,U]$ with
+\begin{equation}\label{eq:moments}
+   \sum x_i=a_1,\qquad \sum x_i^2=a_2,\qquad \sum x_i^3\ge a_3 .
+\end{equation}
+\begin{theorem}
+For $r=0,\ldots,m-1$, put $z=m-1-r$, $S=a_1-zU$ and $Q=a_2-zU^2$. For $r>0$ discard the candidate if $(r+1)Q<S^2$. For the remaining candidates set
+\begin{equation}\label{eq:candidates}
+   d=\sqrt{\frac{(r+1)Q-S^2}{r}},\qquad
+   \ell=\frac{S-d}{r+1},\qquad v=\frac{S+rd}{r+1}.
+\end{equation}
+When $r=0$, set $\ell=v=S$. The system \eqref{eq:moments} is feasible if and only if some candidate satisfies $0\le\ell\le v\le U$ and the sample with $r$ copies of $\ell$, one $v$, and $z$ copies of $U$ satisfies \eqref{eq:moments}.
+\end{theorem}
+\begin{lemma}
+If $0\le a<b\le c<U$, the numbers $a,b,c$ can be replaced by three numbers in $[0,U]$ with the same sum and sum of squares and a strictly larger sum of cubes.
+\end{lemma}
+\begin{proof}
+Put $f(t)=(t-a)(t-b)(t-c)$ and $h=(a+b)/2$. Both $f(h)$ and $f(U)$ are positive. Choose $0<e<\min(f(h),f(U))$. By the intermediate value theorem $f(t)=e$ has roots $x,y,z'$ in $(a,h),(h,c),(c,U)$ respectively, including when $b=c$.
+Comparing the coefficients of $f(t)-e$ and $f(t)$ shows that the first two elementary symmetric sums $s_1,s_2$ are unchanged and that the product $s_3$ increases by $e$. The square sum is $s_1^2-2s_2$ and the cube sum is $s_1^3-3s_1s_2+3s_3$, so the latter increases by exactly $3e$.
+\end{proof}
+\begin{proof}[\ifChinese 定理 1 的证明\else Proof of Theorem 1\fi]
+Suppose \eqref{eq:moments} is feasible. The first two equations cut out a nonempty closed subset of the compact box $[0,U]^m$. Choose a maximizer of the cube sum on this subset, and let $s$ be its smallest coordinate. If two coordinates lie strictly between $s$ and $U$, order them as $b\le c$ and select a coordinate equal to $s$. The lemma then contradicts maximality. At most one coordinate lies strictly between $s$ and $U$.
+Take the exceptional coordinate as $v$ when it exists, and any smallest coordinate otherwise. Of the remaining entries let $r$ be the number equal to $s$. The other $z=m-1-r$ are all $U$. Hence $S=rs+v$ and $Q=rs^2+v^2$. For $r>0$ we have
+\[
+    (r+1)Q-S^2=r(v-s)^2 .
+\]
+Since $v\ge s$, formula \eqref{eq:candidates} recovers $\ell=s$ and $v$. When $r=0$ there is just one remaining value $v=S$, and $\ell$ has multiplicity zero. The maximum is at least the original cube sum, giving the third condition. Conversely the candidate itself supplies all $m$ coordinates.
+\end{proof}
+\subhead{Attribution}
+Sihuang Hu posed the problem. \href{https://mathoverflow.net/a/333885}{River Li's answer} reduces it to cubic maximization. This formalization builds on Connor Anderson's previously accepted proof and counts all coordinates except the designated one in a single multiplicity argument.
+
+\sources{\href{https://mathoverflow.net/questions/301126}{Problem}\enspace\textperiodcentered\enspace \href{https://github.com/mohui666/math/blob/main/lean/Proofs/MO301126.lean}{Lean proof}\enspace\textperiodcentered\enspace \href{https://github.com/lefttosolve2/open-math-agents/pull/219488}{Project record}}
+\end{document}

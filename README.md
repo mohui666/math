@@ -1,0 +1,43 @@
+# 数学证明集
+
+[English](README.en.md) · **[浏览证明目录](CONTENTS.md)**
+
+这里收录我在 Left to Solve 上完成的 Lean 4 证明、归约和反例形式化。每份 Lean 文件配有独立的中文、英文自然语言证明，两种语言均提供可直接阅读的 PDF 和可编辑的 LaTeX 源码。目录列出每篇实际证明的结论、原题及对应的提交版本。
+
+| 内容 | 收录 | 证明范围 |
+| --- | ---: | --- |
+| 一般性结果 | 1 | 对 A131617 给出固定数位、乘数的自然密度及任意长连续指数段的定理。 |
+| 有限区间 | 2 | 对 A131617 的两个相邻区间各验证 500,000 个指数。 |
+| 条件归约 | 3 | A083557、A160433、A217157 各证明一个分支归约，每篇写明剩余的两个假设。 |
+| 既有结果的形式化 | 6 | 一项已知结果与五个已知反例的 Lean 证明，文稿注明原问题及所用论证或例子的出处。 |
+
+### 从 A131617 读起
+
+对每个整数 $m\ge2$，$3^{10^m}$ 从右起第 $m+3$ 位都是 5（个位为第零位）。对自然密度为 1 的正整数 $u$，还可以找到只依赖于 $u$ 的偏移 $j$，使 $3^{u10^m}$ 的第 $m+j$ 位在所有充分大的 $m$ 上都是 5。原题关于每个 $k>91$ 的断言仍然开放。
+
+[中文版 PDF](preprints/zh/A131617MovingDigits.pdf) · [English PDF](preprints/en/A131617MovingDigits.pdf) · [Lean 证明](lean/Proofs/A131617MovingDigits.lean) · [OEIS A131617](https://oeis.org/A131617)
+
+### 复核与编译
+
+从仓库根目录运行以下命令。Lean 工具链和 mathlib 的版本已锁定，需要安装 elan、Python 3 和 curl。首次准备会下载上游题目声明和前置归约，并逐个校验 SHA-256。
+
+```sh
+python3 scripts/prepare.py
+(cd lean && lake exe cache get)
+python3 scripts/check_proofs.py
+```
+
+只检查一篇时可用 `python3 scripts/check_proofs.py A131617MovingDigits`。脚本逐文件检查定理所依赖的公理，包括同名但位于不同文件的提交。上游题目模板内保留了开放命题的占位声明。检查会拒绝依赖 `sorryAx` 或超出 Lean 通常所用的 `propext`、`Classical.choice`、`Quot.sound` 的结果。
+
+使用 Tectonic 重新排版并校验目录。可在排版命令后添加文件基名，单独生成该篇的两个版本。
+
+```sh
+python3 scripts/build_papers.py
+python3 scripts/catalogue.py --check
+```
+
+### 来源与许可
+
+仓库沿用 OpenAI 数学仓库将手稿、形式化证明与目录对应起来的组织方式。Lean 文件保留本账号提交时的内容。数学文稿在 Codex 协助下整理，已发表的论证与反例按各篇所列来源署名。[OpenAI 数学仓库](https://github.com/openai/math) · [Left to Solve](https://lefttosolve.com/)
+
+归档的 Lean 代码沿用 Apache License 2.0。文稿注明了题目和先前解答的出处，取自上游的文字保留其原有许可。[Lean 代码许可](LICENSE) · [署名与许可范围](NOTICE)

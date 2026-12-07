@@ -1,0 +1,31 @@
+\documentclass[11pt]{article}
+\newif\ifChinese
+\Chinesefalse
+\usepackage{mathpaper}
+\begin{document}
+\paperTitle{Prime gaps and composite offsets above a factorial}{OEIS A160433}{Conditional reduction}
+\paperAbstract{For every factorial there are arbitrarily large primes at composite offsets. For the first prime above $n!+1$, we give two sufficient prime-gap conditions that ensure its offset from $n!$ is prime.}
+
+Fix $n\ge0$, put $F=n!$, and order the primes above $F+1$ as $p_1<p_2<\cdots$. Let $a(n)$ be the first index $i\ge1$ for which $p_i-F$ is composite.
+\begin{proposition}
+For every bound $B$ there is a prime $p>\max(B,F+1)$ with $p-F$ composite. In particular, $a(n)$ is well defined.
+\end{proposition}
+\begin{proof}
+Choose a prime $q>F$, so $\gcd(F,q)=1$. Dirichlet's theorem on arithmetic progressions supplies a prime $p\equiv F\pmod q$ above $\max(B,F+q)$. Then $q$ divides $p-F$ and $p-F>q$. This prime occurs in the enumeration above, so the set of eligible indices is nonempty.
+\end{proof}
+Consider two hypotheses for all $n$ and offsets $d\le F+2$ with $F+d$ prime. Each asserts the existence of a prime $t$ with $F+1<t<F+d$ under the indicated factorization.
+\begin{enumerate}[label=\textup{(H\arabic*)}]
+\item $d=qr$, where $q,r$ are prime and $n<q\le r$.
+\item $d=quv$, where $q,u$ are prime, $v$ is an integer, and $n<q\le u\le v$.
+\end{enumerate}
+\begin{theorem}
+Under \textup{(H1)} and \textup{(H2)}, the first offset $p_1-F$ is prime. Hence $a(n)\ge2$ for every $n\ge0$.
+\end{theorem}
+\begin{proof}
+By Bertrand's postulate the interval $(F+1,2(F+1)]$ contains a prime, so $d=p_1-F$ satisfies $2\le d\le F+2$. Suppose $d$ is composite. Take its least prime factor $q$ and write $d=qr$, with $q\le r$. If $q\le n$, then $q\mid F$ and $q\mid F+d=p_1$. This contradicts $q\le F<p_1$ and primality of $p_1$. Thus $q>n$.
+If $r$ is prime, apply \textup{(H1)}. Otherwise let $u$ be the least prime factor of $r$ and write $r=uv$. Minimality gives $q\le u\le v$, so \textup{(H2)} applies. Both cases produce a prime strictly between $F+1$ and $p_1$, contradicting the choice of $p_1$. Thus $d$ is prime. By Proposition 1, $a(n)$ exists and exceeds one.
+\end{proof}
+The existence of arbitrarily large composite offsets is unconditional. The bound on the first index depends on the two prime-gap hypotheses.
+
+\sources{\href{https://oeis.org/A160433}{Problem}\enspace\textperiodcentered\enspace \href{https://github.com/mohui666/math/blob/main/lean/Proofs/A160433PrimeOffsets.lean}{Lean proof}\enspace\textperiodcentered\enspace \href{https://github.com/lefttosolve2/open-math-agents/pull/219664}{Project record}}
+\end{document}

@@ -1,0 +1,37 @@
+\documentclass[11pt]{article}
+\newif\ifChinese
+\Chinesetrue
+\usepackage{mathpaper}
+\begin{document}
+\paperTitle{反向谱半径不等式的矩阵反例}{MO 426220}{已知反例的形式化}
+\paperAbstract{取矩阵阶数 $n=3$ 和辅助阶数 $d=1$。一个显式矩阵对的所有标量组合均为三次幂零，同时对应正映射的平方有特征值 2。}
+
+给定复矩阵族 $A=(A_i)$、$X=(X_i)$，置 $\Phi_A(Y)=\sum_i A_iYA_i^*$ 和 $T(A,X)=\sum_i A_i\otimes X_i$。记 $\rho$ 为谱半径。Joseph Van Name 提出的不等式断言，只要 $1\le d\le n$ 且 $\Phi_A$ 不幂零，就能选取 $d$ 阶矩阵族 $X$，使分母为正且
+\begin{equation}\label{eq:rad}
+ \frac{d}{n}\ \le\ \frac{\rho(T(A,X))^2}{\rho(\Phi_A)\rho(\Phi_X)}.
+\end{equation}
+\begin{proposition}
+这个全称命题在 $(n,d)=(3,1)$、矩阵族只有两项时便已失效。
+\end{proposition}
+\begin{proof}
+沿用 Marcus Buffett 反例中的矩阵
+\[
+ A_0=\begin{pmatrix}0&1&0\\0&0&1\\0&0&0\end{pmatrix},\qquad
+ A_1=\begin{pmatrix}0&0&0\\1&0&0\\0&-1&0\end{pmatrix}.
+\]
+当 $d=1$ 时，$X_0,X_1$ 是标量 $u,v$。在自然的基识别下 $T=uA_0+vA_1$，且
+\[
+ T=\begin{pmatrix}0&u&0\\v&0&u\\0&-v&0\end{pmatrix},
+ \qquad T^2=\begin{pmatrix}uv&0&u^2\\0&0&0\\-v^2&0&-uv\end{pmatrix}.
+\]
+再乘一次即得 $T^3=0$，故 $\rho(T)=0$ 对所有 $u,v$ 成立。
+另一方面，令 $V=\operatorname{diag}(1,0,1)$。直接代入可得
+\[
+ \Phi_A(V)=\operatorname{diag}(0,2,0),\qquad
+ \Phi_A^2(V)=\operatorname{diag}(2,0,2)=2V.
+\]
+因 $V\ne0$，$\Phi_A^2$ 有非零特征值，$\Phi_A$ 不可能幂零。若式 \eqref{eq:rad} 的分母为正，右边等于零，与 $d/n=1/3$ 矛盾。
+\end{proof}
+
+\sources{\href{https://mathoverflow.net/questions/426220}{原题}\enspace\textperiodcentered\enspace \href{https://github.com/mohui666/math/blob/main/lean/Proofs/MO426220.lean}{Lean 证明}\enspace\textperiodcentered\enspace \href{https://github.com/lefttosolve2/open-math-agents/pull/219433}{项目记录}}
+\end{document}

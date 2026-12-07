@@ -1,0 +1,41 @@
+\documentclass[11pt]{article}
+\newif\ifChinese
+\Chinesetrue
+\usepackage{mathpaper}
+\begin{document}
+\paperTitle{费米弦态数生成函数的七次系数}{OEIS A005310}{已知反例的形式化}
+\paperAbstract{OEIS A005310 由一个无穷乘积的系数累加得到。仅需到七次的精确卷积，即可检验为它提出的有理生成函数。}
+
+在形式幂级数环 $\mathbb Z[[X]]$ 中，写成
+\begin{equation}
+ F_k=1+2\sum_{j\ge1}X^{kj},\qquad
+ a_n=[X^n]\prod_{k=1}^{n}F_k^{\,k-1},\qquad
+ b_n=2\sum_{j=0}^n a_j.
+\end{equation}
+系数 $a_n$ 对应 A005309，$b_n$ 对应 A005310。常数项采用空积 $1$。
+\begin{proposition}
+$B(X)=\sum_{n\ge0} b_n X^n$ 不满足下列形式幂级数恒等式
+\begin{equation}\label{eq:claim}
+   (1-3X+2X^2)B(X)=2(1-2X+2X^2).
+\end{equation}
+\end{proposition}
+\begin{proof}
+若 $f_n=[X^n]F$，将 $F$ 乘一次 $F_k$ 所得的系数为
+\[
+   (T_kf)_n=f_n+2\sum_{j=1}^{\lfloor n/k\rfloor} f_{n-jk}.
+\]
+从 $(1,0,\ldots,0)$ 开始，依次对 $k=1,\ldots,7$ 使用 $T_k$ 各 $k-1$ 次，每一步只保留 $0$ 到 $7$ 次。因 $F_k\equiv1\pmod{X^k}$，后续因子不会改变低于 $k$ 的系数。由此得到
+\[
+\begin{array}{c|rrrrrrrr}
+n&0&1&2&3&4&5&6&7\\\hline
+a_n&1&0&2&4&8&16&32&60\\
+b_n&2&2&6&14&30&62&126&246
+\end{array}
+\]
+于是式 \eqref{eq:claim} 左边的七次系数为 $246-3\cdot126+2\cdot62=-8$，而右边次数至多为 2，七次系数为 0。
+\end{proof}
+\subhead{来源与形式化}
+公式来自 OEIS 记录的 Simon Plouffe 猜想。已有反证也比较七次系数。本文把逐因子卷积与形式幂级数乘法直接对应，再用 Lean 内核核对整数计算。
+
+\sources{\href{https://oeis.org/A005310}{原题}\enspace\textperiodcentered\enspace \href{https://github.com/mohui666/math/blob/main/lean/Proofs/A005310.lean}{Lean 证明}\enspace\textperiodcentered\enspace \href{https://github.com/lefttosolve2/open-math-agents/pull/219488}{项目记录}}
+\end{document}
