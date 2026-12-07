@@ -85,6 +85,29 @@
     "left_fork_pr": "https://github.com/mohui666/open-math-agents/pull/3"
   },
   {
+    "module": "A131617DecimalLift",
+    "problem": "A131617",
+    "section": "一般性结果",
+    "title": "任意区间中有多少个指数使三的幂缺少 5",
+    "result": "任意连续 N 个非负指数中，三的幂缺少 5 的个数至多为常数乘 N^β，其中 β 约为 0.938841。Lean 验证十进制同余和置换。",
+    "source": "https://oeis.org/A131617",
+    "archive": "https://github.com/mohui666/open-math-agents/blob/e44b4a80edd9222498bc066a7a950817d09ad8cc/research/oeis-a131617/A131617DecimalLift.lean",
+    "theorems": [
+      "A131617DecimalLift.unit_expansion",
+      "A131617DecimalLift.slope_unit",
+      "A131617DecimalLift.lift_exact",
+      "A131617DecimalLift.upper_block",
+      "A131617DecimalLift.block_bijection",
+      "A131617DecimalLift.slope_fiber"
+    ],
+    "title_en": "Counting exponents whose powers of three omit five",
+    "result_en": "Uniformly in every interval of N exponents, the exceptional count is O(N^β), with β about 0.938841. Lean verifies the block arithmetic and bijection.",
+    "related_research_submission": {
+      "pr": "https://github.com/lefttosolve2/open-math-agents/pull/220695"
+    },
+    "left_fork_pr": "https://github.com/mohui666/open-math-agents/pull/4"
+  },
+  {
     "module": "A131617NegativeOffsets",
     "problem": "A131617",
     "section": "一般性结果",

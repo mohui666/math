@@ -6,7 +6,7 @@ This is my collection of Lean 4 proofs, reductions, finite computations, and for
 
 | Section | Files | Scope |
 | --- | ---: | --- |
-| General results | 6 | Decimal digits for A131617 and a counterexample to the cube-root bound for random bridges. |
+| General results | 7 | Decimal digits for A131617 and a counterexample to the cube-root bound for random bridges. |
 | Finite intervals | 2 | Two adjacent A131617 intervals of 500,000 exponents each. |
 | Finite games | 1 | Optimal play in the Snake and the Hunter on the $7\times7$ grid ends at 38 edges. |
 | Conditional reductions | 3 | One branch each of A083557, A160433, and A217157. Each manuscript states the two remaining hypotheses. |
@@ -29,6 +29,8 @@ For every integer $m\ge2$, the digit in position $m+3$ of $3^{10^m}$ is five, co
 Every exponent $k>91$ with at most two nonzero decimal digits gives a power containing five. The same holds for a single digit term plus any offset from 0 to 91 whenever the resulting exponent exceeds 91. The unrestricted conjecture remains open. [Sparse exponents](preprints/en/A131617SparseExponents.pdf) · [Replay the finite checks](computations/A131617SparseExponents/verify.py)
 
 Every exponent above 91 with at most four nonzero decimal digits gives a power containing five. The positions can be arbitrarily far apart. Two independent integer programs verify the bounded three-term cases. The separate four-term certificate checks 977,713,722 terminal cases. For every constant $L$, arbitrarily large $k$ also have powers with no five in the first $L$ plus the number of digits of $k$ places, counted from the right. [Three- and four-digit exponents](preprints/en/A131617ThreeDigits.pdf) · [Three-term replays](computations/A131617ThreeDigits) · [Four-term replay](computations/A131617FourDigits) · [Long suffixes](preprints/en/A131617DeepSuffix.pdf)
+
+Among any $N$ consecutive nonnegative exponents, at most $C N^{0.938842}$ powers of three omit five, uniformly in the interval starting point. The proof counts two neighboring decimal blocks with a finite Fourier transform. [Uniform interval bound](preprints/en/A131617DecimalLift.pdf) · [Rational certificate](computations/A131617DecimalLift/fourier_bound.py)
 
 [English PDF](preprints/en/A131617MovingDigits.pdf) · [中文 PDF](preprints/zh/A131617MovingDigits.pdf) · [Lean proof](lean/Proofs/A131617MovingDigits.lean) · [OEIS A131617](https://oeis.org/A131617)
 
