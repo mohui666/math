@@ -1,0 +1,39 @@
+\documentclass[11pt]{article}
+\newif\ifChinese\Chinesetrue
+\usepackage{mathpaper}
+\begin{document}
+\paperTitle{三的幂可以有多长的无 5 后缀}{OEIS A131617}{一般性结果}
+\paperAbstract{对任意固定的 $L$，存在任意大的指数 $k$，使 $3^k$ 从个位起连续“$k$ 的十进制位数加 $L$”位都没有 5。下面给出指数和后缀长度之间的定量关系。这些幂是否在更高位含有 5 仍由原猜想断言。}
+\begin{theorem}\label{t:long}
+对每个正整数 $v$，都存在指数
+\begin{equation}\label{eq:range}
+  10^{5v+3}\le k<10^{7v+4}
+\end{equation}
+使 $3^k$ 的最低 $10v+5$ 个十进制位全部没有 5。
+\end{theorem}
+\subhead{寻找一个短乘数}
+令 $s=5v$、$w=s+1$、$M=10^w$。对于任意与 10 互素的正整数 $n$，先证明存在整数
+\begin{equation}\label{eq:short}
+ 0<u<10^{2v+1},\qquad 2nu\text{ 的最低 }w\text{ 位都没有 5。}
+\end{equation}
+令 $E$ 遍历全部 $4^s$ 个仅使用数字 $0,1,2,3$ 的 $s$ 位十进制数字串，允许在左边补零。给每个数字串分配最小非负余数 $t_E\equiv n^{-1}5E\pmod M$。由 $2nt_E\equiv10E\pmod M$，以及各个 $10E$ 互不相同且都小于 $M$，可知这些余数也互不相同。
+
+把区间 $[0,M)$ 均分成 $10^{3v}$ 段，每段长 $10^{2v+1}$。由于 $4^{5v}=1024^v>1000^v$，至少有两个余数 $t_E>t_F$ 落在同一段。其差 $u$ 满足式 \eqref{eq:short} 的大小条件，并且
+\begin{equation}\label{eq:sum}
+  10F+2nu\equiv10E\pmod M.
+\end{equation}
+考察最低 $w$ 位中的任一位。$10F$ 的这一位至多为 3，来自右侧的进位为 0 或 1。若 $2nu$ 的这一位是 5，相加所得数位只能是 $5,6,7,8,9$ 中的一个。但 $10E$ 的各位均至多为 3。这就证明了式 \eqref{eq:short}。
+\subhead{把短乘数代回三的幂}
+令 $m=w+2$、$D=10^{m+1}$，写成 $3^{10^m}=1+D C_w$。由先前的系数引理，$C_w=2n$，其中 $n\equiv1\pmod{10}$。取式 \eqref{eq:short} 给出的 $u$ 和 $k=u10^m$。二项展开得到
+\begin{equation}\label{eq:block}
+ 3^k\equiv1\pmod D,\qquad
+ \left\lfloor 3^k/D\right\rfloor\equiv u C_w\pmod{10^w}.
+\end{equation}
+最低 $m+1$ 位是左侧补零的 1。接下来的 $w$ 位由式 \eqref{eq:short} 保证没有 5，共 $m+1+w=10v+5$ 位。将 $u$ 的上下界乘以 $10^m$ 即得式 \eqref{eq:range}。\hfill\qedsymbol
+
+\begin{corollary}\label{c:surplus}
+任取 $L,K\ge0$，都存在 $k>K$，使 $3^k$ 的最低 $\lfloor\log_{10}k\rfloor+1+L$ 位全部没有 5。
+\end{corollary}
+在定理~\ref{t:long} 中取 $v=L+K+1$。上界给出 $\lfloor\log_{10}k\rfloor+1\le7v+4$，下界给出 $k>K$，再用 $7v+4+L\le10v+5$ 即得结论。\hfill\qedsymbol
+\sources{\href{https://oeis.org/A131617}{OEIS A131617}\enspace\textperiodcentered\enspace\href{https://github.com/mohui666/math/blob/main/lean/Proofs/A131617DeepSuffix.lean}{Lean 证明}\enspace\textperiodcentered\enspace\href{https://github.com/mohui666/math/blob/main/lean/Proofs/A131617MovingDigits.lean}{系数引理}}
+\end{document}
