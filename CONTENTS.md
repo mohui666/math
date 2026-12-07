@@ -2,8 +2,8 @@
 
 [中文首页](README.md) · [English home](README.en.md)
 
-14 份 Lean 文件，涉及 11 道原题。中英文稿使用相同的命题和公式编号。
-Each of the 14 Lean files has two separately typeset editions. The collection covers 11 source problems.
+15 份 Lean 文件，涉及 12 道原题。中英文稿使用相同的命题和公式编号。
+Each of the 15 Lean files has two separately typeset editions. The collection covers 12 source problems.
 
 ## 一般性结果 · General results
 
@@ -19,6 +19,12 @@ Each of the 14 Lean files has two separately typeset editions. The collection co
 | --- | --- | --- | --- | --- |
 | **三的幂的末 146 位 · 第一段**<br>A five in the last 146 digits, interval I<br>覆盖指数 1,000,000,001 至 1,000,500,000，两个端点均含在内。<br>Covers every exponent from 1,000,000,001 through 1,000,500,000. | [PDF](preprints/zh/A131617IntervalOne.pdf) · [TeX](preprints/zh/A131617IntervalOne.tex) | [PDF](preprints/en/A131617IntervalOne.pdf) · [TeX](preprints/en/A131617IntervalOne.tex) | [.lean](lean/Proofs/A131617IntervalOne.lean) | [OEIS A131617](https://oeis.org/A131617) · [提交版本 / Snapshot](https://github.com/mohui666/open-math-agents/blob/e5755bfd64c08343d9be330657ae240998f30e3d/proofs/oeis-a131617.R1.H2.R2.H1.R1.H1.lean) |
 | **三的幂的末 146 位 · 第二段**<br>A five in the last 146 digits, interval II<br>覆盖指数 1,000,500,001 至 1,001,000,000，两个端点均含在内。<br>Covers every exponent from 1,000,500,001 through 1,001,000,000. | [PDF](preprints/zh/A131617IntervalTwo.pdf) · [TeX](preprints/zh/A131617IntervalTwo.tex) | [PDF](preprints/en/A131617IntervalTwo.pdf) · [TeX](preprints/en/A131617IntervalTwo.tex) | [.lean](lean/Proofs/A131617IntervalTwo.lean) | [OEIS A131617](https://oeis.org/A131617) · [提交版本 / Snapshot](https://github.com/mohui666/open-math-agents/blob/e5755bfd64c08343d9be330657ae240998f30e3d/proofs/oeis-a131617.R1.H2.R2.H1.R1.H2.lean) |
+
+## 有限博弈 · Finite games
+
+| 题目与结论 · Result | 中文 | English | Lean | 来源 · Sources |
+| --- | --- | --- | --- | --- |
+| **七阶方格上的蛇与猎人**<br>The Snake and the Hunter on a seven-by-seven grid<br>证明 7×7 棋盘最优终局为 38 条边。Lean 内核检查阈值判定，两套独立程序复核上下界策略证书。<br>Optimal play yields 38 edges. Lean proves the threshold characterization, and two independent programs replay both strategy certificates. | [PDF](preprints/zh/A394517Seven.pdf) · [TeX](preprints/zh/A394517Seven.tex) | [PDF](preprints/en/A394517Seven.pdf) · [TeX](preprints/en/A394517Seven.tex) | [.lean](lean/Proofs/A394517Seven.lean) | [OEIS A394517](https://oeis.org/A394517) · [提交版本 / Snapshot](https://github.com/mohui666/math/tree/12c3789b87abaf5b8ef3715f42127edd6b11474a/computations/A394517) · [上游 PR / Upstream PR](https://github.com/augustuswindsor/test-codex/pull/1) |
 
 ## 条件归约 · Conditional reductions
 

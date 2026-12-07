@@ -2,14 +2,19 @@
 
 [中文](README.md) · **[Browse the catalogue](CONTENTS.md)**
 
-This is my collection of Lean 4 proofs, reductions, and formalized counterexamples from Left to Solve. Each Lean file has a Chinese manuscript and an English manuscript, both available as a PDF and as editable LaTeX. The catalogue gives the conclusion of each paper, its source problem, and the exact submitted version.
+This is my collection of Lean 4 proofs, reductions, finite computations, and formalized counterexamples for public problems from Left to Solve and related sources. Each Lean file has a Chinese manuscript and an English manuscript, both available as a PDF and as editable LaTeX. The catalogue gives the conclusion of each paper, its source problem, and the exact submitted version.
 
 | Section | Files | Scope |
 | --- | ---: | --- |
 | General results | 3 | Decimal digits for A131617 and a counterexample to the cube-root bound for random bridges. |
 | Finite intervals | 2 | Two adjacent A131617 intervals of 500,000 exponents each. |
+| Finite games | 1 | Optimal play in the Snake and the Hunter on the $7\times7$ grid ends at 38 edges. |
 | Conditional reductions | 3 | One branch each of A083557, A160433, and A217157. Each manuscript states the two remaining hypotheses. |
 | Formalizations of known results | 6 | One known result and five known counterexamples, with the arguments or witnesses credited in the manuscripts. |
+
+### The Snake and the Hunter on the seven-by-seven grid
+
+Opening at a corner, the snake can force 38 edges. From all 84 openings, the hunter can hold the length to 38. Lean and C++ programs independently replay both strategy certificates. [English proof](preprints/en/A394517Seven.pdf) · [Certificates and replay commands](computations/A394517) · [OEIS A394517](https://oeis.org/A394517)
 
 ### Bridges in a random subgraph
 
@@ -25,7 +30,18 @@ The conjecture for all exponents $k>91$ remains open.
 
 ### Checking and building
 
-Run the following from the repository root with elan, Python 3 and curl installed. The Lean toolchain and mathlib are pinned. The first command fetches the upstream statements and earlier reductions, checking each file against its SHA-256 digest.
+Windows is the default platform for Lean checks. Run the following in PowerShell from the repository root with elan, Python 3 and curl installed. The project pins Lean and mathlib. Preparation checks each upstream statement and reduction against its SHA-256 digest.
+
+```powershell
+py -3 -X utf8 scripts/prepare.py
+Push-Location lean
+lake exe cache get
+Pop-Location
+py -3 -X utf8 scripts/check_proofs.py A394517Seven
+py -3 -X utf8 computations/A394517/verify.py
+```
+
+On macOS or Linux, use the following to check the full collection.
 
 ```sh
 python3 scripts/prepare.py

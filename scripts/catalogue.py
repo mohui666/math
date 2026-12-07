@@ -7,6 +7,7 @@ ROOT = Path(__file__).resolve().parents[1]
 SECTIONS = {
     "一般性结果": "General results",
     "有限区间证明": "Finite intervals",
+    "有限博弈": "Finite games",
     "条件归约": "Conditional reductions",
     "既有结果的形式化改写": "Formalizations of known results",
 }
