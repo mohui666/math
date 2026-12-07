@@ -132,6 +132,10 @@
       "pr": "https://github.com/augustuswindsor/test-codex/pull/1",
       "path": "math/mo-244949/seven-by-seven",
       "snapshot": "https://github.com/mohui666/snake-hunter-math-results/tree/e821d57fc4287e16ff76dc4b75562e7dda6f04d4/math/mo-244949/seven-by-seven"
+    },
+    "upstream_proposal": {
+      "id": "snake-hunter-quadratic-growth",
+      "pr": "https://github.com/lefttosolve2/open-math-agents/pull/220488"
     }
   },
   {

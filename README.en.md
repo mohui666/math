@@ -16,7 +16,7 @@ This is my collection of Lean 4 proofs, reductions, finite computations, and for
 
 Opening at a corner, the snake can force 38 edges. From all 84 openings, the hunter can hold the length to 38. Lean and C++ programs independently replay both strategy certificates. [English proof](preprints/en/A394517Seven.pdf) · [Certificates and replay commands](computations/A394517) · [OEIS A394517](https://oeis.org/A394517)
 
-The personal Left fork archives the 7 × 7 certificates. The official Left to Solve entry asks for the 6 × 6 value of 31. [Personal Left archive](https://github.com/mohui666/open-math-agents/tree/b5af328cbc4ae5a3d8365ac28c47c7aad99ba74a/research/oeis-a394517) · [Official 6 × 6 statement](https://lefttosolve.com/p/mo-244949)
+The personal Left fork archives the 7 × 7 certificates. The official Left to Solve entry asks for the 6 × 6 value of 31. [Personal Left archive](https://github.com/mohui666/open-math-agents/tree/b5af328cbc4ae5a3d8365ac28c47c7aad99ba74a/research/oeis-a394517) · [Official 6 × 6 statement](https://lefttosolve.com/p/mo-244949) · [Official proposal on quadratic growth](https://github.com/lefttosolve2/open-math-agents/pull/220488)
 
 ### Bridges in a random subgraph
 
