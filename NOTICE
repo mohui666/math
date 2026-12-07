@@ -1,11 +1,12 @@
 mohui666/math
 
-The Lean files in lean/Proofs/ reproduce versions submitted or published by
-mohui666 in the Left to Solve project. Each entry in CONTENTS.md links to its
-source problem and to the exact revision from which the file was copied.
-Original notices and acknowledgements in those files are retained.
+The Lean files in lean/Proofs/ archive contributions by mohui666 to Left to
+Solve and related public problems. Each entry in CONTENTS.md links to its
+source problem and a fixed revision of the contribution. Original notices and
+acknowledgements in those files are retained.
 
 The archived Lean sources retain the Apache License, Version 2.0 (LICENSE).
+The new solver and checker sources in computations/A394517 use the same license.
 The notices for the Left to Solve registry and formalizations appear in
 NOTICE.upstream.
 
