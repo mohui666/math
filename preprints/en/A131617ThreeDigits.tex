@@ -2,8 +2,8 @@
 \newif\ifChinese\Chinesefalse
 \usepackage{mathpaper}
 \begin{document}
-\paperTitle{A decimal five for three and four nonzero exponent digits}{OEIS A131617}{General result}
-\paperAbstract{Whenever $k>91$ has at most three nonzero decimal digits, $3^k$ contains a five. The positions may be arbitrarily large. The proof combines a stable block, preservation of lower places, and two independently reproducible finite computations. Four nonzero positions are also covered by a separate exact computation.}
+\paperTitle{A decimal five for exponents with up to five nonzero digits}{OEIS A131617}{General result}
+\paperAbstract{Whenever $k>91$ has at most three nonzero decimal digits, $3^k$ contains a five. The positions may be arbitrarily large. The proof combines a stable block, preservation of lower places, and two independently reproducible finite computations. Exact finite trees extend the result to four and five nonzero positions.}
 Write $d_p(x)=\lfloor x/10^p\rfloor\bmod10$ for the digit at position $p$, starting at the units place. The one- and two-term cases were proved in the preceding paper. Three nonzero terms at distinct positions automatically give $k>91$.
 \begin{theorem}\label{t:three}
 For $1\le a,b,c\le9$ and $0\le i<j<\ell$, there is a position $p$ for which $d_p(3^{a10^i+b10^j+c10^\ell})=5$.
@@ -55,4 +55,18 @@ The numbers of nodes visited at the four levels are 1,719, 149,319, 12,102,705, 
 \end{equation}
 This short block gave a five for 972,044,048 terminal nodes. The remaining 5,669,674 passed a direct test modulo $10^{520}$. The check uses integer arithmetic for all powers, residues and digit extractions, and aborts on any missing witness. This proves Theorem~\ref{t:four}.\hfill\qedsymbol
 \sources{\href{https://github.com/mohui666/math/tree/main/computations/A131617FourDigits}{Four-digit certificate, source and replay instructions}}
+\newpage
+\subhead{Five nonzero positions with arbitrary gaps}
+\begin{theorem}\label{t:five}
+For every $k>91$ with at most five nonzero decimal digits, $3^k$ contains a five.
+\end{theorem}
+For a prefix $r\le91$ whose power omits five, let $d$ be the number of nonzero digits in $r$. Write the rest of the exponent as $u10^j$, where $u$ has a nonzero units digit and at most $5-d$ nonzero digits. Compute $C_{320}$ from $3^{10^{322}}$ modulo $10^{643}$. In $3^ruC_{320}\bmod10^{320}$, start with the units digit of $u$. If the first five is at $p$, all additions at positions above $p$ preserve it. Visit every next position at most $p$, and each digit 1 through 9. Induction on the remaining number of digits covers every positive normalized multiplier, since an addition above $p$ and all subsequent higher additions leave that five intact.
+
+The maxima of $p$ over prefixes of weights 1 through 5 are $64,132,198,233,277$. Independent GMP and base-$10^6$ implementations agree on the 92 individual cutoffs. For each $r$ the cutoff is the greater of $3+\max p$ and the decimal length of $3^r$. If $3^r$ already contains a five at $p$, use $\max(2,p)$. The cutoff at $r=0$ is 280. For $j$ at least the cutoff, \eqref{eq:block} at width $p+1$ and compatibility of $C_{320}$ with $C_{p+1}$ transfer the normalized five to the power. The Lean moving-block identity holds at every chosen precision.
+
+At a prefix above 91 read its first five $p$. All continuations whose next position is at least $\max(2,p)$ inherit it. The remaining finite tree branches on each smaller legal position and digit. Each product $3^{a10^j}$ is precomputed modulo $10^{720}$. Put $B=10^6$, $s=\lfloor(j+1)/6\rfloor$ for $j\ge2$ and $s=0$ otherwise. The verifier checks $3^{a10^j}\equiv1\pmod{B^s}$ and stores its residue as $1+B^s d$. To extend a prefix $y$, it reads $y+B^syd$ from the units end using ordinary multiplication with carries. Every skipped limb is inherited and contains no five at that node. A missing witness at any required node aborts the computation.
+
+The 280 disjoint ranges for the first position, 0 through 279, cover the entire finite tree. The report gives the node counts at each depth, separately for every first position. Windows and macOS together cover the full range. The interval and normalized computations use integer arithmetic. The digit positions in Theorem~\ref{t:five} are unrestricted.\hfill\qedsymbol
+\sources{\href{https://github.com/mohui666/math/tree/main/computations/A131617FiveDigits}{Five-position programs, cutoffs and branch counts}}
+
 \end{document}

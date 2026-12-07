@@ -28,7 +28,7 @@
 
 对每个大于 91 且十进制至多有两个非零位的指数 $k$，$3^k$ 都含有 5。任意 $0\le r\le91$ 加上一个十进制数位项也成立，只要所得指数大于 91。原题对任意指数的断言仍然开放。[稀疏指数证明](preprints/zh/A131617SparseExponents.pdf) · [有限证书复算](computations/A131617SparseExponents/verify.py)
 
-大于 91 的指数只要至多有四个非零十进制位，三的相应次幂就含有 5。各数位可以相距任意远。三位结论经两套程序独立复算，四位结论的计算覆盖 977,713,722 个末端情形。另一方面，对于任意常数 $L$，有任意大的 $k$ 使 $3^k$ 的最低“指数位数加 $L$”位全都没有 5。[三位与四位指数证明](preprints/zh/A131617ThreeDigits.pdf) · [三位复算](computations/A131617ThreeDigits) · [四位复算](computations/A131617FourDigits) · [无 5 后缀证明](preprints/zh/A131617DeepSuffix.pdf)
+大于 91 的指数只要至多有五个非零十进制位，三的相应次幂就含有 5。各数位可以相距任意远。三位结论经两套程序独立复算，四位结论的计算覆盖 977,713,722 个末端情形。另一方面，对于任意常数 $L$，有任意大的 $k$ 使 $3^k$ 的最低“指数位数加 $L$”位全都没有 5。五位扩展核查了 116,259,706,692 个有限终端。[三至五位指数证明](preprints/zh/A131617ThreeDigits.pdf) · [三位复算](computations/A131617ThreeDigits) · [四位复算](computations/A131617FourDigits) · [无 5 后缀证明](preprints/zh/A131617DeepSuffix.pdf)
 
 任意连续 $N$ 个非负指数中，使三的幂缺少 5 的指数个数至多为 $C N^{0.938842}$，其中 $C$ 与区间起点无关。证明使用相邻两段十进制数字的同余关系和有限傅里叶变换。[统一区间上界](preprints/zh/A131617DecimalLift.pdf) · [有理数证书](computations/A131617DecimalLift/fourier_bound.py)
 
