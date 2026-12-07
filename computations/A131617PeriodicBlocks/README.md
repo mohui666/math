@@ -1,6 +1,6 @@
 # Repeated blocks and arbitrary leading positions in A131617
 
-For a positive exponent write its decimal expansion as one leading digit plus a remainder. Every possible position of that digit is covered when the remainder is at most 100,000,000. The periodic calculation covers block values from 1 to 99,999,999 at arbitrary padding widths and repetition counts. Thirty repetitions at the units end permit any higher prefix whenever the block is not entirely nines. The constant-run calculation covers at most four runs of arbitrary positive lengths. Each assertion concerns exponents above 91.
+For a positive exponent write its decimal expansion as one leading digit plus a remainder. Every possible position of that digit is covered when the remainder is at most 1,000,000,000. The periodic calculation covers block values from 1 to 99,999,999 at arbitrary padding widths and repetition counts. Thirty repetitions at the units end permit any higher prefix whenever the block is not entirely nines. The constant-run calculation covers at most four runs of arbitrary positive lengths. Each assertion concerns exponents above 91.
 
 [Chinese proof](../../preprints/zh/A131617PeriodicBlocks.pdf) · [English proof](../../preprints/en/A131617PeriodicBlocks.pdf) · [Lean block and propagation identities](../../lean/Proofs/A131617PeriodicBlocks.lean)
 
@@ -28,3 +28,5 @@ python3 replay.py thresholds ./suffix_threshold
 ```
 
 The independent [base-one-million verifier](row-limbs.cpp) recomputes each candidate with an exact precomputed multiplier and compares its final base residue against modular exponentiation. It matched the extension total and the two maximum positions on all 100,000,000 remainders. Its [histogram and shard records](rows-92-100000000.json) locate every rightmost-five position in the finite extension tests. Compile it with the same C++17 and GMP flags and pass the inclusive endpoints.
+
+The Windows extension for [remainders 100,000,001 through 1,000,000,000](rows-100000001-1000000000.json) has 35,384,819,814 finite cases. Its base and extension maximum positions are 222 and 301. All higher leading positions inherit the base witness. The total across both ranges is 39,808,531,170.

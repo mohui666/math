@@ -70,19 +70,22 @@
     "problem": "A131617",
     "section": "一般性结果",
     "title": "三的幂可以有多长的无 5 后缀",
-    "result": "对每个正整数 v，都有小于 10^(7v+4) 的指数 k，使 3^k 的最低 10v+5 位都没有 5。",
+    "result": "对每个正整数 v，都有小于 10^(7v+4) 的指数 k，使 3^k 的最低 10v+5 位都没有 5。 五边形正交表示给出任意 v≥1 的 40v+3 位无 5 后缀，指数至多为 10^(27v+2)。",
     "source": "https://oeis.org/A131617",
-    "archive": "https://github.com/mohui666/open-math-agents/blob/d7eaa6ab763b7cc8cc365aefba3190ee8d70a039/research/oeis-a131617/A131617DeepSuffix.lean",
+    "archive": "https://github.com/mohui666/open-math-agents/blob/15b8d550882597c684bde03b627cf1a56d13f096/research/oeis-a131617/A131617DeepSuffix.lean",
     "theorems": [
       "A131617DeepSuffix.quantitative_suffix",
-      "A131617DeepSuffix.deeper_than_exponent"
+      "A131617DeepSuffix.deeper_than_exponent",
+      "A131617Pentagon.packing",
+      "A131617Pentagon.short_multiple",
+      "A131617DeepSuffix.pentagon_suffix"
     ],
     "title_en": "Long decimal suffixes of powers of three that omit five",
-    "result_en": "For every positive integer v some exponent k below 10^(7v+4) gives a power whose lowest 10v+5 places all omit five.",
+    "result_en": "For every positive integer v some exponent k below 10^(7v+4) gives a power whose lowest 10v+5 places all omit five. Pentagon packing gives 40v+3 low five-free places at an exponent at most 10^(27v+2) for each positive v.",
     "related_research_submission": {
       "pr": "https://github.com/lefttosolve2/open-math-agents/pull/220695"
     },
-    "left_fork_pr": "https://github.com/mohui666/open-math-agents/pull/3"
+    "left_fork_pr": "https://github.com/mohui666/open-math-agents/pull/10"
   },
   {
     "module": "A131617DecimalLift",
@@ -112,9 +115,9 @@
     "problem": "A131617",
     "section": "一般性结果",
     "title": "重复数字块与任意位置的首位",
-    "result": "任意重复长度与补零宽度下，块值至 99,999,999 的周期指数均成立。至多 4 段常数字的指数也成立。去掉首位后的余数至 100,000,000 时，证明涵盖其全部首位位置。结论取 k>91。",
+    "result": "任意重复长度与补零宽度下，块值至 99,999,999 的周期指数均成立。至多 4 段常数字的指数也成立。去掉首位后的余数至 1,000,000,000 时，证明涵盖其全部首位位置。结论取 k>91。",
     "source": "https://oeis.org/A131617",
-    "archive": "https://github.com/mohui666/open-math-agents/blob/f34e1e35e046751b24a8a25a480700f0ba93a3b5/research/oeis-a131617/A131617PeriodicBlocks.lean",
+    "archive": "https://github.com/mohui666/open-math-agents/blob/15b8d550882597c684bde03b627cf1a56d13f096/research/oeis-a131617/A131617PeriodicBlocks.lean",
     "theorems": [
       "A131617PeriodicBlocks.numerator",
       "A131617PeriodicBlocks.inherited_five",
@@ -126,8 +129,8 @@
       "A131617PeriodicBlocks.affine_row"
     ],
     "title_en": "Repeated decimal blocks and leading digits at arbitrary positions",
-    "result_en": "For k>91 the five exists for periodically repeated blocks up to 99,999,999 at arbitrary widths, for at most 4 constant-digit runs, and for every leading-digit position when the remainder is at most 100,000,000.",
-    "left_fork_pr": "https://github.com/mohui666/open-math-agents/pull/9",
+    "result_en": "For k>91 the five exists for periodically repeated blocks up to 99,999,999 at arbitrary widths, for at most 4 constant-digit runs, and for every leading-digit position when the remainder is at most 1,000,000,000.",
+    "left_fork_pr": "https://github.com/mohui666/open-math-agents/pull/10",
     "related_research_submission": {
       "pr": "https://github.com/lefttosolve2/open-math-agents/pull/220695"
     }
@@ -263,21 +266,23 @@
     "module": "A131617IntervalCertificates",
     "problem": "A131617",
     "section": "有限区间证明",
-    "title": "三的幂含 5 的连续验证至一千亿",
-    "result": "两套精确程序覆盖 50,000,000,001 至 100,000,000,000，逐区间数位计数一致。Lean 证明全部 50 个分段最深见证的具体数位。",
+    "title": "三的幂含 5 的连续验证至一万亿",
+    "result": "两套精确程序覆盖 50,000,000,001 至 1,000,000,000,000，逐区间数位计数一致。Windows Lean 独立核查 500 个分段最深见证的具体数位。",
     "source": "https://oeis.org/A131617",
-    "archive": "https://github.com/mohui666/open-math-agents/blob/5d401f3854f4ba28f510a5812505811f558d5d2c/research/oeis-a131617/A131617IntervalCertificates.lean",
+    "archive": "https://github.com/mohui666/open-math-agents/blob/15b8d550882597c684bde03b627cf1a56d13f096/research/oeis-a131617/A131617IntervalCertificates.lean",
     "theorems": [
       "A131617IntervalCertificates.check_sound",
       "A131617IntervalCertificates.first_witnesses",
-      "A131617IntervalCertificates.first_record"
+      "A131617IntervalCertificates.first_record",
+      "A131617IntervalCertificates.trillion_witnesses",
+      "A131617IntervalCertificates.trillion_record"
     ],
-    "title_en": "Powers of three verified through one hundred billion",
-    "result_en": "Two exact scans agree on every position histogram from 50,000,000,001 through 100,000,000,000. Lean independently verifies the 50 shard witnesses and their lower five-free positions.",
+    "title_en": "Powers of three verified through one trillion",
+    "result_en": "Two exact scans agree on every position histogram from 50,000,000,001 through 1,000,000,000,000. Windows Lean verifies the 500 shard witnesses and their lower five-free positions.",
     "related_research_submission": {
       "pr": "https://github.com/lefttosolve2/open-math-agents/pull/220695"
     },
-    "left_fork_pr": "https://github.com/mohui666/open-math-agents/pull/7"
+    "left_fork_pr": "https://github.com/mohui666/open-math-agents/pull/10"
   },
   {
     "module": "A131617IntervalOne",

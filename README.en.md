@@ -7,7 +7,7 @@ This is my collection of Lean 4 proofs, reductions, finite computations, and for
 | Section | Files | Scope |
 | --- | ---: | --- |
 | General results | 11 | Decimal digits for A131617 and a counterexample to the cube-root bound for random bridges. |
-| Finite intervals | 3 | Two kernel proofs of 500,000 exponents each and a dual scan extending verification to 100 billion. |
+| Finite intervals | 3 | Two kernel proofs of 500,000 exponents each and a dual scan extending verification to one trillion. |
 | Finite games | 1 | Optimal play in the Snake and the Hunter on the $7\times7$ grid ends at 38 edges. |
 | Conditional reductions | 3 | One branch each of A083557, A160433, and A217157. Each manuscript states the two remaining hypotheses. |
 | Formalizations of known results | 6 | One known result and five known counterexamples, with the arguments or witnesses credited in the manuscripts. |
@@ -36,7 +36,7 @@ Every exponent above 91 made up of at most three constant-digit runs gives a pow
 
 In any interval of $N$ exponents, the number of fives in a specified block of order $\log N\log\log N$ decimal places satisfies a central limit theorem. Any fixed set of distinct positions is asymptotically independent and uniform. [Deep-digit theorem](preprints/en/A131617DigitFrequency.pdf)
 
-The exhaustive check extends from 50 billion to 100 billion. Two implementations agree on every shard histogram, and Lean checks the 50 individual witnesses. [Interval verification](preprints/en/A131617IntervalCertificates.pdf) · [Programs and data](computations/A131617IntervalCertificates)
+The exhaustive check extends from 50 billion to one trillion. Two implementations agree on every shard histogram, and Lean checks the 500 individual witnesses. [Interval verification](preprints/en/A131617IntervalCertificates.pdf) · [Programs and data](computations/A131617IntervalCertificates)
 
 [English PDF](preprints/en/A131617MovingDigits.pdf) · [中文 PDF](preprints/zh/A131617MovingDigits.pdf) · [Lean proof](lean/Proofs/A131617MovingDigits.lean) · [OEIS A131617](https://oeis.org/A131617)
 
@@ -78,4 +78,4 @@ The archived Lean code retains its Apache License 2.0. The manuscripts credit th
 
 In any interval of $N$ exponents at most $O(N^{0.934526})$ powers of three omit five. Conditioning on about $1.4\log_{10}N$ low places omitting five preserves the limiting Benford distribution of the significand. [English proof](preprints/en/A131617LeadingTrailing.pdf)
 
-Every leading position is covered when the remainder is at most one hundred million. Periodic blocks of value up to 99,999,999 admit arbitrary padding and repetition. Thirty low copies of a block other than all nines allow any higher prefix. [Proof and ranges](preprints/en/A131617PeriodicBlocks.pdf)
+Every leading position is covered when the remainder is at most one billion. Periodic blocks of value up to 99,999,999 admit arbitrary padding and repetition. Thirty low copies of a block other than all nines allow any higher prefix. [Proof and ranges](preprints/en/A131617PeriodicBlocks.pdf)
