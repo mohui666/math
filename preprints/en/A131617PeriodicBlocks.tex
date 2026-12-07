@@ -3,12 +3,12 @@
 \usepackage{mathpaper}
 \begin{document}
 \paperTitle{Repeated decimal blocks and arbitrary leading positions}{OEIS A131617}{Computer-assisted infinite families}
-\paperAbstract{Removing the first digit of a possible counterexample must leave a remainder greater than 1,000,000,000. This conclusion allows any gap below the first digit. We also prove the conjecture for periodically repeated padded blocks of value up to 99,999,999 and for exponents with at most 4 constant-digit runs. Outside the all-nines case, 30 identical low blocks even allow an arbitrary higher prefix.}
+\paperAbstract{Removing the first digit of a possible counterexample must leave a remainder greater than 5,000,000,000. This conclusion allows any gap below the first digit. We also prove the conjecture for periodically repeated padded blocks of value up to 99,999,999 and for exponents with at most 4 constant-digit runs. Outside the all-nines case, 30 identical low blocks even allow an arbitrary higher prefix.}
 Let $[a]_{w,n}=a(1+10^w+\cdots+10^{(n-1)w})$, with $0<a<10^w$ and $n\ge1$. This repeats a width-$w$ word $n$ times. Its high zeros have no effect on the integer. Digit positions are numbered from zero at the units place.
 \begin{theorem}\label{t:families}
 Each of the following conditions on $k>91$ guarantees a decimal five in $3^k$.
 \begin{enumerate}
-\item $k=r+b10^j$ with $0\le r\le 1{,}000{,}000{,}000$, $r<10^j$ and $1\le b\le9$.
+\item $k=r+b10^j$ with $0\le r\le 5{,}000{,}000{,}000$, $r<10^j$ and $1\le b\le9$.
 \item $k=[a]_{w,n}$ with $a\le 99{,}999{,}999$ and arbitrary $w,n$. If $a\ne10^w-1$ and $n\ge30$, every $k=[a]_{w,n}+z10^{wn}$ with $z\ge0$ works.
 \item The decimal representation of $k$ consists of at most 4 constant-digit runs of arbitrary positive lengths.
 \end{enumerate}
@@ -23,7 +23,7 @@ At $D=10^{j+1}$ put $3^{10^j}=1+Dc$. For $v\le j+1$ the binomial expansion gives
 \end{equation}
 The verifier uses $v=\min(15,j+1,340-j-1)$, then evaluates the full modular product if these places contain no five. Every base power had a witness by position 174. There were 4,423,711,356 finite extensions and 1,141,138,876 full products. A second implementation writes $3^{b10^j}=1+Dq$ and evaluates $\lfloor3^r/D\rfloor+3^r q$ in base $10^6$ from the units end. The two programs agree on the number of extensions and the extrema over the full first hundred million remainders. An independent implementation used full modular products for every position and digit from $r=92$ through $10{,}000$.
 
-For the next 900 million remainders the 360-place implementation checked 35,384,819,814 finite extensions on Windows. The largest first-five indices for the base and extended powers were respectively 222 and 301. Together the two ranges cover 39,808,531,170 finite extensions.
+For the next 900 million remainders the 360-place implementation checked 35,384,819,814 finite extensions on Windows. The largest first-five indices for the base and extended powers were respectively 222 and 301. The intervals from one to three billion (Windows) and three to five billion (macOS), each open at its lower end, add 70,769,135,205 and 70,767,809,406 extensions. The four intervals together cover 181,345,475,781 finite extensions.
 \newpage
 \subhead{Repetitions and unrestricted higher prefixes}
 Write $M=10^{310}$, $d=10^w-1$ and $K=[a]_{w,n}$. If $3^a$ already has a five at $p$, any width $w\ge\max(2,p)$ preserves it for all $n$ and all prefixes. When the 310-place test for $3^a$ finds no five, the program checks $a\le91$ and verifies $y=3^a$ in full. Put $C_h=(3^{10^{h+2}}-1)/10^{h+3}$; the moving-block identity gives
@@ -52,6 +52,6 @@ Indeed, writing $3^t 3^k=1+D H$ gives $H\equiv(V/9)C_h\pmod{10^h}$ and $H\equiv 
 
 The normalized linear expression for the remaining $V$ is checked to 330 places. If it has a five at $p$, any further boundary more than $p$ places above its first position preserves that five. Test every smaller gap and every legal next digit. The largest $p$ in this finite search covers all sufficiently large first gaps $j\ge p+3$ after also enforcing $3^u<10^{j+1}$ for $u\ge0$. Smaller $j$ are checked in the original modular product. Termination at an intermediate zero covers words with fewer runs. For the last coefficient, a short affine block is checked before the full product. Every unresolved eligible branch causes failure.
 
-The 4-run tree checked 181,454,697 finite terminal cases. The four-run tree also ran with two different partitions on macOS and Windows, with the same 181,454,697 terminal cases. The eight Lean declarations establish the row criterion, affine readout, modular root, arbitrary-prefix stabilization, moving block and the requisite concatenation identities. The finite searches are exact GMP computations. The unrestricted propagation step still allows remainders exceeding 1,000,000,000.
+The 4-run tree checked 181,454,697 finite terminal cases. The four-run tree also ran with two different partitions on macOS and Windows, with the same 181,454,697 terminal cases. The eight Lean declarations establish the row criterion, affine readout, modular root, arbitrary-prefix stabilization, moving block and the requisite concatenation identities. The finite searches are exact GMP computations. The unrestricted propagation step still allows remainders exceeding 5,000,000,000.
 \sources{\href{https://oeis.org/A131617}{OEIS A131617}\enspace\textperiodcentered\enspace\href{https://github.com/mohui666/math/blob/main/preprints/en/A131617SignedExponents.pdf}{Signed-exponent and all-nines theorems}\enspace\textperiodcentered\enspace\href{https://github.com/mohui666/math/tree/main/computations/A131617PeriodicBlocks}{Programs and data}\enspace\textperiodcentered\enspace\href{https://github.com/lefttosolve2/open-math-agents/pull/220695}{Official reduction}}
 \end{document}
