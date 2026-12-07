@@ -24,7 +24,7 @@ Each of the 15 Lean files has two separately typeset editions. The collection co
 
 | 题目与结论 · Result | 中文 | English | Lean | 来源 · Sources |
 | --- | --- | --- | --- | --- |
-| **七阶方格上的蛇与猎人**<br>The Snake and the Hunter on a seven-by-seven grid<br>证明 7×7 棋盘最优终局为 38 条边。Lean 内核检查阈值判定，两套独立程序复核上下界策略证书。<br>Optimal play yields 38 edges. Lean proves the threshold characterization, and two independent programs replay both strategy certificates. | [PDF](preprints/zh/A394517Seven.pdf) · [TeX](preprints/zh/A394517Seven.tex) | [PDF](preprints/en/A394517Seven.pdf) · [TeX](preprints/en/A394517Seven.tex) | [.lean](lean/Proofs/A394517Seven.lean) | [OEIS A394517](https://oeis.org/A394517) · [提交版本 / Snapshot](https://github.com/mohui666/math/tree/12c3789b87abaf5b8ef3715f42127edd6b11474a/computations/A394517) · [上游 PR / Upstream PR](https://github.com/augustuswindsor/test-codex/pull/1) |
+| **七阶方格上的蛇与猎人**<br>The Snake and the Hunter on a seven-by-seven grid<br>证明 7×7 棋盘最优终局为 38 条边。Lean 内核检查阈值判定，两套独立程序复核上下界策略证书。<br>Optimal play yields 38 edges. Lean proves the threshold characterization, and two independent programs replay both strategy certificates. | [PDF](preprints/zh/A394517Seven.pdf) · [TeX](preprints/zh/A394517Seven.tex) | [PDF](preprints/en/A394517Seven.pdf) · [TeX](preprints/en/A394517Seven.tex) | [.lean](lean/Proofs/A394517Seven.lean) | [OEIS A394517](https://oeis.org/A394517) · [提交版本 / Snapshot](https://github.com/mohui666/open-math-agents/tree/b5af328cbc4ae5a3d8365ac28c47c7aad99ba74a/research/oeis-a394517) · [个人 Left 分叉 PR / Left fork PR](https://github.com/mohui666/open-math-agents/pull/1) · [相关研究 PR / Related research PR](https://github.com/augustuswindsor/test-codex/pull/1) |
 
 ## 条件归约 · Conditional reductions
 

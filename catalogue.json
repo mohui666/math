@@ -114,7 +114,7 @@
     "title": "七阶方格上的蛇与猎人",
     "result": "证明 7×7 棋盘最优终局为 38 条边。Lean 内核检查阈值判定，两套独立程序复核上下界策略证书。",
     "source": "https://oeis.org/A394517",
-    "archive": "https://github.com/mohui666/math/tree/12c3789b87abaf5b8ef3715f42127edd6b11474a/computations/A394517",
+    "archive": "https://github.com/mohui666/open-math-agents/tree/b5af328cbc4ae5a3d8365ac28c47c7aad99ba74a/research/oeis-a394517",
     "theorems": [
       "A394517Seven.reaches_iff",
       "A394517Seven.canForce_iff",
@@ -126,7 +126,8 @@
     "title_en": "The Snake and the Hunter on a seven-by-seven grid",
     "result_en": "Optimal play yields 38 edges. Lean proves the threshold characterization, and two independent programs replay both strategy certificates.",
     "upstream_statement": "https://github.com/lefttosolve2/open-math-agents/blob/a551c4a27c6c176437347d0dfa7a089d07986c3c/statements/mo-244949.lean",
-    "upstream_submission": {
+    "left_fork_pr": "https://github.com/mohui666/open-math-agents/pull/1",
+    "related_research_submission": {
       "kind": "finite-game",
       "pr": "https://github.com/augustuswindsor/test-codex/pull/1",
       "path": "math/mo-244949/seven-by-seven",

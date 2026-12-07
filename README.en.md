@@ -16,6 +16,8 @@ This is my collection of Lean 4 proofs, reductions, finite computations, and for
 
 Opening at a corner, the snake can force 38 edges. From all 84 openings, the hunter can hold the length to 38. Lean and C++ programs independently replay both strategy certificates. [English proof](preprints/en/A394517Seven.pdf) · [Certificates and replay commands](computations/A394517) · [OEIS A394517](https://oeis.org/A394517)
 
+The personal Left fork archives the 7 × 7 certificates. The official Left to Solve entry asks for the 6 × 6 value of 31. [Personal Left archive](https://github.com/mohui666/open-math-agents/tree/b5af328cbc4ae5a3d8365ac28c47c7aad99ba74a/research/oeis-a394517) · [Official 6 × 6 statement](https://lefttosolve.com/p/mo-244949)
+
 ### Bridges in a random subgraph
 
 When each edge is retained with probability one half, the expected number of bridges separating two terminals can exceed every constant multiple of the cube root of the vertex count. The example iterates a graph with 108 vertices and 213 edges. Two independent exact programs count the base event, and Lean derives the counterexample from those counts. [English proof](preprints/en/BridgeCubeRoot.pdf) · [Original question](https://mathoverflow.net/questions/356093)
