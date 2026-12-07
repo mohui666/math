@@ -6,7 +6,7 @@ This is my collection of Lean 4 proofs, reductions, finite computations, and for
 
 | Section | Files | Scope |
 | --- | ---: | --- |
-| General results | 9 | Decimal digits for A131617 and a counterexample to the cube-root bound for random bridges. |
+| General results | 10 | Decimal digits for A131617 and a counterexample to the cube-root bound for random bridges. |
 | Finite intervals | 3 | Two kernel proofs of 500,000 exponents each and a dual scan extending verification to 100 billion. |
 | Finite games | 1 | Optimal play in the Snake and the Hunter on the $7\times7$ grid ends at 38 edges. |
 | Conditional reductions | 3 | One branch each of A083557, A160433, and A217157. Each manuscript states the two remaining hypotheses. |
@@ -75,3 +75,5 @@ python3 scripts/catalogue.py --check
 The manuscript, formalization, and catalogue layout follows the OpenAI mathematics repository. The Lean files preserve the submitted versions. The manuscripts were prepared with Codex assistance and credit prior arguments and counterexamples individually. [OpenAI mathematics](https://github.com/openai/math) · [Left to Solve](https://lefttosolve.com/)
 
 The archived Lean code retains its Apache License 2.0. The manuscripts credit the source problems and prior solutions. Text taken from upstream sources retains its original license. [Lean code license](LICENSE) · [Attribution and license scope](NOTICE)
+
+In any interval of $N$ exponents at most $O(N^{0.934526})$ powers of three omit five. Conditioning on about $1.4\log_{10}N$ low places omitting five preserves the limiting Benford distribution of the significand. [English proof](preprints/en/A131617LeadingTrailing.pdf)
