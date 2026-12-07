@@ -44,6 +44,47 @@
     "left_fork_pr": "https://github.com/mohui666/open-math-agents/pull/2"
   },
   {
+    "module": "A131617ThreeDigits",
+    "problem": "A131617",
+    "section": "一般性结果",
+    "title": "指数至多有四个非零十进制位时的数字 5",
+    "result": "三项的稳定数块及有限归约由 Lean 验证，两套整数程序检查有限部分。四项的精确分支计算覆盖任意位置。",
+    "source": "https://oeis.org/A131617",
+    "archive": "https://github.com/mohui666/open-math-agents/blob/d7eaa6ab763b7cc8cc365aefba3190ee8d70a039/research/oeis-a131617/A131617ThreeDigits.lean",
+    "theorems": [
+      "A131617ThreeDigits.shifted_block",
+      "A131617ThreeDigits.high_three",
+      "A131617ThreeDigits.high_pair_offset",
+      "A131617ThreeDigits.inherit_suffix",
+      "A131617ThreeDigits.three_from_certificate"
+    ],
+    "title_en": "A decimal five for exponents with at most four nonzero digits",
+    "result_en": "Lean proves the stable blocks and finite reduction for three digits, with two exact replays. Exact branching extends the result to four unrestricted positions.",
+    "related_research_submission": {
+      "pr": "https://github.com/lefttosolve2/open-math-agents/pull/220695"
+    },
+    "left_fork_pr": "https://github.com/mohui666/open-math-agents/pull/3"
+  },
+  {
+    "module": "A131617DeepSuffix",
+    "problem": "A131617",
+    "section": "一般性结果",
+    "title": "三的幂可以有多长的无 5 后缀",
+    "result": "对每个正整数 v，都有小于 10^(7v+4) 的指数 k，使 3^k 的最低 10v+5 位都没有 5。",
+    "source": "https://oeis.org/A131617",
+    "archive": "https://github.com/mohui666/open-math-agents/blob/d7eaa6ab763b7cc8cc365aefba3190ee8d70a039/research/oeis-a131617/A131617DeepSuffix.lean",
+    "theorems": [
+      "A131617DeepSuffix.quantitative_suffix",
+      "A131617DeepSuffix.deeper_than_exponent"
+    ],
+    "title_en": "Long decimal suffixes of powers of three that omit five",
+    "result_en": "For every positive integer v some exponent k below 10^(7v+4) gives a power whose lowest 10v+5 places all omit five.",
+    "related_research_submission": {
+      "pr": "https://github.com/lefttosolve2/open-math-agents/pull/220695"
+    },
+    "left_fork_pr": "https://github.com/mohui666/open-math-agents/pull/3"
+  },
+  {
     "module": "A131617NegativeOffsets",
     "problem": "A131617",
     "section": "一般性结果",

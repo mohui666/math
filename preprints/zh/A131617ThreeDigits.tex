@@ -1,0 +1,58 @@
+\documentclass[11pt]{article}
+\newif\ifChinese\Chinesetrue
+\usepackage{mathpaper}
+\begin{document}
+\paperTitle{指数有三或四个非零位时，三的幂含有 5}{OEIS A131617}{一般性结果}
+\paperAbstract{对每个大于 91 且至多有三个非零十进制位的指数 $k$，$3^k$ 都含有数字 5。三个位置可以任意大，也可以相距任意远。证明用到随指数移动的数块、低位的继承关系，以及两套独立的精确整数程序。另用精确整数计算把结论推广到四个非零位。}
+记 $d_p(x)=\lfloor x/10^p\rfloor\bmod10$ 为从右起第 $p$ 位，个位编号为零。一项、两项的情形见前文。三个非零数位位于不同位置时，指数自动大于 91。
+\begin{theorem}\label{t:three}
+若 $1\le a,b,c\le9$ 且 $0\le i<j<\ell$，则存在 $p$ 使 $d_p(3^{a10^i+b10^j+c10^\ell})=5$。
+\end{theorem}
+\subhead{带任意偏移的移动数块}
+取 $w,t,r,u\ge0$，令 $m=w+t+2$、$D=10^{m+1}$，并记 $C_w=(3^{10^{w+2}}-1)/10^{w+3}$。此时 $3^{10^m}=1+D C_{w+t}$。逐次取十次幂，可得 $C_{w+t}\equiv C_w\pmod{10^w}$。由二项式定理，
+\begin{equation}\label{eq:block}
+ \left\lfloor\frac{3^{r+u10^m}}D\right\rfloor
+ \equiv \left\lfloor\frac{3^r}D\right\rfloor+3^r u C_w \pmod{10^w}.
+\end{equation}
+含有 $D^2$ 的各项除以 $D$ 后仍是 $10^w$ 的倍数。右边的商保留了 $3^r$ 在相同位置已有的数块，因而公式也适用于 $3^r\ge D$。
+\subhead{处理任意大的数位位置}
+取 $w=160$。若 $r\le91$ 且 $m\ge162$，式 \eqref{eq:block} 右边的商等于零。从 3 出发，在模 $10^{323}$ 下连续取 162 次十次幂，再除以 $10^{163}$ 取整，即得 $C_{160}\bmod10^{160}$。需验证以下两项。
+\begin{enumerate}
+\item 取 $r=0$，对任意 $u=a+b10^g+c10^h$、$0<g<h$，$uC_{160}$ 的最低 160 位含有 5。
+\item 对 $0\le r\le91$ 以及任意 $u=a+b10^g$、$g>0$，$3^r u C_{160}$ 的最低 160 位含有 5。
+\end{enumerate}
+先找到已有乘积中最靠右的 5。再加上 $10^g$ 的倍数时，编号小于 $g$ 的位都保留，因此只需检查 $g$ 不超过这个 5 的位置的情况。依此复算共检查 828 个单项乘积、79,965 个带偏移的两项乘积和 58,104 个余下的三项乘积。各组中最靠右的 5 的编号最大分别为 64、132、134。对所有 $i\ge162$，将第一项结果代入式 \eqref{eq:block} 即得定理。
+\newpage
+\subhead{把其余情形归约到有限范围}
+对 $j\ge2$，由 $3^{10^j}=1+10^{j+1}C_{j-2}$ 可得
+\begin{equation}\label{eq:inherit}
+  3^{r+b10^j}\equiv3^r\pmod{10^{j+1}}.
+\end{equation}
+以下设 $i<162$，并记 $r=a10^i$、$s=r+b10^j$。依次处理三个位置。
+\begin{enumerate}
+\item 若 $r>91$，直接计算可在 $3^r$ 编号小于 200 的位找到 5。当 $j\ge200$，由式 \eqref{eq:inherit}，接连加上两个数位项也会保留这个 5。若 $r\le91$ 且 $j\ge200$，取 $m=j$，用第二项稳定数块结果处理剩下的两个数位项。
+\item 以下设 $j<200$。若 $s>91$，则 $3^s$ 编号小于 266 的位有 5，因此 $\ell\ge266$ 的情形由式 \eqref{eq:inherit} 直接推出。若 $s\le91$，用前文关于 0 至 91 任意偏移加一个数位项的结果处理 $s+c10^\ell$。
+\item 现只需处理 $i<162$、$j<200$、$\ell<266$。当已有的 5 无法由式 \eqref{eq:inherit} 保证保留时，在模 $10^{480}$ 下直接计算新的幂。余下共有 133,172 个大于 91 的两项前缀和 10,776,636 个三项指数，全部通过。
+\end{enumerate}
+三项有限检查中，最靠右的 5 的编号最大为 299，在 $k=3+4\cdot10^{199}+6\cdot10^{248}$ 处取得。定理~\ref{t:three} 得证。\hfill\qedsymbol
+\subhead{独立复算与 Lean 的验证范围}
+第一套程序用二进制模幂和十进制字符串检查。第二套程序从上一个余数逐次取十次幂，在每个数位系数上逐次乘法，并用预先列出的三位数检查表寻找 5。第二套采用不同的界，稳定数块宽度为 136，三个位置的界为 138、192、300，余数保留 360 位；其划分下的 9,327,996 个末端情形全部通过。
+
+Lean 证明式 \eqref{eq:block}、式 \eqref{eq:inherit}、两项稳定数块结果，以及从三个明确的有限命题推出定理~\ref{t:three} 的过程。上述两个精确整数程序给出有限部分的验证。原猜想允许指数有任意多个非零位。
+\sources{\href{https://oeis.org/A131617}{OEIS A131617}\enspace\textperiodcentered\enspace\href{https://github.com/mohui666/math/tree/main/computations/A131617ThreeDigits}{两套独立复算程序}\enspace\textperiodcentered\enspace\href{https://github.com/mohui666/math/blob/main/lean/Proofs/A131617ThreeDigits.lean}{Lean 证明}}
+\newpage
+\subhead{推广到四个非零位}
+\begin{theorem}\label{t:four}
+若 $k>91$ 且 $k$ 的十进制表示至多有四个非零位，则 $3^k$ 含有数字 5。
+\end{theorem}
+在式 \eqref{eq:block} 中取 $w=240$。当 $r=0$ 时，允许个位非零的乘数 $u$ 有至多四项；当 $1\le r\le91$ 时，允许 $u$ 有至多三项。令 $p_r$ 是所有这些乘积 $3^r u C_{240}$ 中最靠右的 5 的位置上界。从个位项开始，每次只在不超过当前 5 的位置上添加新项。更高的项必保留已有的 5。这样就能通过有限次检查确定 $p_r$。在各自考察的偏移中，一至四项的最靠右的 5 的位置最大依次为 64、132、198、188。在 $r=0$ 的各组中，最大值是 188。
+
+对任意小前缀指数 $r\le91$，如果下一个非零位的位置 $j$ 至少为 $p_r+3$，并且不小于 $3^r$ 的十进制位数，则在式 \eqref{eq:block} 中取宽度 $p_r+1$ 即可。这里用到了不同宽度的系数在较短模数下相等。对大于 91 的已访问前缀，先计算模 $10^{520}$ 的余数，找出最靠右的 5，其位置记为 $p$。由式 \eqref{eq:inherit}，下一个非零位若在 $j\ge\max(2,p)$，则所有后续项都会保留这个 5。由此，任意四个位置都归入一棵深度为四的有限分支树。
+
+四层所访问的结点数依次为 1,719、149,319、12,102,705、977,713,722。对末层的位置 $j$，令 $D=10^{j+1}$、$F=3^{10^j}=1+D b$。当 $j\ge2$，令 $e=\min(72,j+1,520-j-1)$。已有前缀的幂为 $y=3^r$，二项式展开给出
+\begin{equation}\label{eq:four}
+ \lfloor yF^a/D\rfloor\equiv\lfloor y/D\rfloor+a y b\pmod{10^e}.
+\end{equation}
+其中 972,044,048 个末层结点在该短数块便找到了 5。其余 5,669,674 个结点用模 $10^{520}$ 的直接乘法逐个通过检查。程序对每个幂、余数和数位均用整数运算，任何未找到 5 的分支都会中止检验。由此证得定理~\ref{t:four}。\hfill\qedsymbol
+\sources{\href{https://github.com/mohui666/math/tree/main/computations/A131617FourDigits}{四位指数的证书、源码与复核方法}}
+\end{document}

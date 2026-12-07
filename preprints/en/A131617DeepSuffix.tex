@@ -1,0 +1,40 @@
+\documentclass[11pt]{article}
+\newif\ifChinese\Chinesefalse
+\usepackage{mathpaper}
+\begin{document}
+\paperTitle{Long suffixes without five in powers of three}{OEIS A131617}{General result}
+\paperAbstract{For any fixed $L$, arbitrarily large exponents $k$ give powers of three whose lowest $\operatorname{digits}(k)+L$ places all omit five. We give explicit uniform bounds on $k$ and on the number of places. The construction makes no assertion about the higher digits of the same power.}
+\begin{theorem}\label{t:long}
+For each integer $v\ge1$ there is an exponent
+\begin{equation}\label{eq:range}
+  10^{5v+3}\le k<10^{7v+4}
+\end{equation}
+such that all of the lowest $10v+5$ decimal places of $3^k$ omit five.
+\end{theorem}
+\subhead{A short multiple with restricted decimal digits}
+Put $s=5v$, $w=s+1$, $M=10^w$. For any integer $n$ coprime to 10, we claim there is an integer
+\begin{equation}\label{eq:short}
+ 0<u<10^{2v+1}\quad\text{such that all $w$ low places of $2nu$ omit five.}
+\end{equation}
+Let $E$ range over the $4^s$ decimal words of length $s$ on $\{0,1,2,3\}$, allowing initial zeros. To each word assign the least residue $t_E\equiv n^{-1}5E\pmod M$. The residues are distinct: $2nt_E\equiv10E\pmod M$, and the integers $10E$ are distinct and less than $M$.
+
+Divide $[0,M)$ into $10^{3v}$ equal integer intervals of length $10^{2v+1}$. Since $4^{5v}=1024^v>1000^v$, two residues $t_E>t_F$ lie in the same interval. Their difference $u$ satisfies the size bound in \eqref{eq:short} and
+\begin{equation}\label{eq:sum}
+  10F+2nu\equiv10E\pmod M.
+\end{equation}
+At any of the $w$ places, the digit of $10F$ is in $\{0,1,2,3\}$ and the incoming carry is 0 or 1. If the corresponding digit of $2nu$ were 5, the resulting digit in \eqref{eq:sum} would be in $\{5,6,7,8,9\}$. Every digit of $10E$ is at most 3. This proves \eqref{eq:short}.
+
+\subhead{Applying the multiple to a power of three}
+Take $m=w+2$, $D=10^{m+1}$, and write $3^{10^m}=1+D C_w$. The existing coefficient lemma gives $C_w=2n$ with $n\equiv1\pmod{10}$. For a short $u$ from \eqref{eq:short}, let $k=u10^m$. The binomial expansion yields
+\begin{equation}\label{eq:block}
+ 3^k\equiv 1\pmod D,\qquad
+ \left\lfloor 3^k/D\right\rfloor\equiv u C_w\pmod{10^w}.
+\end{equation}
+The first $m+1$ places form the padded residue 1. The next $w$ places omit five by \eqref{eq:short}. Altogether these are $m+1+w=10v+5$ places; the bounds on $u$ give \eqref{eq:range}.\hfill\qedsymbol
+
+\begin{corollary}\label{c:surplus}
+For any $L,K\ge0$, some $k>K$ has no five in the lowest $\lfloor\log_{10}k\rfloor+1+L$ places of $3^k$.
+\end{corollary}
+Take $v=L+K+1$ in Theorem~\ref{t:long}. The upper bound gives $\lfloor\log_{10}k\rfloor+1\le7v+4$, while the lower bound gives $k>K$ and $7v+4+L\le10v+5$.\hfill\qedsymbol
+\sources{\href{https://oeis.org/A131617}{OEIS A131617}\enspace\textperiodcentered\enspace\href{https://github.com/mohui666/math/blob/main/lean/Proofs/A131617DeepSuffix.lean}{Lean proof}\enspace\textperiodcentered\enspace\href{https://github.com/mohui666/math/blob/main/lean/Proofs/A131617MovingDigits.lean}{Coefficient lemma}}
+\end{document}

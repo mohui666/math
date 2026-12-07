@@ -1,0 +1,58 @@
+\documentclass[11pt]{article}
+\newif\ifChinese\Chinesefalse
+\usepackage{mathpaper}
+\begin{document}
+\paperTitle{A decimal five for three and four nonzero exponent digits}{OEIS A131617}{General result}
+\paperAbstract{Whenever $k>91$ has at most three nonzero decimal digits, $3^k$ contains a five. The positions may be arbitrarily large. The proof combines a stable block, preservation of lower places, and two independently reproducible finite computations. Four nonzero positions are also covered by a separate exact computation.}
+Write $d_p(x)=\lfloor x/10^p\rfloor\bmod10$ for the digit at position $p$, starting at the units place. The one- and two-term cases were proved in the preceding paper. Three nonzero terms at distinct positions automatically give $k>91$.
+\begin{theorem}\label{t:three}
+For $1\le a,b,c\le9$ and $0\le i<j<\ell$, there is a position $p$ for which $d_p(3^{a10^i+b10^j+c10^\ell})=5$.
+\end{theorem}
+\subhead{The moving block with an arbitrary offset}
+Take $w,t,r,u\ge0$, $m=w+t+2$, $D=10^{m+1}$, and let $C_w$ be the quotient $(3^{10^{w+2}}-1)/10^{w+3}$. For these indices $3^{10^m}=1+D C_{w+t}$. Raising each successive term to its tenth power gives $C_{w+t}\equiv C_w\pmod{10^w}$. The binomial theorem gives
+\begin{equation}\label{eq:block}
+ \left\lfloor\frac{3^{r+u10^m}}D\right\rfloor
+ \equiv \left\lfloor\frac{3^r}D\right\rfloor+3^r u C_w \pmod{10^w}.
+\end{equation}
+Indeed all terms of degree at least two in $D$ remain multiples of $10^w$ after division by $D$. This accounts for the existing block of $3^r$, including the case $3^r\ge D$.
+\subhead{The three unbounded positions}
+Set $w=160$. For $r\le91$ and $m\ge162$ the quotient on the right of \eqref{eq:block} is zero. Compute $C_{160}$ modulo $10^{160}$ by 162 successive tenth powers of 3 modulo $10^{323}$, followed by division by $10^{163}$. Two tables then suffice.
+\begin{enumerate}
+\item For $r=0$, every $u=a+b10^g+c10^h$ with $0<g<h$ yields a five in $uC_{160}$ modulo $10^{160}$.
+\item For $0\le r\le91$, every $u=a+b10^g$ with $g>0$ yields a five in $3^r u C_{160}$ modulo $10^{160}$.
+\end{enumerate}
+To check unbounded gaps, find the rightmost five in the current product. Adding a multiple of $10^g$ cannot affect any position below $g$. Only the gaps up to the current witness need examination. One replay checks 828 one-term, 79,965 shifted two-term, and 58,104 further three-term products. Their greatest rightmost indices are 64, 132, and 134. Formula \eqref{eq:block} now proves the theorem for every $i\ge162$.
+\newpage
+\subhead{Reducing the smaller positions to finite ranges}
+For $j\ge2$, the expansion $3^{10^j}=1+10^{j+1}C_{j-2}$ also proves
+\begin{equation}\label{eq:inherit}
+  3^{r+b10^j}\equiv3^r\pmod{10^{j+1}}.
+\end{equation}
+Assume $i<162$ and put $r=a10^i$, $s=r+b10^j$. Three bounds cover the remaining cases.
+\begin{enumerate}
+\item If $r>91$, a direct calculation locates a five below position 200 in $3^r$. For $j\ge200$ the same five survives both additions by \eqref{eq:inherit}. If $r\le91$ and $j\ge200$, the second stable table covers the two remaining terms, using $m=j$.
+\item Suppose $j<200$. When $s>91$ there is a five below position 266 in $3^s$. Hence $\ell\ge266$ is covered by \eqref{eq:inherit}. When $s\le91$, the previously established one-term result with an arbitrary offset from 0 to 91 applies to $s+c10^\ell$.
+\item It remains to take $i<162$, $j<200$, $\ell<266$. For each prefix with no five at a position known to survive the next addition, multiply the relevant power residues modulo $10^{480}$. All 133,172 unresolved two-term prefixes above 91 and all 10,776,636 remaining three-term cases pass.
+\end{enumerate}
+The largest index of a rightmost five among the terminal cases was 299, for $k=3+4\cdot10^{199}+6\cdot10^{248}$. This completes the proof of Theorem~\ref{t:three}.\hfill\qedsymbol
+\subhead{Independent computation and Lean coverage}
+The first program uses binary modular powering and decimal strings. A second implementation builds each power residue from the preceding one by raising it to the tenth power, visits digit coefficients by successive multiplication, and tests digits in base-1000 chunks. It uses different bounds: block width 136, positions 138, 192, and 300, and 360 places of arithmetic precision. It verifies all 9,327,996 terminal cases in that partition.
+
+Lean proves \eqref{eq:block}, \eqref{eq:inherit}, both stable tables, and the deduction of Theorem~\ref{t:three} from the three stated bounded assertions. The two integer programs supply the bounded part of the proof. The original conjecture allows any number of nonzero positions.
+\sources{\href{https://oeis.org/A131617}{OEIS A131617}\enspace\textperiodcentered\enspace\href{https://github.com/mohui666/math/tree/main/computations/A131617ThreeDigits}{Both integer replays}\enspace\textperiodcentered\enspace\href{https://github.com/mohui666/math/blob/main/lean/Proofs/A131617ThreeDigits.lean}{Lean source}}
+\newpage
+\subhead{Extension to four nonzero positions}
+\begin{theorem}\label{t:four}
+Every $k>91$ with at most four nonzero decimal digits gives a power $3^k$ containing a five.
+\end{theorem}
+Use width $w=240$ in \eqref{eq:block}. For $r=0$ allow a normalized multiplier $u$ with up to four terms and a nonzero units digit. For $1\le r\le91$ allow up to three terms. In both cases let $p_r$ bound the position of a rightmost five in $3^r u C_{240}$ for all these multipliers. Such a bound is certified by starting with the units term and branching only at gaps up to the current witness position. Every larger gap retains the existing five. The largest rightmost positions at the four weights, over the offsets tested at each weight, are 64, 132, 198, and 188. For $r=0$ the maximum over all weights is 188.
+
+For a small prefix exponent $r\le91$, every continuation whose next position $j$ is at least both $p_r+3$ and the decimal length of $3^r$ is now covered by \eqref{eq:block}: use width $p_r+1$ and the compatibility of coefficients across widths. For any visited prefix above 91, locate its rightmost five $p$ modulo $10^{520}$. By \eqref{eq:inherit}, all continuations starting at $j\ge\max(2,p)$ retain it. Only smaller positions require branching. These two rules reduce all possible exponents to a finite tree with four levels.
+
+The numbers of nodes visited at the four levels are 1,719, 149,319, 12,102,705, and 977,713,722. For the last position $j$, write $D=10^{j+1}$ and $F=3^{10^j}=1+D b$. For $j\ge2$, set $e=\min(72,j+1,520-j-1)$. Given a prefix value $y=3^r$, the binomial formula gives
+\begin{equation}\label{eq:four}
+ \lfloor yF^a/D\rfloor\equiv\lfloor y/D\rfloor+a y b\pmod{10^e}.
+\end{equation}
+This short block gave a five for 972,044,048 terminal nodes. The remaining 5,669,674 passed a direct test modulo $10^{520}$. The check uses integer arithmetic for all powers, residues and digit extractions, and aborts on any missing witness. This proves Theorem~\ref{t:four}.\hfill\qedsymbol
+\sources{\href{https://github.com/mohui666/math/tree/main/computations/A131617FourDigits}{Four-digit certificate, source and replay instructions}}
+\end{document}
