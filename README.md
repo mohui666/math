@@ -6,7 +6,7 @@
 
 | 内容 | 收录 | 证明范围 |
 | --- | ---: | --- |
-| 一般性结果 | 8 | A131617 的十进制数位定理，以及随机子图桥数立方根上界的反例。 |
+| 一般性结果 | 9 | A131617 的十进制数位定理，以及随机子图桥数立方根上界的反例。 |
 | 有限区间 | 2 | 对 A131617 的两个相邻区间各验证 500,000 个指数。 |
 | 有限博弈 | 1 | 蛇与猎人在 $7\times7$ 棋盘上最优对弈的终局长度为 38 条边。 |
 | 条件归约 | 3 | A083557、A160433、A217157 各证明一个分支归约，每篇写明剩余的两个假设。 |
@@ -33,6 +33,8 @@
 任意连续 $N$ 个非负指数中，使三的幂缺少 5 的指数个数至多为 $C N^{0.938842}$，其中 $C$ 与区间起点无关。证明使用相邻两段十进制数字的同余关系和有限傅里叶变换。[统一区间上界](preprints/zh/A131617DecimalLift.pdf) · [有理数证书](computations/A131617DecimalLift/fourier_bound.py)
 
 任一大于 91 的指数，只要由至多三段相同数字组成，三的相应次幂就含有 5。段数不限时，把任意正整数的每个数位各重复至少 28 次，所得指数也成立。[重复数位证明](preprints/zh/A131617SignedExponents.pdf) · [带符号整数证书](computations/A131617SignedExponents)
+
+取任意连续 $N$ 个指数。在一段长度与 $\log N\log\log N$ 同阶的十进制数位中，5 的个数满足中心极限定理。固定多个不同位置时，数字渐近独立且均匀。[深层数位的证明](preprints/zh/A131617DigitFrequency.pdf)
 
 [中文版 PDF](preprints/zh/A131617MovingDigits.pdf) · [English PDF](preprints/en/A131617MovingDigits.pdf) · [Lean 证明](lean/Proofs/A131617MovingDigits.lean) · [OEIS A131617](https://oeis.org/A131617)
 

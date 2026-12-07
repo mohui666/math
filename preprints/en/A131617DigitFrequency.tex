@@ -1,0 +1,79 @@
+\documentclass[11pt]{article}
+\newif\ifChinese\Chinesefalse
+\usepackage{mathpaper}
+\newcommand{\ee}{\mathrm e}
+\begin{document}
+\paperTitle{How many fives occur deep in a power of three?}{OEIS A131617}{General result}
+\paperAbstract{Choose an exponent uniformly from any interval of $N$ consecutive nonnegative integers. In a specified block of order $\log N\log\log N$ decimal digits of its power of three, the number of fives has a normal limit. Every fixed collection of distinct positions in the block is asymptotically independent and uniform, including adjacent positions. All estimates are uniform in the starting exponent.}
+Write $d_j(x)=\lfloor x/10^j\rfloor\bmod10$, so the units digit has index zero. Use $\ln$ for the natural logarithm. For sufficiently large $N$ put
+\begin{equation}\label{eq:window}
+ U=\left\lfloor \frac{\log_{10}N\,\log_2(\ln N)}{32}\right\rfloor,
+ \qquad X(k)=\#\{U<m\le2U:d_{m-1}(3^k)=5\}.
+\end{equation}
+\begin{theorem}\label{t:law}
+Let $k$ be uniform on any interval $I$ of $N$ consecutive nonnegative integers. For fixed $r,B$, any distinct $m_i\in(U,2U]$ and digits $a_i$ satisfy
+\begin{equation}\label{eq:joint}
+ \Pr_I\big(d_{m_i-1}(3^k)=a_i\ \forall i\le r\big)
+ =10^{-r}+O_{r,B}((\ln N)^{-B}).
+\end{equation}
+The variable $(X-U/10)/\sqrt{9U/100}$ converges in distribution to the standard normal as $N\to\infty$, uniformly in $I$. For any fixed $s\ge1$ and $\epsilon>0$ the number of exponents with $|X-U/10|>\epsilon U$ is $O_{s,\epsilon}(N/U^s)$.
+\end{theorem}
+Thus outside a proportion tending to zero, the full power has at least $U/20$ fives in this block alone. The result concerns digit counts on intervals. The possibility of a single exponent above 91 with no five is still open.
+
+\subhead{A geometric progression after repeated differencing}
+Write $\ee(x)=\exp(2\pi i x)$ and $\Delta_h f(j)=f(j+h)-f(j)$. Fix $U<m\le2U$ and put
+\[
+ d=\lfloor\log_2(\ln N)/4\rfloor,\quad e=\lfloor m/(d+1/2)\rfloor,
+ \quad v=m-de,\quad D=10^e,\quad q=10^v .
+\]
+Here $e/2\le v<e/2+d+1$. For all sufficiently large $N$,
+\begin{equation}\label{eq:scales}
+ N^{1/10}<D<N^{1/3},\qquad N^{1/25}<q<N^{1/5},\qquad v\le e .
+\end{equation}
+Split $I$ into progressions of step $L=500\cdot10^{e-4}=D/20$. Each has length $J\ge\lfloor N/L\rfloor\gg N^{2/3}$. On a row starting at $k_0$, write $u=3^{k_0}$, $A=3^L=1+Dc$. The coefficient $c$ is a unit modulo ten: $3^{500}\equiv10001\bmod10^5$, and a further tenth power preserves the coefficient modulo ten. The row values are $uA^j$. For a list of shifts, the identity
+\begin{equation}\label{eq:diff}
+ \Delta_{h_1}\cdots\Delta_{h_t}(u A^j)=u A^j\prod_{i=1}^t(A^{h_i}-1)
+\end{equation}
+follows by induction. Since $A^h-1\equiv hDc\bmod D^2$, taking $t=d$ and $h_d=1$ gives the ratio of successive phases after $d-1$ differences of $\ee(buA^j/10^m)$:
+\begin{equation}\label{eq:ratio}
+ \ee\big(bu c^d h_1\cdots h_{d-1}/q\big).
+\end{equation}
+Terms with an additional $D$ vanish because $10^m=D^dq$ and $q\mid D$.
+\newpage
+\subhead{Uniform cancellation}
+Suppose $\gcd(|b|,q)\le N^{1/100}$ and $b\ne0$. Set $H=\lfloor N^{1/(100d)}\rfloor$. For $1\le h_i\le H$ the factor $\gcd(|b|,q)\prod h_i\le N^{2/100}<q$. Both $u$ and $c$ are units modulo $q$. Hence \eqref{eq:ratio} is nontrivial and its geometric sum on every interval has absolute value at most $q$.
+
+For completeness, if $|z_j|\le1$ on an interval of length at most $J$, extend it by zero. Applying Cauchy--Schwarz to the sums of $H$ successive translates gives
+\[
+ \left|\frac1J\sum_jz_j\right|^2
+ \le\frac2H+2\max_{1\le h<H}\left|\frac1J\sum_j z_{j+h}\overline{z_j}\right|
+ \qquad (H\le J).
+\]
+Indeed the translated sums have support of size at most $J+H-1$, the diagonal has weight $H$, and the off-diagonal shifts have weights $2(H-h)$. All iterated intersections are intervals. At depth $d-1$ the normalized bound is $q/J\le1/H$. Recursing gives $4H^{-1/2^{d-1}}$ on each row and hence on all of $I$. Since $2^d\le(\ln N)^{1/4}$, for every fixed $B$ this proves
+\begin{equation}\label{eq:exp}
+ \frac1N\left|\sum_{k\in I}\ee(b3^k/10^m)\right|
+ \le4H^{-1/2^{d-1}}\ll_B(\ln N)^{-B}.
+\end{equation}
+
+\subhead{What happens when frequencies from nearby places cancel}
+Let $Y$ be uniform on $[0,1)$. Put $m_* = \max m_i$. We compare the vector $x_i=\{3^k/10^{m_i}\}$ with $y_i=\{10^{m_*-m_i}Y\}$. These comparison coordinates recover the selected digits of one uniform integer $\lfloor10^{m_*}Y\rfloor$. Thus their first decimal digits are exactly independent.
+
+For integers $|b_i|\le T$ with $T$ a fixed power of $\ln N$, combine the phases into a numerator $b=\sum b_i10^{m_*-m_i}$. A zero numerator gives the same character average on both vectors. For $b\ne0$, there is a contributing offset $g=m_*-m_i$ such that $b=10^g b'$ and the product of all powers of two and five dividing $b'$ is at most $(2+rT)^{C_r}$.
+
+To see this, read the nonzero coefficients in increasing offset order. Begin a group at offset $g$ and denote its current normalized sum by $S$. If $S=0$ discard the group and restart. If the next offset is $g+j$ with $2^j>|S|>0$, adding it or any later term preserves both the 2-adic and 5-adic valuations of $S$. Otherwise $10^j\le |S|^4$, and the new absolute sum is at most $|S|+T|S|^4$. After at most $r$ steps this is bounded by $(2+rT)^{C_r}$ for a constant depending only on $r$. An uncancelled final group obeys the same bound. Apply \eqref{eq:exp} at $m_i=m_*-g$ to $b'$. The comparison character has integral zero for nonzero $b$. The two character averages therefore differ by $O_{r,B}((\ln N)^{-B})$ for every $B$.
+\newpage
+\subhead{From characters to digits}
+For each prescribed $a_i$, the digit test is membership in $[a_i/10,(a_i+1)/10)$ on the circle. Choose $\eta=(\ln N)^{-B-1}$ and $T=\lceil(\ln N)^{3B+3}\rceil$ for $B\ge1$. Convolve each interval indicator with the nonnegative Fejér kernel of degree $T$ and integral one. The resulting polynomial lies between zero and one. At distance at least $\eta$ from the endpoints it differs from the indicator by $O(1/(T\eta))$, by integrating the bound $O(1/(T\|y\|^2))$ on the kernel tail.
+
+For the comparison variable each endpoint neighborhood has measure $O(\eta)$. For each empirical coordinate the one-dimensional Erdős--Turán inequality and \eqref{eq:exp} give discrepancy $O(1/T+(\log T)\sup_{1\le b\le T}|N^{-1}\sum_k\ee(b3^k/10^{m_i})|)$. Thus replacing all indicators by their polynomials costs $O_{r,B}((\ln N)^{-B})$ in either expectation. The product polynomial has at most $(2T+1)^r$ terms and its individual coefficients before combining are bounded by one. The character estimate on the previous page absorbs this fixed power of $\ln N$, with any requested remaining accuracy. This proves \eqref{eq:joint}.
+
+\subhead{Moments and the lower bound on the count of fives}
+Compare $X$ with $Z\sim\mathrm{Binomial}(U,1/10)$. For fixed $j$, expand $(X-U/10)^j$ as a sum of $U^j$ products of centered digit indicators. If positions repeat, their powers reduce to affine functions of the indicator, since an indicator is zero or one. Each summand therefore differs from its independent counterpart by $O_{j,B}((\ln N)^{-B})$. Taking $B$ arbitrarily large gives
+\begin{equation}\label{eq:mom}
+ \mathbb E_I[(X-U/10)^j]=\mathbb E[(Z-U/10)^j]+O_{j,B}(U^j(\ln N)^{-B}).
+\end{equation}
+The binomial variable normalized by $\sqrt{9U/100}$ has moments converging to the standard normal moments. For even order $2s$ this follows by grouping equal indices: each surviving index occurs at least twice, and the terms with exactly $s$ pairs give the Gaussian moment. For odd order the normalized moment tends to zero. The normal distribution is determined by its moments, which proves the claimed limit uniformly for every choice of intervals. The even moments are $O_s(U^s)$ by the same counting, and Markov's inequality gives the stated exceptional-set bound.\hfill\qedsymbol
+
+The four accompanying Lean theorems verify the exact difference identity, the leading product, the constant step and its specialization to decimal progressions. The harmonic estimates and the probability theorem are proved in this manuscript. For related exponential-sum results over powers of a fixed odd prime, see Kerr, Mérai and Shparlinski.
+\sources{\href{https://oeis.org/A131617}{OEIS A131617}\enspace\textperiodcentered\enspace\href{https://arxiv.org/abs/2001.03380}{Kerr, Mérai and Shparlinski}\enspace\textperiodcentered\enspace\href{https://www.cs.purdue.edu/homes/spa/temp/ait22.pdf}{Erdős--Turán inequality, appendix E}\enspace\textperiodcentered\enspace\href{https://github.com/mohui666/math/blob/main/lean/Proofs/A131617DigitFrequency.lean}{Lean source}}
+\end{document}
