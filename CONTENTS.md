@@ -2,8 +2,8 @@
 
 [中文首页](README.md) · [English home](README.en.md)
 
-21 份 Lean 文件，涉及 12 道原题。中英文稿使用相同的命题和公式编号。
-Each of the 21 Lean files has two separately typeset editions. The collection covers 12 source problems.
+22 份 Lean 文件，涉及 12 道原题。中英文稿使用相同的命题和公式编号。
+Each of the 22 Lean files has two separately typeset editions. The collection covers 12 source problems.
 
 ## 一般性结果 · General results
 
@@ -23,6 +23,7 @@ Each of the 21 Lean files has two separately typeset editions. The collection co
 
 | 题目与结论 · Result | 中文 | English | Lean | 来源 · Sources |
 | --- | --- | --- | --- | --- |
+| **三的幂含 5 的连续验证至一千亿**<br>Powers of three verified through one hundred billion<br>两套精确程序覆盖 50,000,000,001 至 100,000,000,000，逐区间数位计数一致。Lean 证明全部 50 个分段最深见证的具体数位。<br>Two exact scans agree on every position histogram from 50,000,000,001 through 100,000,000,000. Lean independently verifies the 50 shard witnesses and their lower five-free positions. | [PDF](preprints/zh/A131617IntervalCertificates.pdf) · [TeX](preprints/zh/A131617IntervalCertificates.tex) | [PDF](preprints/en/A131617IntervalCertificates.pdf) · [TeX](preprints/en/A131617IntervalCertificates.tex) | [.lean](lean/Proofs/A131617IntervalCertificates.lean) | [OEIS A131617](https://oeis.org/A131617) · [提交版本 / Snapshot](https://github.com/mohui666/open-math-agents/blob/5d401f3854f4ba28f510a5812505811f558d5d2c/research/oeis-a131617/A131617IntervalCertificates.lean) · [个人 Left 分叉 PR / Left fork PR](https://github.com/mohui666/open-math-agents/pull/7) · [相关研究 PR / Related research PR](https://github.com/lefttosolve2/open-math-agents/pull/220695) |
 | **三的幂的末 146 位 · 第一段**<br>A five in the last 146 digits, interval I<br>覆盖指数 1,000,000,001 至 1,000,500,000，两个端点均含在内。<br>Covers every exponent from 1,000,000,001 through 1,000,500,000. | [PDF](preprints/zh/A131617IntervalOne.pdf) · [TeX](preprints/zh/A131617IntervalOne.tex) | [PDF](preprints/en/A131617IntervalOne.pdf) · [TeX](preprints/en/A131617IntervalOne.tex) | [.lean](lean/Proofs/A131617IntervalOne.lean) | [OEIS A131617](https://oeis.org/A131617) · [提交版本 / Snapshot](https://github.com/mohui666/open-math-agents/blob/e5755bfd64c08343d9be330657ae240998f30e3d/proofs/oeis-a131617.R1.H2.R2.H1.R1.H1.lean) |
 | **三的幂的末 146 位 · 第二段**<br>A five in the last 146 digits, interval II<br>覆盖指数 1,000,500,001 至 1,001,000,000，两个端点均含在内。<br>Covers every exponent from 1,000,500,001 through 1,001,000,000. | [PDF](preprints/zh/A131617IntervalTwo.pdf) · [TeX](preprints/zh/A131617IntervalTwo.tex) | [PDF](preprints/en/A131617IntervalTwo.pdf) · [TeX](preprints/en/A131617IntervalTwo.tex) | [.lean](lean/Proofs/A131617IntervalTwo.lean) | [OEIS A131617](https://oeis.org/A131617) · [提交版本 / Snapshot](https://github.com/mohui666/open-math-agents/blob/e5755bfd64c08343d9be330657ae240998f30e3d/proofs/oeis-a131617.R1.H2.R2.H1.R1.H2.lean) |
 

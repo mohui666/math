@@ -1,0 +1,23 @@
+\documentclass[11pt]{article}
+\newif\ifChinese\Chinesetrue
+\usepackage{mathpaper}
+\begin{document}
+\paperTitle{三的幂含有数字 5 的验证至一千亿}{OEIS A131617}{有限区间}
+\paperAbstract{两套精确程序逐项检查从 50,000,000,001 到 100,000,000,000 的全部指数。每十亿个指数为一段，两套程序在每段中对最靠右的 5 的所有位置给出了相同计数。Lean 独立验证了每段最深见证的具体数字，以及它下方全部数位都没有 5。}
+\begin{theorem}\label{t:scan}
+对于每个 $50{,}000{,}000{,}000<k\le100{,}000{,}000{,}000$，$3^k$ 的十进制展开中均有 5。从个位记作第零位，整个区间中最靠右的 5 的位置最大为 245，且仅在 $k=94{,}173{,}046{,}165$ 处取到。
+\end{theorem}
+此前项目公开验证到 500 亿。对本区间中达到最大值的指数，最低 245 位全部没有 5，再往左一位就是 5。
+
+\subhead{两套整数递推}
+将区间分为 50 段，每段恰含十亿个指数。设一段的首个指数为 $a$，先用模幂算出 $3^a$ 的末位。第一套程序使用十二个基数为 $10^8$ 的数块，共 96 位。第二套使用十一个基数为 $10^9$ 的数块，共 99 位。将保存的余数乘三并丢弃最高进位，得到下一指数对应的余数，因为
+\begin{equation}\label{eq:step}
+ 3^{k+1}\bmod10^w=3(3^k\bmod10^w)\bmod10^w .
+\end{equation}
+第二套程序将数块乘积与 $10^9$、$2\cdot10^9$ 比较，两项比较结果之和就是进位。第一套还可每次处理至多 16 个相邻指数，以每组的首个余数乘以精确的小整数 $3^j$ 得到偏移 $j$ 处的数位，找到 5 即可停止读取更高数块。每段结束后再用模幂检查下一指数的余数。
+
+第一套程序每四位查表，若末 96 位没有 5，则用 GMP 模幂重新算出 $3^k\bmod10^{400}$，读取十进制表示。第二套程序每三位查表，若末 99 位没有 5，便独立执行二进制平方取幂，在模 $10^{420}$ 下逐次除以 1000 读取余数。两套程序都从个位开始查找，位数不足时补零不影响数位 5。
+
+逐段核对所有可能位置上的个数、最大位置以及首个取到最大值的指数，结果全部相同。每段的计数之和恰为十亿。配套数据列出合计的数位分布和 50 个分段见证。Lean 用模平方独立证明每个见证的指定位置为 5，并证明其下方数位都没有 5。定理~\ref{t:scan} 中对整个区间的遍历由两套整数程序完成。任意指数的原猜想仍然开放。
+\sources{\href{https://oeis.org/A131617}{OEIS A131617}\enspace\textperiodcentered\enspace\href{https://lefttosolve.com/api/desk/board?problem=oeis-a131617.R1.H2\&since=1549106}{pRizz 此前的 500 亿验证}\enspace\textperiodcentered\enspace\href{https://github.com/mohui666/math/tree/main/computations/A131617IntervalCertificates}{程序和数据}\enspace\textperiodcentered\enspace\href{https://github.com/mohui666/math/blob/main/lean/Proofs/A131617IntervalCertificates.lean}{Lean 核查}}
+\end{document}
