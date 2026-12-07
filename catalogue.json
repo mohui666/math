@@ -32,7 +32,12 @@
       "A131617NegativeOffsets.suffix_block"
     ],
     "title_en": "Strings of fives at negative exponent offsets",
-    "result_en": "An exact decimal residue determines a prescribed string of consecutive fives for infinitely many exponents."
+    "result_en": "An exact decimal residue determines a prescribed string of consecutive fives for infinitely many exponents.",
+    "upstream_submission": {
+      "kind": "reduction",
+      "pr": "https://github.com/lefttosolve2/open-math-agents/pull/220007",
+      "snapshot": "https://github.com/lefttosolve2/open-math-agents/blob/e35f769e81307e9107435acad6ea8448556864c6/reductions/oeis-a131617.R1.H2.R3.lean"
+    }
   },
   {
     "module": "BridgeCubeRoot",
@@ -65,7 +70,12 @@
     "result_en": "A 213-edge network gives an unbounded ratio of expected bridges to the cube root of the vertex count. Two exact programs verify the finite inputs to the Lean derivation.",
     "upstream_statement": "https://github.com/lefttosolve2/open-math-agents/blob/b2aee110e2475de267350580c2c07d23758203dc/statements/mo-356093.lean",
     "note": "https://lefttosolve.com/api/desk/board?problem=mo-356093&since=1687610",
-    "archive_pr": "https://github.com/mohui666/math/pull/3"
+    "archive_pr": "https://github.com/mohui666/math/pull/3",
+    "upstream_submission": {
+      "kind": "statement-fix",
+      "pr": "https://github.com/lefttosolve2/open-math-agents/pull/220008",
+      "snapshot": "https://github.com/lefttosolve2/open-math-agents/blob/12a8a4bbe8be6a1c945c3a6a385a47a81f0d45c3/statements/mo-356093.lean"
+    }
   },
   {
     "module": "A131617IntervalOne",

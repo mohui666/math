@@ -45,6 +45,8 @@ def render(entries):
                         for lang in ("zh", "en")]
             label = ("OEIS " if r["problem"].startswith("A") else "") + r["problem"]
             sources = f"[{label}]({r['source']}) · [提交版本 / Snapshot]({r['archive']})"
+            if submission := r.get("upstream_submission"):
+                sources += f" · [上游 PR / Upstream PR]({submission['pr']})"
             lines.append(f"| {title}<br>{scope} | {editions[0]} | {editions[1]} | "
                          f"[.lean](lean/Proofs/{module}.lean) | {sources} |")
         lines.append("")
