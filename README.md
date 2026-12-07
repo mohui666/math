@@ -6,7 +6,7 @@
 
 | 内容 | 收录 | 证明范围 |
 | --- | ---: | --- |
-| 一般性结果 | 6 | A131617 的十进制数位定理，以及随机子图桥数立方根上界的反例。 |
+| 一般性结果 | 7 | A131617 的十进制数位定理，以及随机子图桥数立方根上界的反例。 |
 | 有限区间 | 2 | 对 A131617 的两个相邻区间各验证 500,000 个指数。 |
 | 有限博弈 | 1 | 蛇与猎人在 $7\times7$ 棋盘上最优对弈的终局长度为 38 条边。 |
 | 条件归约 | 3 | A083557、A160433、A217157 各证明一个分支归约，每篇写明剩余的两个假设。 |
@@ -29,6 +29,8 @@
 对每个大于 91 且十进制至多有两个非零位的指数 $k$，$3^k$ 都含有 5。任意 $0\le r\le91$ 加上一个十进制数位项也成立，只要所得指数大于 91。原题对任意指数的断言仍然开放。[稀疏指数证明](preprints/zh/A131617SparseExponents.pdf) · [有限证书复算](computations/A131617SparseExponents/verify.py)
 
 大于 91 的指数只要至多有四个非零十进制位，三的相应次幂就含有 5。各数位可以相距任意远。三位结论经两套程序独立复算，四位结论的计算覆盖 977,713,722 个末端情形。另一方面，对于任意常数 $L$，有任意大的 $k$ 使 $3^k$ 的最低“指数位数加 $L$”位全都没有 5。[三位与四位指数证明](preprints/zh/A131617ThreeDigits.pdf) · [三位复算](computations/A131617ThreeDigits) · [四位复算](computations/A131617FourDigits) · [无 5 后缀证明](preprints/zh/A131617DeepSuffix.pdf)
+
+任意连续 $N$ 个非负指数中，使三的幂缺少 5 的指数个数至多为 $C N^{0.938842}$，其中 $C$ 与区间起点无关。证明使用相邻两段十进制数字的同余关系和有限傅里叶变换。[统一区间上界](preprints/zh/A131617DecimalLift.pdf) · [有理数证书](computations/A131617DecimalLift/fourier_bound.py)
 
 [中文版 PDF](preprints/zh/A131617MovingDigits.pdf) · [English PDF](preprints/en/A131617MovingDigits.pdf) · [Lean 证明](lean/Proofs/A131617MovingDigits.lean) · [OEIS A131617](https://oeis.org/A131617)
 

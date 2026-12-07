@@ -1,0 +1,70 @@
+\documentclass[11pt]{article}
+\newif\ifChinese\Chinesefalse
+\usepackage{mathpaper}
+\newcommand{\e}{\mathrm e}
+\begin{document}
+\paperTitle{Counting powers of three that omit a decimal five}{OEIS A131617}{Uniform interval bound}
+\paperAbstract{In any interval of $N$ consecutive nonnegative exponents, at most $O(N^{0.938842})$ of the corresponding powers of three omit the decimal digit five. The constant is independent of the interval. The proof counts two adjacent digit blocks by a finite Fourier transform.}
+Let $E(I)=\#\{k\in I:3^k\text{ has no decimal five}\}$. The conjecture asks whether 91 is the last such exponent. The elementary single-block count gives exponent $\alpha=\log_{10}9$. The A131617 project note by pRizz also gives $E([0,N))^{22}\le411^{22}N^{21}$. We use two blocks and keep the interval's starting point arbitrary.
+\begin{theorem}\label{t:count}
+Put $\rho=1+\log_{10}(127/50)$ and $\beta=\rho/(\rho+2-2\alpha)=0.9388411395\ldots$. There is an absolute constant $C$ such that $E(I)\le C N^\beta$ for every interval $I$ of $N\ge1$ consecutive nonnegative integers.
+\end{theorem}
+
+\subhead{Decimal coordinates on an exponent class}
+Fix $0\le r<500$ and write $k=r+500n$. Set $B=10^4$, $A=3^{500}$, $b=3^r\bmod B$, and $F(n)=\lfloor3^r A^n/B\rfloor$. For $Q=10^m$, define $c_m=(A^Q-1)/(BQ)$. Since $A\equiv10001\pmod{100000}$, we have $c_0\equiv1\pmod{10}$. Raising $1+BQ c_m$ to the tenth power gives $c_{m+1}\equiv c_m\pmod{10}$, so each $c_m$ is a unit modulo every power of ten. Also $3^r A^s=b+B F(s)$.
+
+For $s,t\ge0$ let $B_s=c_m3^r A^s$. The binomial theorem gives an integer $z\ge0$ with
+\begin{equation}\label{eq:lift}
+ F(s+Qt)=F(s)+Q\bigl(B_s t+BQ z\bigr).
+\end{equation}
+All $B_s$ are units modulo $Q$. The map $s\mapsto F(s)\bmod Q$ is a permutation for $0\le s<Q$. Indeed the claim is immediate at $Q=1$. Given the correct low $m$ digits, replacing $s$ by $s+Qt$ for $t=0,\ldots,9$ realizes each next digit exactly once by \eqref{eq:lift}, since $B_s$ is a unit modulo 10.
+
+Write $x_s=F(s)\bmod Q$ and $y_s=\lfloor F(s)/Q\rfloor$. Equation \eqref{eq:lift} gives
+\begin{equation}\label{eq:affine}
+ \lfloor F(s+Qt)/Q\rfloor\equiv y_s+B_s t\pmod Q,\qquad
+ B_s\equiv c_m(b+B x_s)\pmod Q .
+\end{equation}
+As $s$ varies, each slope residue modulo $Q$ occurs at most $B$ times: multiplication by $c_m$ is invertible, and multiplication by $B$ has fibers of size $\gcd(B,Q)\le B$. Lean verifies \eqref{eq:lift}, the high-block formula, the permutation and the slope collisions.
+\newpage
+\subhead{Counting the second block on a short exponent interval}
+Let $D_m\subset[0,Q)$ consist of padded $m$-place residues whose digits all omit five; $R=|D_m|=9^m$. A fully five-free power must have $x_s\in D_m$ and $y_s+B_st\bmod Q\in D_m$. There are exactly $R$ choices of $s$ passing the first condition. For each $s$, the original interval restricts $t$ to consecutive integers of length at most $H=\lceil N/Q\rceil+1$. If the row is nonempty choose an integer center $t_s$ so that $|t-t_s|\le H$ throughout the row.
+
+The nonnegative weight $W_s(t)=H^{-1}(2H+1-|t-t_s|)_+$ majorizes this interval. We can sum over all $t\in\mathbb Z$ because the residue condition in \eqref{eq:affine} is periodic. Its weight transform at frequency $\theta$, up to a unit complex factor, is
+\begin{equation}\label{eq:weight}
+ K_H(\theta)=\frac1H\left|\sum_{j=0}^{2H}\e^{2\pi i j\theta}\right|^2.
+\end{equation}
+In particular $K_H(0)\le9H$. For $q\ge2$ and $d=(2H+1)\bmod q$, orthogonality of the $q$th roots of unity gives
+\begin{equation}\label{eq:energy}
+ \sum_{a=1}^{q-1} K_H(a/q)=(qd-d^2)/H\le3q.
+\end{equation}
+Indeed complete periods disappear for $a\ne0$. The remaining sum of $d$ terms has squared norm summing to $qd$ over all frequencies and has squared norm $d^2$ at zero.
+
+Use the unnormalized transform $\widehat D(h)=\sum_{x\in D_m}\e^{-2\pi i hx/Q}$. Fix $0<h<Q$, put $g=\gcd(h,Q)$ and $q=Q/g$. Because the $B_s$ are units, $(h/g)B_s\bmod q$ is nonzero. Each residue occurs at most $B g$ times, by \eqref{eq:affine} and the $g$ lifts modulo $Q$. Consequently \eqref{eq:energy} bounds $\sum_s K_H(h B_s/Q)$ by $3 B Q$, even at frequencies divisible by just one of 2 and 5. Fourier inversion bounds the count on a single exponent class by
+\begin{equation}\label{eq:count}
+ 9H R^2/Q+3B\sum_{h=1}^{Q-1}|\widehat D(h)|.
+\end{equation}
+The zero frequency supplies the first term. For the rest, take absolute values after each row's interval transform; its center changes only a phase.
+
+By Cauchy--Schwarz and Parseval, $\sum_h|\widehat D(h)|\le Q\sqrt R$. That bound alone gives exponent $0.9416596$ after optimizing as on the next page. The decimal digit set permits a smaller upper bound.
+\newpage
+\subhead{A reproducible bound for the digit sum}
+Let $D=\{0,1,2,3,4,6,7,8,9\}$ and $G(t)=\sum_{d\in D}\e^{2\pi i d t}$. We use
+\begin{equation}\label{eq:mask}
+ \sup_{t\in\mathbb R}\frac1{10}\sum_{a=0}^{9}|G((t+a)/10)|<127/50.
+\end{equation}
+The function under the supremum is 1-periodic and has Lipschitz constant at most $2\pi\sum_{d\in D} d/10=8\pi$. Use a grid of $J=2048$ equally spaced points. At $x=k/(10J)$, expand $|G(x)|^2=9+2\sum_{h=1}^9 n_h\cos(2\pi h x)$, where $n_h$ counts pairs of allowed digits separated by $h$.
+
+The companion integer program reduces each angle by evenness and periodicity to $[0,\pi]$. Replacing $\pi$ by $314159/100000$ gives a lower angle and hence an upper cosine. The Taylor polynomial through degree 20 is an upper bound there, by the alternating remainder. All cosine values are rounded up to multiples of $10^{-9}$ and all square roots are rounded up using integer square roots. The grid average is at most $25303362558/10^{10}$. Adding $4(22/7)/J$ gives $88776612703/35000000000<127/50$. The two rational bounds for $\pi$ follow from Machin's identity and alternating arctangent sums as checked by the program.
+
+Now $|\widehat D(h)|=\prod_{j=1}^m |G(h/10^j)|$. At fixed $h\bmod10^{m-1}$ the lower $m-1$ factors are unchanged. Summing the last factor over the ten lifts and using \eqref{eq:mask}, induction gives
+\begin{equation}\label{eq:lone}
+ \sum_{h=0}^{Q-1}|\widehat D(h)|\le (10\cdot127/50)^m=Q^\rho.
+\end{equation}
+In \eqref{eq:count}, choose a power of ten $Q\asymp N^{1/(\rho+2-2\alpha)}$ with $Q\le N$. Then $H\ll N/Q$ and the two terms have orders at most $NQ^{-2(1-\alpha)}$ and $Q^\rho$. Both are $O(N^\beta)$. Summing the 500 classes proves Theorem~\ref{t:count}.\hfill\qedsymbol
+
+\begin{corollary}
+Every sufficiently long interval of $N$ consecutive exponents contains $\gg N^{1-\beta}$ consecutive exponents whose powers all contain five.
+\end{corollary}
+Removing at most $C N^\beta$ exceptional exponents leaves at most $C N^\beta+1$ runs containing at least $N-CN^\beta$ indices in total. The longest run gives the claim. The counting theorem still permits individual exceptions above 91.
+\sources{\href{https://oeis.org/A131617}{OEIS A131617}\enspace\textperiodcentered\enspace\href{https://lefttosolve.com/api/desk/board?problem=oeis-a131617.R1.H2\&since=1549106}{pRizz, note 1549107}\enspace\textperiodcentered\enspace\href{https://arxiv.org/abs/2611.35742}{Han Yu, two blocks for ternary powers of two}\enspace\textperiodcentered\enspace\href{https://github.com/mohui666/math/tree/main/computations/A131617DecimalLift}{Exact rational certificate}}
+\end{document}

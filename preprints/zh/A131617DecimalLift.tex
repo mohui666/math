@@ -1,0 +1,70 @@
+\documentclass[11pt]{article}
+\newif\ifChinese\Chinesetrue
+\usepackage{mathpaper}
+\newcommand{\e}{\mathrm e}
+\begin{document}
+\paperTitle{任意区间中有多少个指数使三的幂缺少 5}{OEIS A131617}{统一区间上界}
+\paperAbstract{任取连续 $N$ 个非负指数，其中使三的幂缺少十进制数字 5 的指数个数至多为 $O(N^{0.938842})$。隐含常数与区间起点无关。证明考察相邻的两段十进制数位，用有限傅里叶变换估计第二段。}
+记 $E(I)=\#\{k\in I:3^k\text{ 的十进制表示没有 5}\}$。原猜想断言 91 是最后一个这样的指数。只考察一段数位时，直接计数给出的指数是 $\alpha=\log_{10}9$。pRizz 在 A131617 的项目记录中还给出了 $E([0,N))^{22}\le411^{22}N^{21}$。以下同时考察两段数位，允许任取区间起点。
+\begin{theorem}\label{t:count}
+令 $\rho=1+\log_{10}(127/50)$，$\beta=\rho/(\rho+2-2\alpha)=0.9388411395\ldots$。存在绝对常数 $C$，使每个包含连续 $N\ge1$ 个非负整数的区间 $I$ 都满足 $E(I)\le C N^\beta$。
+\end{theorem}
+
+\subhead{把一个指数余数类写成十进制坐标}
+固定 $0\le r<500$，写 $k=r+500n$。令 $B=10^4$、$A=3^{500}$、$b=3^r\bmod B$，并记 $F(n)=\lfloor3^r A^n/B\rfloor$。对 $Q=10^m$，令 $c_m=(A^Q-1)/(BQ)$。由 $A\equiv10001\pmod{100000}$ 得 $c_0\equiv1\pmod{10}$。将 $1+BQ c_m$ 取十次幂，得到 $c_{m+1}\equiv c_m\pmod{10}$，故 $c_m$ 在任意十的幂模数下都有逆元，且 $3^r A^s=b+B F(s)$。
+
+对 $s,t\ge0$，记 $B_s=c_m3^r A^s$。二项式定理给出非负整数 $z$ 使
+\begin{equation}\label{eq:lift}
+ F(s+Qt)=F(s)+Q\bigl(B_s t+BQ z\bigr).
+\end{equation}
+每个 $B_s$ 均与 10 互素。映射 $s\mapsto F(s)\bmod Q$ 在 $0\le s<Q$ 上是置换。事实上，$Q=1$ 时显然。若已指定低 $m$ 位，依次取 $s+Qt$、$t=0,\ldots,9$，由式 \eqref{eq:lift} 和 $B_s$ 在模 10 下可逆，下一位的十个可能值恰各出现一次。
+
+令 $x_s=F(s)\bmod Q$、$y_s=\lfloor F(s)/Q\rfloor$。式 \eqref{eq:lift} 给出
+\begin{equation}\label{eq:affine}
+ \lfloor F(s+Qt)/Q\rfloor\equiv y_s+B_s t\pmod Q,\qquad
+ B_s\equiv c_m(b+B x_s)\pmod Q .
+\end{equation}
+当 $s$ 变化时，每个步长余数 $B_s\bmod Q$ 至多出现 $B$ 次，因为乘 $c_m$ 可逆，而乘 $B$ 时每个有原像的余数恰有 $\gcd(B,Q)\le B$ 个原像。式 \eqref{eq:lift}、高位同余、置换与步长相等所需的同余条件均经过 Lean 验证。
+\newpage
+\subhead{在短指数区间内计算第二段数位}
+令 $D_m\subset[0,Q)$ 是左边补零后 $m$ 位均不含 5 的余数集合，$R=|D_m|=9^m$。若整个幂没有 5，必有 $x_s\in D_m$ 且 $y_s+B_st\bmod Q\in D_m$。第一个条件留下恰好 $R$ 个 $s$。固定 $s$ 后，原指数区间所容许的 $t$ 是长度至多 $H=\lceil N/Q\rceil+1$ 的整数区间。若区间非空，取整数 $t_s$ 使区间内均有 $|t-t_s|\le H$。
+
+非负权重 $W_s(t)=H^{-1}(2H+1-|t-t_s|)_+$ 在这个区间内至少为一。式 \eqref{eq:affine} 右侧的余数条件是周期性的，故可对所有 $t\in\mathbb Z$ 求带权上界。权重在频率 $\theta$ 的变换，去掉模长为一的相位后，为
+\begin{equation}\label{eq:weight}
+ K_H(\theta)=\frac1H\left|\sum_{j=0}^{2H}\e^{2\pi i j\theta}\right|^2.
+\end{equation}
+因此 $K_H(0)\le9H$。对 $q\ge2$，令 $d=(2H+1)\bmod q$。由 $q$ 次单位根的正交关系，
+\begin{equation}\label{eq:energy}
+ \sum_{a=1}^{q-1} K_H(a/q)=(qd-d^2)/H\le3q.
+\end{equation}
+当 $a\ne0$ 时，完整的周期对和式贡献零，余下 $d$ 项的模平方在所有频率上总计 $qd$，减去零频处的 $d^2$ 即得。
+
+取未归一化的变换 $\widehat D(h)=\sum_{x\in D_m}\e^{-2\pi i hx/Q}$。固定 $0<h<Q$，令 $g=\gcd(h,Q)$、$q=Q/g$。由于 $B_s$ 可逆，$(h/g)B_s\bmod q$ 非零。每个这样的余数在模 $Q$ 下有 $g$ 个提升，由式 \eqref{eq:affine}，总共至多对应 $B g$ 个 $s$。因此式 \eqref{eq:energy} 给出 $\sum_s K_H(h B_s/Q)\le3 B Q$。即使频率只被 2 和 5 中的一个整除，估计也成立。傅里叶反演给出单个指数余数类中的个数上界
+\begin{equation}\label{eq:count}
+ 9H R^2/Q+3B\sum_{h=1}^{Q-1}|\widehat D(h)|.
+\end{equation}
+首项是零频贡献。对其他频率，先计算各行区间权重的变换，再取绝对值，平移区间只改变相位。
+
+由柯西不等式和帕塞瓦尔等式，$\sum_h|\widehat D(h)|\le Q\sqrt R$。单用此界，按下一页的方法优化便已得到指数 $0.9416596$。利用十进制数位集合的具体形式可以进一步降低指数。
+\newpage
+\subhead{单个数位的可复算上界}
+令 $D=\{0,1,2,3,4,6,7,8,9\}$、$G(t)=\sum_{d\in D}\e^{2\pi i d t}$。所需估计为
+\begin{equation}\label{eq:mask}
+ \sup_{t\in\mathbb R}\frac1{10}\sum_{a=0}^{9}|G((t+a)/10)|<127/50.
+\end{equation}
+上确界内的函数以一为周期，利普希茨常数不超过 $2\pi\sum_{d\in D}d/10=8\pi$。将一个周期均分为 $J=2048$ 份。对格点 $x=k/(10J)$，展开 $|G(x)|^2=9+2\sum_{h=1}^9 n_h\cos(2\pi h x)$，其中 $n_h$ 是相差 $h$ 的允许数字对数。
+
+附带的整数程序按偶性与周期性把各角归到 $[0,\pi]$，用 $314159/100000$ 替代 $\pi$ 得到较小的角，因而得到余弦上界。交错级数余项保证 20 次泰勒多项式在此提供上界。所有余弦向上舍入为 $10^{-9}$ 的倍数，平方根以整数平方根向上舍入。格点平均值最大不超过 $25303362558/10^{10}$，再加 $4(22/7)/J$，得到 $88776612703/35000000000<127/50$。程序用梅钦公式和反正切交错级数复核了 $\pi$ 的两个有理界。
+
+现有 $|\widehat D(h)|=\prod_{j=1}^m |G(h/10^j)|$。固定 $h\bmod10^{m-1}$ 后，前 $m-1$ 个因子都固定。对十个提升的末因子求和，由式 \eqref{eq:mask} 归纳得
+\begin{equation}\label{eq:lone}
+ \sum_{h=0}^{Q-1}|\widehat D(h)|\le (10\cdot127/50)^m=Q^\rho.
+\end{equation}
+在式 \eqref{eq:count} 中取十的幂 $Q\asymp N^{1/(\rho+2-2\alpha)}$，并使 $Q\le N$。此时 $H\ll N/Q$，两项分别为 $O(NQ^{-2(1-\alpha)})$ 和 $O(Q^\rho)$，均为 $O(N^\beta)$。将 500 个余数类相加即得定理~\ref{t:count}。\hfill\qedsymbol
+
+\begin{corollary}
+任意充分长、含有连续 $N$ 个指数的区间，都包含一段长度至少为常数乘 $N^{1-\beta}$ 的连续指数，其中每个三的幂都含有 5。
+\end{corollary}
+删去至多 $C N^\beta$ 个例外指数，余下至多 $C N^\beta+1$ 个连续段，共至少 $N-CN^\beta$ 项。取最长一段即得。定理给出的计数上界仍容许 91 以上有个别例外。
+\sources{\href{https://oeis.org/A131617}{OEIS A131617}\enspace\textperiodcentered\enspace\href{https://lefttosolve.com/api/desk/board?problem=oeis-a131617.R1.H2\&since=1549106}{pRizz 的项目记录 1549107}\enspace\textperiodcentered\enspace\href{https://arxiv.org/abs/2611.35742}{韩宇关于二的幂的三进制分块方法}\enspace\textperiodcentered\enspace\href{https://github.com/mohui666/math/tree/main/computations/A131617DecimalLift}{有理数证书}}
+\end{document}
