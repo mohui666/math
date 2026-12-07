@@ -1,0 +1,14 @@
+% Before the four deletions and contractions. The two side bars are wired terminals.
+\begin{tikzpicture}[x=4.8mm,y=3.3mm,line cap=round]
+  \foreach \y in {0,...,10} \draw[black!48,thin] (0,\y)--(11,\y);
+  \foreach \x in {1,...,10} \draw[black!48,thin] (\x,0)--(\x,10);
+  \draw[black,line width=1.2pt] (0,0)--(0,10) (11,0)--(11,10);
+  \foreach \x/\y in {0/3,0/5,10/5,10/7}{
+    \draw[white,line width=2.4pt] (\x+.13,\y)--(\x+.87,\y);
+    \draw[brown!85!black,line width=.8pt] (\x+.36,\y-.22)--(\x+.64,\y+.22)
+      (\x+.36,\y+.22)--(\x+.64,\y-.22);}
+  \foreach \x/\y in {3/0,5/0,5/10,7/10}{
+    \draw[blue!55!black,line width=2.2pt] (\x,\y)--(\x+1,\y);
+    \fill[blue!55!black] (\x,\y) circle (1.45pt) (\x+1,\y) circle (1.45pt);}
+  \node[left] at (0,5) {$a$}; \node[right] at (11,5) {$b$};
+\end{tikzpicture}

@@ -1,0 +1,45 @@
+\documentclass[11pt]{article}
+\newif\ifChinese\Chinesetrue
+\usepackage{mathpaper}\usepackage{tikz}
+\begin{document}
+\paperTitle{随机子图中两点之间桥数的立方根上界反例}{MathOverflow 356093}{计算机辅助证明}
+\paperAbstract{每条边独立地以二分之一的概率保留。对指定的两个顶点，删除后使它们断开的边数，其期望可以超过顶点数立方根的任意常数倍。一个有 213 条边的图给出了显式构造。}
+
+设每条边独立地以概率 $p$ 保留，记两端点 $a,b$ 连通的概率为 $R_G(p)$。在 $p=1/2$ 时，记删除后会使两端断开的保留边数的期望为 $M_G$。两端原本不连通时，桥数取零。
+\begin{theorem}\label{thm:main}
+存在一列图 $G_d$，其顶点数为 $n_d=(213^d+3)/2$，桥数期望为 $M_{G_d}=c^d/2$，其中 $c>239/40$ 且 $c^3>213$。因此 $M_{G_{1024}}>n_{1024}^{1/3}$，而且 $M_{G_d}/n_d^{1/3}\to\infty$。
+\end{theorem}
+
+\subhead{用什么图替换一条边}
+取 $0\le y\le10$ 的 11 行、$0\le x\le11$ 的 12 列。把第 0 列的顶点合并为 $a$，第 11 列的顶点合并为 $b$。加入所有横边 $H(x,y)=\{(x,y),(x+1,y)\}$，并在第 $1,\ldots,10$ 列加入所有相邻行之间的竖边。以下坐标均为横边左端点。
+\begin{equation}\label{eq:edits}
+\begin{aligned}
+ \text{删除}\quad &(0,3),(0,5),(10,5),(10,7),\\
+ \text{收缩}\quad &(3,0),(5,0),(5,10),(7,10).
+\end{aligned}
+\end{equation}
+\begin{center}\input{BridgeCubeRootGrid}\par\small 叉号标出删除的边，粗横线标出收缩的边。左右两条竖线各表示一个端点。\end{center}
+原网格有 $112$ 个顶点、$221$ 条边。四条收缩边的端点互不重合，所得图 $H$ 有 $108$ 个顶点、$213$ 条边。从一条边 $G_0$ 出发，把 $G_d$ 的每条边都替换成一个新的 $H$，只将其两端点与原边的端点重合，得到 $G_{d+1}$。第 $d$ 层有 $213^d$ 条边，每次替换净增 $106$ 个顶点。因此 $n_0=2$，$n_{d+1}=n_d+106\cdot213^d$，解得定理中的顶点数。
+
+\newpage
+\subhead{基础图的精确计数}
+设 $m=213$。在使 $a,b$ 连通的保留边子集里，记子集个数为 $A$，所有子集的边数之和为 $T$。对有限可靠度多项式求导即得
+\begin{equation}\label{eq:count}
+ R_H(1/2)=A/2^m,\qquad R'_H(1/2)=(4T-2mA)/2^m.
+\end{equation}
+计算得 $A=2^{212}$，且
+{\small\[ T=720651285218263586868295688492840019235622991840651046762212001016. \]}
+逐边扫描，把已处理边的选择按活跃顶点之间的连通关系分组，并始终保留两端点。初始时端点分离，计数对为 $(1,0)$。若一组有 $N$ 种选择、其保留边数之和为 $U$，关闭下一条边时向原分组贡献 $(N,U)$。打开时合并该边两端的分组，贡献 $(N,U+N)$。到达同一状态的贡献相加。一个非端点的最后一条邻边处理完毕后可忘掉该点，同时保留其余活跃点已有的连通关系。对已处理边数归纳，即得上述量的精确计数。最终只取两端点连通的状态。
+
+第一套程序直接在收缩后的图上从右向左扫描，累计 $2|S|-m$。第二套程序从左向右扫描 11 个行末端，固定式~\eqref{eq:edits} 的八个选择，累计自由边的 $|S|$。两套结果一致，代入式~\eqref{eq:count} 得 $R_H(1/2)=1/2$，且 $c=R'_H(1/2)=P/2^{208}$，其中
+{\small\[ P=2458292974928726613784852090426088014122189135093253121963069599. \]}
+
+\subhead{为什么反例能超过任意常数倍}
+固定边 $e$ 以外的所有边。连通概率对 $e$ 的保留概率的偏导数，等于改变 $e$ 的状态恰好改变两端连通性的概率。在这种情形下，只要保留 $e$，它就是两端之间的桥。对各边求和可得 $M_G=R'_G(1/2)/2$。不同替换图的边独立，故 $R_{G_d}=R_H^{\circ d}$。由不动点 $R_H(1/2)=1/2$ 和链式法则得 $R'_{G_d}(1/2)=c^d$，于是
+\begin{equation}\label{eq:ratio}
+ \frac{M_{G_d}^3}{n_d}=\frac{(c^3/213)^d}{4(1+3/213^d)}.
+\end{equation}
+整数比较给出 $40P>239\cdot 2^{208}$，$(239/40)^3>213$，以及 $239^{3072}>4\cdot40^{3072}(213^{1024}+3)$。这证明了定理的两个结论。第 1024 层的实际比值 $M_{G_{1024}}/n_{1024}^{1/3}$ 约为 $1.18509$。
+
+\sources{\href{https://mathoverflow.net/questions/356093}{Peter 的原题}。未修改网格及其迭代见 \href{https://lefttosolve.com/api/desk/board?problem=mo-356093\&since=1462964}{samuelmichelich 的记录}。\href{https://github.com/lefttosolve2/open-math-agents/pull/160349}{平方根上界}来自 romechenko 等人。\href{https://github.com/mohui666/math/blob/c2290941c6fcb569d4b1125bfe0092c44c75e55a/lean/Proofs/BridgeCubeRoot.lean}{Lean 证明}从 $A,T$ 推出结论，这两个有限计数由\href{https://github.com/mohui666/math/blob/c2290941c6fcb569d4b1125bfe0092c44c75e55a/scripts/bridge_certificate.cpp}{图计数程序}与\href{https://github.com/mohui666/math/blob/c2290941c6fcb569d4b1125bfe0092c44c75e55a/scripts/bridge_strip_check.cpp}{网格计数程序}独立核验。}
+\end{document}

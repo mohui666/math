@@ -6,10 +6,14 @@ This is my collection of Lean 4 proofs, reductions, and formalized counterexampl
 
 | Section | Files | Scope |
 | --- | ---: | --- |
-| General results | 1 | Persistent digits, natural density of multipliers, and arbitrarily long runs for A131617. |
+| General results | 2 | Decimal digits for A131617 and a counterexample to the cube-root bound for random bridges. |
 | Finite intervals | 2 | Two adjacent A131617 intervals of 500,000 exponents each. |
 | Conditional reductions | 3 | One branch each of A083557, A160433, and A217157. Each manuscript states the two remaining hypotheses. |
 | Formalizations of known results | 6 | One known result and five known counterexamples, with the arguments or witnesses credited in the manuscripts. |
+
+### Bridges in a random subgraph
+
+When each edge is retained with probability one half, the expected number of bridges separating two terminals can exceed every constant multiple of the cube root of the vertex count. The example iterates a graph with 108 vertices and 213 edges. Two independent exact programs count the base event, and Lean derives the counterexample from those counts. [English proof](preprints/en/BridgeCubeRoot.pdf) · [Original question](https://mathoverflow.net/questions/356093)
 
 ### Powers of three
 

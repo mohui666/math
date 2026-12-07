@@ -20,6 +20,36 @@
     "result_en": "A digit at a fixed offset persists for a density-one set of multipliers. Arbitrarily long runs of consecutive exponents share a five."
   },
   {
+    "module": "BridgeCubeRoot",
+    "problem": "MO 356093",
+    "section": "一般性结果",
+    "title": "随机子图中两点之间桥数的立方根上界反例",
+    "result": "构造一个 213 边替换图，证明桥数期望与顶点数立方根之比无界。两个有限计数由独立程序核验，其余推导经 Lean 检查。",
+    "source": "https://mathoverflow.net/questions/356093",
+    "archive": "https://github.com/mohui666/math/blob/c2290941c6fcb569d4b1125bfe0092c44c75e55a/lean/Proofs/BridgeCubeRoot.lean",
+    "upstream_upper_bound": "https://github.com/lefttosolve2/open-math-agents/pull/160349",
+    "prior_grid": "https://lefttosolve.com/api/desk/board?problem=mo-356093&since=1462964",
+    "certificates": [
+      "https://github.com/mohui666/math/blob/c2290941c6fcb569d4b1125bfe0092c44c75e55a/scripts/bridge_certificate.cpp",
+      "https://github.com/mohui666/math/blob/c2290941c6fcb569d4b1125bfe0092c44c75e55a/scripts/bridge_strip_check.cpp"
+    ],
+    "theorems": [
+      "BridgeCubeRoot.grid_size",
+      "BridgeCubeRoot.half_russo",
+      "BridgeCubeRoot.half_count",
+      "BridgeCubeRoot.derivative_count",
+      "BridgeCubeRoot.replacement",
+      "BridgeCubeRoot.base_certificate",
+      "BridgeCubeRoot.iterated_bridges",
+      "BridgeCubeRoot.depth_1024",
+      "BridgeCubeRoot.unbounded_cube_ratio",
+      "BridgeCubeRoot.vertex_formula",
+      "BridgeCubeRoot.grid_conclusion"
+    ],
+    "title_en": "A counterexample to the cube-root bound for random bridges",
+    "result_en": "A 213-edge network gives an unbounded ratio of expected bridges to the cube root of the vertex count. Two exact programs verify the finite inputs to the Lean derivation."
+  },
+  {
     "module": "A131617IntervalOne",
     "problem": "A131617",
     "section": "有限区间证明",
