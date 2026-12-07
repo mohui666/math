@@ -7,7 +7,7 @@ This is my collection of Lean 4 proofs, reductions, finite computations, and for
 | Section | Files | Scope |
 | --- | ---: | --- |
 | General results | 9 | Decimal digits for A131617 and a counterexample to the cube-root bound for random bridges. |
-| Finite intervals | 2 | Two adjacent A131617 intervals of 500,000 exponents each. |
+| Finite intervals | 3 | Two kernel proofs of 500,000 exponents each and a dual scan extending verification to 100 billion. |
 | Finite games | 1 | Optimal play in the Snake and the Hunter on the $7\times7$ grid ends at 38 edges. |
 | Conditional reductions | 3 | One branch each of A083557, A160433, and A217157. Each manuscript states the two remaining hypotheses. |
 | Formalizations of known results | 6 | One known result and five known counterexamples, with the arguments or witnesses credited in the manuscripts. |
@@ -35,6 +35,8 @@ Among any $N$ consecutive nonnegative exponents, at most $C N^{0.938842}$ powers
 Every exponent above 91 made up of at most three constant-digit runs gives a power containing five. At arbitrary run count, independently repeating each digit of any positive number at least 28 times also suffices. [Repeated-digit proof](preprints/en/A131617SignedExponents.pdf) · [Signed integer certificates](computations/A131617SignedExponents)
 
 In any interval of $N$ exponents, the number of fives in a specified block of order $\log N\log\log N$ decimal places satisfies a central limit theorem. Any fixed set of distinct positions is asymptotically independent and uniform. [Deep-digit theorem](preprints/en/A131617DigitFrequency.pdf)
+
+The exhaustive check extends from 50 billion to 100 billion. Two implementations agree on every shard histogram, and Lean checks the 50 individual witnesses. [Interval verification](preprints/en/A131617IntervalCertificates.pdf) · [Programs and data](computations/A131617IntervalCertificates)
 
 [English PDF](preprints/en/A131617MovingDigits.pdf) · [中文 PDF](preprints/zh/A131617MovingDigits.pdf) · [Lean proof](lean/Proofs/A131617MovingDigits.lean) · [OEIS A131617](https://oeis.org/A131617)
 

@@ -7,7 +7,7 @@
 | 内容 | 收录 | 证明范围 |
 | --- | ---: | --- |
 | 一般性结果 | 9 | A131617 的十进制数位定理，以及随机子图桥数立方根上界的反例。 |
-| 有限区间 | 2 | 对 A131617 的两个相邻区间各验证 500,000 个指数。 |
+| 有限区间 | 3 | 两个各五十万指数的 Lean 证明，以及将逐项验证推进至一千亿的双程序计算。 |
 | 有限博弈 | 1 | 蛇与猎人在 $7\times7$ 棋盘上最优对弈的终局长度为 38 条边。 |
 | 条件归约 | 3 | A083557、A160433、A217157 各证明一个分支归约，每篇写明剩余的两个假设。 |
 | 既有结果的形式化 | 6 | 一项已知结果与五个已知反例的 Lean 证明，文稿注明原问题及所用论证或例子的出处。 |
@@ -35,6 +35,8 @@
 任一大于 91 的指数，只要由至多三段相同数字组成，三的相应次幂就含有 5。段数不限时，把任意正整数的每个数位各重复至少 28 次，所得指数也成立。[重复数位证明](preprints/zh/A131617SignedExponents.pdf) · [带符号整数证书](computations/A131617SignedExponents)
 
 取任意连续 $N$ 个指数。在一段长度与 $\log N\log\log N$ 同阶的十进制数位中，5 的个数满足中心极限定理。固定多个不同位置时，数字渐近独立且均匀。[深层数位的证明](preprints/zh/A131617DigitFrequency.pdf)
+
+逐项检查已从 500 亿推进至 1,000 亿。两套程序的每段数位计数完全一致，Lean 独立核查 50 个分段见证。[区间证明](preprints/zh/A131617IntervalCertificates.pdf) · [程序和数据](computations/A131617IntervalCertificates)
 
 [中文版 PDF](preprints/zh/A131617MovingDigits.pdf) · [English PDF](preprints/en/A131617MovingDigits.pdf) · [Lean 证明](lean/Proofs/A131617MovingDigits.lean) · [OEIS A131617](https://oeis.org/A131617)
 

@@ -213,6 +213,26 @@
     }
   },
   {
+    "module": "A131617IntervalCertificates",
+    "problem": "A131617",
+    "section": "有限区间证明",
+    "title": "三的幂含 5 的连续验证至一千亿",
+    "result": "两套精确程序覆盖 50,000,000,001 至 100,000,000,000，逐区间数位计数一致。Lean 证明全部 50 个分段最深见证的具体数位。",
+    "source": "https://oeis.org/A131617",
+    "archive": "https://github.com/mohui666/open-math-agents/blob/5d401f3854f4ba28f510a5812505811f558d5d2c/research/oeis-a131617/A131617IntervalCertificates.lean",
+    "theorems": [
+      "A131617IntervalCertificates.check_sound",
+      "A131617IntervalCertificates.first_witnesses",
+      "A131617IntervalCertificates.first_record"
+    ],
+    "title_en": "Powers of three verified through one hundred billion",
+    "result_en": "Two exact scans agree on every position histogram from 50,000,000,001 through 100,000,000,000. Lean independently verifies the 50 shard witnesses and their lower five-free positions.",
+    "related_research_submission": {
+      "pr": "https://github.com/lefttosolve2/open-math-agents/pull/220695"
+    },
+    "left_fork_pr": "https://github.com/mohui666/open-math-agents/pull/7"
+  },
+  {
     "module": "A131617IntervalOne",
     "problem": "A131617",
     "section": "有限区间证明",
