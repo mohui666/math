@@ -1,0 +1,49 @@
+\documentclass[11pt]{article}
+\newif\ifChinese\Chinesetrue
+\usepackage{mathpaper}
+\begin{document}
+\paperTitle{指数由重复数字组成时，三的幂中的 5}{OEIS A131617}{一般性结果}
+\paperAbstract{若大于 91 的指数至多由三段相同数字组成，则三的相应次幂含有 5，各段长度不限。另有一个允许任意段数的结论：把任意正整数的每个数位各重复至少 28 次，所得整数 $k$ 满足 $3^k$ 含有 5。后一结论的全部推导和数表均经 Lean 内核验证。}
+\begin{theorem}\label{t:inflated}
+取任意正整数，将每个十进制数字各重复至少 28 次，各次重复长度可以不同。若所得整数为 $k$，则 $3^k$ 含有 5。对于只由一个重复数字组成且大于 91 的指数，所有长度都成立。
+\end{theorem}
+记 $R_m=(10^m-1)/9$，从个位起第 $j$ 位为 $d_j(x)=\lfloor x/10^j\rfloor\bmod10$。当 $1\le a\le8$，只要指数以连续 23 个 $a$ 结尾，三的相应次幂就有一个 5，其位置如下。
+\[
+\begin{array}{c|rrrrrrrr}a&1&2&3&4&5&6&7&8\\\hline
+ j&4&3&2&22&2&2&19&4\end{array}
+\]
+从 $v_0=1$ 开始递推 $v_{j+1}=3v_j^{10}\bmod10^{23}$，最后取 $a$ 次幂，即可算出 $3^{aR_{23}}$ 的末 23 位。由 $m\ge2$ 时的同余 $3^{10^m}\equiv1\pmod{10^{m+1}}$，在指数前面补上任意数字，这个 5 都保留。
+
+取 $P=10^{26}$，$C_w=(3^{10^{w+2}}-1)/10^{w+3}$。有 $C_{26}\bmod P=31485069328008084427865522$。当 $m\ge28$，$D=10^{m+1}$，稳定数块公式给出
+\begin{equation}\label{eq:block}
+ \lfloor 3^{u10^m}/D\rfloor\equiv u C_{26}\pmod P .
+\end{equation}
+若末段是零，写 $k=u10^m$。前一段末尾至少有 26 个 $b\in\{1,\ldots,9\}$，故 $u\equiv b R_{26}\pmod P$。在式 \eqref{eq:block} 的数块内，依 $b$ 从 1 到 9，最靠右的 5 的位置依次是 $8,10,8,4,8,1,2,2,8$。
+
+若末段是 9，写 $k=(u+1)10^m-1$，$Y=3^k$。全为 9 时取 $u=b=0$，其余情形 $u\equiv bR_{26}\pmod P$，$0\le b\le8$。因为 $3Y\bmod D=1$ 且 $D\equiv1\bmod3$，所以 $3(Y\bmod D)=1+2D$，于是
+\begin{equation}\label{eq:carry}
+ 2+3\lfloor Y/D\rfloor\equiv (u+1)C_{26}\pmod P .
+\end{equation}
+对应的最靠右的 5 位于 $21,1,14,7,3,16,4,25,1$。相邻且相同的输入数字可直接合并，其长度相加。若全为 9，当 $m\ge24$，取 $w=22$ 还可得到固定位置 $d_{m+22}(3^{10^m-1})=5$。长度小于 24 的单段用前述递推在模 $10^{150}$ 下逐项验证。
+\newpage
+\subhead{三段任意长度的数字}
+\begin{theorem}\label{t:signed}
+设 $k>91$，$d\in\{1,9\}$。如果 $dk$ 可以写为至多四项 $a10^j$ 的和，位置 $j$ 两两不同且非负，系数满足 $1\le|a|\le9$，则 $3^k$ 含有 5。
+\end{theorem}
+从个位起，设指数由 $i$ 个 $a$、$j$ 个 $b$ 和 $h$ 个 $c$ 组成。由等比数列求和，
+\begin{equation}\label{eq:runs}
+ 9k=-a+(a-b)10^i+(b-c)10^{i+j}+c10^{i+j+h}.
+\end{equation}
+删去零系数后定理即适用。单段和两段使用同一等式的短式。这里的三段都可以只有一位。
+
+取 $M=620$，令 $e$ 为 $d$ 在模 $4\cdot10^{M-1}$ 下的逆元，$G=3^e\bmod10^M$。欧拉定理给出 $G^{dk}\equiv3^k\pmod{10^M}$。考察带符号和的已选低位部分 $r$。若 $G^r$ 在位置 $p$ 有 5，则下一项在 $j\ge\max(2,p)$ 时，无论系数正负，这个 5 都保留。这来自 $G^{10^j}$ 及其乘法逆元都模 $10^{j+1}$ 余 1。因此只需搜索更小的位置。
+
+若访问到的前缀没有找到 5，程序强制核对 $r=dn$，其中 $n\in\{-3,-2,-1\}$，或者 $0\le n\le91$ 且 $3^n$ 没有 5。记下一项位置为 $j$，将余项写作 $U10^j$，其中 $U$ 的个位系数非零。由 $d\mid dk=dn+U10^j$ 得 $d\mid U$。当 $n\ge0$ 且 $10^{j+1}>3^n$ 时，只要 $j\ge w+2$，对应高位数块模 $10^w$ 等于 $3^n(U/d)C_w$。当 $n=-h<0$ 时，令 $D=10^{j+1}$，取唯一 $0\le z<3^h$ 使 $1+zD\equiv0\bmod3^h$。将 $3^{(U/d)10^j}$ 除以 $3^h$，其高位数块为
+\[
+ (3^h)^{-1}\big((U/d)C_w-z\big)\pmod{10^w}.
+\]
+逐个核对 $D$ 在模 $3^h$ 下循环的全部取值。程序将 $U$ 的上述一次式算到 280 位。找到位置 $p$ 的 5 后，新增项若与首项相距大于 $p$ 就保留此位，故只需对剩余间距递归。对每个前缀取所有这些 $p$ 的最大值，由系数在不同宽度下相容，$j\ge p+3$ 的情况全部成立。更小的 $j$ 则逐项检查。末项系数须为正，因为所有较低位项的绝对值之和小于 $10^j$。程序先算模乘的短数块，必要时再查完整的 620 位余数；任一适用分支未被验证即中止。
+
+四项搜索在 $d=1$ 时检查了 \textbf{11,424,649,122} 个末端情形，$d=9$ 时检查了 \textbf{6,258,254,346} 个。定理~\ref{t:inflated}、进位公式和式 \eqref{eq:runs} 均由 Lean 内核证明。定理~\ref{t:signed} 的有限部分由配套 GMP 程序验证。对任意指数的 A131617 原猜想仍然开放。
+\sources{\href{https://oeis.org/A131617}{OEIS A131617}\enspace\textperiodcentered\enspace\href{https://github.com/mohui666/math/tree/main/computations/A131617SignedExponents}{精确整数证书}\enspace\textperiodcentered\enspace\href{https://github.com/mohui666/math/blob/main/lean/Proofs/A131617SignedExponents.lean}{Lean 源码}}
+\end{document}
