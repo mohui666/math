@@ -1,0 +1,55 @@
+\documentclass[11pt]{article}
+\newif\ifChinese\Chinesefalse
+\usepackage{mathpaper}
+\begin{document}
+\paperTitle{Repeated decimal blocks and arbitrary leading positions}{OEIS A131617}{Computer-assisted infinite families}
+\paperAbstract{Removing the first digit of a possible counterexample must leave a remainder greater than 100,000,000. This conclusion allows any gap below the first digit. We also prove the conjecture for periodically repeated padded blocks of value up to 99,999,999 and for exponents with at most 4 constant-digit runs. Outside the all-nines case, 30 identical low blocks even allow an arbitrary higher prefix.}
+Let $[a]_{w,n}=a(1+10^w+\cdots+10^{(n-1)w})$, with $0<a<10^w$ and $n\ge1$. This repeats a width-$w$ word $n$ times. Its high zeros have no effect on the integer. Digit positions are numbered from zero at the units place.
+\begin{theorem}\label{t:families}
+Each of the following conditions on $k>91$ guarantees a decimal five in $3^k$.
+\begin{enumerate}
+\item $k=r+b10^j$ with $0\le r\le 100{,}000{,}000$, $r<10^j$ and $1\le b\le9$.
+\item $k=[a]_{w,n}$ with $a\le 99{,}999{,}999$ and arbitrary $w,n$. If $a\ne10^w-1$ and $n\ge30$, every $k=[a]_{w,n}+z10^{wn}$ with $z\ge0$ works.
+\item The decimal representation of $k$ consists of at most 4 constant-digit runs of arbitrary positive lengths.
+\end{enumerate}
+\end{theorem}
+\subhead{A finite row for every good remainder}
+The period identity $3^{10^j}\equiv1\pmod{10^{j+1}}$ for $j\ge2$ follows from $3^{100}\equiv1\pmod{1000}$ by raising to the tenth power. Thus a five at position $p$ in $3^r$ persists whenever $j\ge\max(2,p)$. The case $r\le91$ was proved in the small-remainder Lean theorem. For $92\le r\le 100{,}000{,}000$ the verifier takes the first five of $3^r\bmod10^{340}$ and tests just $\operatorname{digits}(r)\le j<p$ and $1\le b\le9$. All other permitted leading positions are covered by inheritance.
+
+At $D=10^{j+1}$ put $3^{10^j}=1+Dc$. For $v\le j+1$ the binomial expansion gives
+\begin{equation}\label{eq:row}
+ \left\lfloor3^{r+b10^j}/D\right\rfloor\equiv
+ \left\lfloor3^r/D\right\rfloor+b\,3^r c\pmod {10^v}.
+\end{equation}
+The verifier uses $v=\min(15,j+1,340-j-1)$, then evaluates the full modular product if these places contain no five. Every base power had a witness by position 174. There were 4,423,711,356 finite extensions and 1,141,138,876 full products. A second implementation writes $3^{b10^j}=1+Dq$ and evaluates $\lfloor3^r/D\rfloor+3^r q$ in base $10^6$ from the units end. The two programs agree on the number of extensions and the extrema over the full first hundred million remainders. An independent implementation used full modular products for every position and digit from $r=92$ through $10{,}000$.
+\newpage
+\subhead{Repetitions and unrestricted higher prefixes}
+Write $M=10^{310}$, $d=10^w-1$ and $K=[a]_{w,n}$. If $3^a$ already has a five at $p$, any width $w\ge\max(2,p)$ preserves it for all $n$ and all prefixes. When the 310-place test for $3^a$ finds no five, the program checks $a\le91$ and verifies $y=3^a$ in full. Put $C_h=(3^{10^{h+2}}-1)/10^{h+3}$; the moving-block identity gives
+\begin{equation}\label{eq:moving}
+ \left\lfloor3^{a+U10^w}/10^{w+1}\right\rfloor\equiv y U C_h\pmod {10^h}
+ \quad(w\ge h+2,\;y<10^{w+1}).
+\end{equation}
+The coefficients agree on common low places. The program finds a five at position $p$ in $ya C_{310}\bmod M$. For $n\ge2$, the multiplier $U$ equals $a\bmod 10^w$ even with arbitrary higher prefix. Widths $w\ge\max(p+3,\operatorname{digits}(y))$ therefore work by taking $h=p+1$ in \eqref{eq:moving}. The case $n=1$ without a higher prefix is the base power itself.
+
+Only finitely many narrower widths remain. Take $e$ inverse to $d$ modulo $4\cdot10^{309}$ and $G=3^e\bmod M$. Since $dK+a=a10^{wn}$, Euler's theorem gives
+\begin{equation}\label{eq:root}
+ 3^K\equiv (G^{10^{wn}}G^{-1})^a\pmod M.
+\end{equation}
+For $a=d$, $K=10^{wn}-1$ and the all-nines theorem applies. Otherwise let $p$ be a five in $G^{-a}\bmod M$. For $wn\ge\max(2,p)$ the period identity makes \eqref{eq:root} agree with $G^{-a}$ through position $p$, even after adding $z10^{wn}$ to the exponent. Below this threshold each repetition count is evaluated directly by \eqref{eq:root}. The program checks 491,524,233 block--width pairs and visits 658,281,114 short repetition counts; these counts include the explicitly exempt small exponents.
+
+For $w=1,\ldots,7$ a separate recurrence over $a$ bounds the number of repetitions needed for the inverse-root witness by $22,22,25,26,30,22,23$. It first discards blocks where the base witness already persists at width $w$. For $w\ge8$, the largest inverse-root position 221 in the remaining pairs is at most $30w$. This proves the assertion on arbitrary prefixes. At $w=5$, $a=93487$, the first five of $G^{-a}$ is at position 146. With 29 copies the inherited positions 0 through 145 all miss five.
+\newpage
+\subhead{A finite tree for unrestricted run lengths}
+Use $G=3^e\bmod10^{710}$ now with $9e\equiv1\bmod4\cdot10^{709}$. Writing the decimal digits of $k$ from the units end, start at digit $a$ with numerator $-a$. At a run boundary $j$ changing from $a$ to $b$, add $(a-b)10^j$; close the highest run by changing to zero. The numerator is exactly $9k$ by telescoping $9(1+10+\cdots+10^{m-1})=10^m-1$. Consequently $G^{9k}\equiv3^k\pmod{10^{710}}$. Leading zero padding is not counted as a run.
+
+For a partial numerator $s$ with a five at $p$ in $G^s$, all next positions $j\ge\max(2,p)$ preserve it. At each visited prefix without a five the program verifies $s=9u$ and $-3\le u\le91$. A large next position has final numerator $9u+V10^j$. For an eligible completion $9\mid V$. Equation~\ref{eq:moving} gives the moving block $3^u(V/9)C_h$ when $u\ge0$ and $3^u<10^{j+1}$. For $u=-t<0$, set $D=10^{j+1}$ and take $0\le z<3^t$ with $1+zD\equiv0\pmod{3^t}$. The block is
+\[
+  (3^t)^{-1}\big((V/9)C_h-z\big)\pmod{10^h}.
+\]
+Indeed, writing $3^t 3^k=1+D H$ gives $H\equiv(V/9)C_h\pmod{10^h}$ and $H\equiv z\pmod{3^t}$. The low remainder of $3^k$ is $(1+zD)/3^t$. The finite cycle of $D$ modulo $3^t$ includes every possible carry. Computing $G^{10^{332}}$ at 710 places gives $9^{-1}C_{330}$ modulo $10^{330}$ after subtracting one and dividing by $10^{333}$.
+
+The normalized linear expression for the remaining $V$ is checked to 330 places. If it has a five at $p$, any further boundary more than $p$ places above its first position preserves that five. Test every smaller gap and every legal next digit. The largest $p$ in this finite search covers all sufficiently large first gaps $j\ge p+3$ after also enforcing $3^u<10^{j+1}$ for $u\ge0$. Smaller $j$ are checked in the original modular product. Termination at an intermediate zero covers words with fewer runs. For the last coefficient, a short affine block is checked before the full product. Every unresolved eligible branch causes failure.
+
+The 4-run tree checked 181,454,697 finite terminal cases. The four-run tree also ran with two different partitions on macOS and Windows, with the same 181,454,697 terminal cases. The eight Lean declarations establish the row criterion, affine readout, modular root, arbitrary-prefix stabilization, moving block and the requisite concatenation identities. The finite searches are exact GMP computations. The unrestricted propagation step still allows remainders exceeding 100,000,000.
+\sources{\href{https://oeis.org/A131617}{OEIS A131617}\enspace\textperiodcentered\enspace\href{https://github.com/mohui666/math/blob/main/preprints/en/A131617SignedExponents.pdf}{Signed-exponent and all-nines theorems}\enspace\textperiodcentered\enspace\href{https://github.com/mohui666/math/tree/main/computations/A131617PeriodicBlocks}{Programs and data}\enspace\textperiodcentered\enspace\href{https://github.com/lefttosolve2/open-math-agents/pull/220695}{Official reduction}}
+\end{document}

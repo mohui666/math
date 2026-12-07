@@ -1,0 +1,55 @@
+\documentclass[11pt]{article}
+\newif\ifChinese\Chinesetrue
+\usepackage{mathpaper}
+\begin{document}
+\paperTitle{重复数字块与任意位置的首位}{OEIS A131617}{计算机辅助证明的无限指数族}
+\paperAbstract{若存在反例，将它的最高位去掉后，余数必定大于 100,000,000。最高位与余数之间可以有任意多个零。另两类已证指数分别是由值不超过 99,999,999 的数字块反复拼接而成的数，以及至多有 4 段相同数字的数。只要数字块并非全 9，在末尾重复 30 次还允许左侧接上任意数字。}
+记 $[a]_{w,n}=a(1+10^w+\cdots+10^{(n-1)w})$，其中 $0<a<10^w$，$n\ge1$。它将宽度为 $w$ 的块重复 $n$ 次，块内初始可补零。个位编号为零。
+\begin{theorem}\label{t:families}
+设 $k>91$，以下任一条件均能保证 $3^k$ 的十进制展开含有 5。
+\begin{enumerate}
+\item $k=r+b10^j$，其中 $0\le r\le 100{,}000{,}000$，$r<10^j$，$1\le b\le9$。
+\item $k=[a]_{w,n}$ 且 $a\le 99{,}999{,}999$，$w,n$ 任意。若 $a\ne10^w-1$ 且 $n\ge30$，则所有 $k=[a]_{w,n}+z10^{wn}$（$z\ge0$）也成立。
+\item $k$ 的十进制写法至多由 4 段相同数字构成，各段的正长度任意。
+\end{enumerate}
+\end{theorem}
+\subhead{每个已有见证的余数只须检查有限多个首位}
+由 $3^{100}\equiv1\pmod{1000}$ 逐次取十次幂，得 $3^{10^j}\equiv1\pmod{10^{j+1}}$，其中 $j\ge2$。若 $3^r$ 的第 $p$ 位是 5，则一切 $j\ge\max(2,p)$ 都保留这个 5。$r\le91$ 的结论已有 Lean 证明。对 $92\le r\le 100{,}000{,}000$，程序从 $3^r\bmod10^{340}$ 的个位起找到第一个 5，只需遍历 $\operatorname{digits}(r)\le j<p$ 与 $1\le b\le9$。其他合法位置由继承性覆盖。
+
+令 $D=10^{j+1}$，写 $3^{10^j}=1+Dc$。二项展开对 $v\le j+1$ 给出
+\begin{equation}\label{eq:row}
+ \left\lfloor3^{r+b10^j}/D\right\rfloor\equiv
+ \left\lfloor3^r/D\right\rfloor+b\,3^r c\pmod {10^v}.
+\end{equation}
+程序取 $v=\min(15,j+1,340-j-1)$；若该短区间没有 5，再计算完整模乘积。所有基础幂都在第 174 位或更低处找到 5。有限部分共检查 4,423,711,356 个首位扩展，其中 1,141,138,876 个用到完整模乘积。独立的第二套实现把每个 $3^{b10^j}$ 写成 $1+Dq$，按基数 $10^6$ 从低向高计算 $\lfloor3^r/D\rfloor+3^r q$。在全部一亿余数范围内，两套实现的有限扩展数和极值一致。对于 $92\le r\le10{,}000$，独立程序对每个有限位置和每个首位都直接算出完整乘积。
+\newpage
+\subhead{反复拼接和任意高位前缀}
+令 $M=10^{310}$，$d=10^w-1$，$K=[a]_{w,n}$。若 $3^a$ 第 $p$ 位有 5，则 $w\ge\max(2,p)$ 时任意重复次数和高位前缀都会保留它。若在 $3^a$ 的末 310 位没有找到 5，程序检查 $a\le91$ 并核对完整幂 $y=3^a$。设 $C_h=(3^{10^{h+2}}-1)/10^{h+3}$，已证的移动数块公式给出
+\begin{equation}\label{eq:moving}
+ \left\lfloor3^{a+U10^w}/10^{w+1}\right\rfloor\equiv yUC_h\pmod{10^h}
+ \quad(w\ge h+2,\;y<10^{w+1}).
+\end{equation}
+不同宽度系数在共有低位上一致。程序在 $yaC_{310}\bmod M$ 中找出一位 5，编号为 $p$。当 $n\ge2$，即使在高处再接任意前缀，仍有 $U\equiv a\pmod{10^w}$。故一切 $w\ge\max(p+3,\operatorname{digits}(y))$ 由 \eqref{eq:moving} 取 $h=p+1$ 覆盖。纯重复数在 $n=1$ 时退化为基础指数 $a$。
+
+余下只有有限多个较小的宽度。取 $e$ 为 $d$ 模 $4\cdot 10^{309}$ 的逆元，$G=3^e\bmod M$。由 $dK+a=a10^{wn}$ 和欧拉定理，
+\begin{equation}\label{eq:root}
+ 3^K\equiv(G^{10^{wn}}G^{-1})^a\pmod M.
+\end{equation}
+若 $a=d$，则 $K=10^{wn}-1$，由已有的全 9 指数定理处理。否则，在 $G^{-a}\bmod M$ 中取一位 5，编号为 $p$。一旦 $wn\ge\max(2,p)$，周期公式保证 \eqref{eq:root} 到第 $p$ 位均与 $G^{-a}$ 相同；给指数再加上 $z10^{wn}$ 也不影响它。较小的重复次数逐一代入 \eqref{eq:root}。程序检查 491,524,233 个块值与宽度的组合，遍历 658,281,114 个短重复次数，其中含明确豁免的小指数。
+
+对 $w=1,\ldots,7$，另用乘法递推遍历块值，所需重复次数上界依次为 $22,22,25,26,30,22,23$；若基础见证已在宽度 $w$ 内保留，则直接排除该块。对 $w\ge8$，其余组合在逆根中找到见证的最大位置为 221，不超过 $30w$。这就证明了带任意高位前缀的结论。例如 $w=5$、$a=93487$ 时，$G^{-a}$ 的第一个 5 在第 146 位。只重复 29 次时，可直接继承的第 0 至 145 位均没有 5。
+\newpage
+\subhead{以数字变化的位置为节点}
+本节改取 $G=3^e\bmod10^{710}$，其中 $9e\equiv1\bmod4\cdot10^{709}$。从个位向高处读取指数。首段数字为 $a$ 时，分子初值为 $-a$；在第 $j$ 位由 $a$ 变为 $b$，加上 $(a-b)10^j$；最后由最高段的数字变为零。利用 $9(1+10+\cdots+10^{m-1})=10^m-1$ 逐段消去，中间各项相抵后分子恰为 $9k$。因此 $G^{9k}\equiv3^k\pmod{10^{710}}$。最高位之前补的零不另算一段。
+
+若部分分子 $s$ 已使 $G^s$ 第 $p$ 位有 5，下一位置 $j\ge\max(2,p)$ 都保留它。每次访问尚无 5 的节点时，程序核对 $s=9u$ 且 $-3\le u\le91$。若下一位置为 $j$，完整分子可写成 $9u+V10^j$，合法指数满足 $9\mid V$。当 $u\ge0$ 且 $3^u<10^{j+1}$，式 \eqref{eq:moving} 给出移动块 $3^u(V/9)C_h$。若 $u=-t<0$，取 $D=10^{j+1}$ 及 $0\le z<3^t$ 使 $1+zD\equiv0\pmod{3^t}$，相应的数块为
+\[
+ (3^t)^{-1}\big((V/9)C_h-z\big)\pmod{10^h}.
+\]
+这是因为 $3^t3^k=1+DH$ 中，$H\equiv(V/9)C_h\pmod{10^h}$ 且 $H\equiv z\pmod{3^t}$。$3^k$ 除以 $D$ 的余数为 $(1+zD)/3^t$。遍历 $D$ 模 $3^t$ 的有限周期涵盖全部进位。用 710 位精度计算 $G^{10^{332}}$，减一并除以 $10^{333}$，得到 $9^{-1}C_{330}\bmod10^{330}$。
+
+线性表达式中余下的 $V$ 用 330 位精度验证。若第 $p$ 位为 5，后续任一边界只要比第一处位置高出超过 $p$ 位，就保留该见证。对更小间距及全部合法下一数字递归。取遍有限树中的最大 $p$，则 $j\ge p+3$ 且正偏移时 $3^u<10^{j+1}$ 足以覆盖所有大间距。较小 $j$ 直接在原模乘积上核查。中途遇到零可以终止，因而也包括较少段的指数。最后一个系数先检查短的仿射数块，必要时才计算完整乘积；任何未获见证的合法分支都会令程序报错。
+
+4 段搜索的有限部分共有 181,454,697 个终端。四段搜索还在 macOS 和 Windows 采用两种分片方式运行，得到相同的 181,454,697 个终端。八条 Lean 声明核对逐行判据、短数块公式、模根读数、任意高位前缀的稳定性、移动数块以及拼接恒等式。有限树使用 GMP 精确整数计算。对余数大于 100,000,000 的任意合法首位扩展，完整传播步骤仍待证明。
+\sources{\href{https://oeis.org/A131617}{OEIS A131617}\enspace\textperiodcentered\enspace\href{https://github.com/mohui666/math/blob/main/preprints/zh/A131617SignedExponents.pdf}{带符号指数与全 9 定理}\enspace\textperiodcentered\enspace\href{https://github.com/mohui666/math/tree/main/computations/A131617PeriodicBlocks}{程序与数据}\enspace\textperiodcentered\enspace\href{https://github.com/lefttosolve2/open-math-agents/pull/220695}{官方归约}}
+\end{document}
