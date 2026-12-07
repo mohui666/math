@@ -76,6 +76,6 @@ The manuscript, formalization, and catalogue layout follows the OpenAI mathemati
 
 The archived Lean code retains its Apache License 2.0. The manuscripts credit the source problems and prior solutions. Text taken from upstream sources retains its original license. [Lean code license](LICENSE) · [Attribution and license scope](NOTICE)
 
-In any interval of $N$ exponents at most $O(N^{0.934526})$ powers of three omit five. Conditioning on about $1.4\log_{10}N$ low places omitting five preserves the limiting Benford distribution of the significand. [English proof](preprints/en/A131617LeadingTrailing.pdf)
+In any interval of $N$ exponents at most $O(N^{0.934526})$ powers of three omit five. Conditioning on about $1.4\log_{10}N$ low places omitting five preserves the limiting Benford distribution of the significand. In every interval of $N$ remainders, all but $O(N^{0.934526})$ admit every leading digit at every position. A second bound permits changes to one percent of the low exponent digits and arbitrary higher digits. [English proof](preprints/en/A131617LeadingTrailing.pdf)
 
-Every leading position is covered when the remainder is at most one billion. Periodic blocks of value up to 99,999,999 admit arbitrary padding and repetition. Thirty low copies of a block other than all nines allow any higher prefix. [Proof and ranges](preprints/en/A131617PeriodicBlocks.pdf)
+Every leading position is covered when the remainder is at most five billion. Periodic blocks of value up to 99,999,999 admit arbitrary padding and repetition. Thirty low copies of a block other than all nines allow any higher prefix. [Proof and ranges](preprints/en/A131617PeriodicBlocks.pdf)

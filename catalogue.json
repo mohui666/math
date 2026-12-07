@@ -115,9 +115,9 @@
     "problem": "A131617",
     "section": "一般性结果",
     "title": "重复数字块与任意位置的首位",
-    "result": "任意重复长度与补零宽度下，块值至 99,999,999 的周期指数均成立。至多 4 段常数字的指数也成立。去掉首位后的余数至 1,000,000,000 时，证明涵盖其全部首位位置。结论取 k>91。",
+    "result": "任意重复长度与补零宽度下，块值至 99,999,999 的周期指数均成立。至多 4 段常数字的指数也成立。去掉首位后的余数至 5,000,000,000 时，证明涵盖其全部首位位置。结论取 k>91。",
     "source": "https://oeis.org/A131617",
-    "archive": "https://github.com/mohui666/open-math-agents/blob/15b8d550882597c684bde03b627cf1a56d13f096/research/oeis-a131617/A131617PeriodicBlocks.lean",
+    "archive": "https://github.com/mohui666/open-math-agents/blob/8369c3f88bdb75bdbf8eef9af4f2fb96790f6c32/research/oeis-a131617/A131617PeriodicBlocks.lean",
     "theorems": [
       "A131617PeriodicBlocks.numerator",
       "A131617PeriodicBlocks.inherited_five",
@@ -129,8 +129,8 @@
       "A131617PeriodicBlocks.affine_row"
     ],
     "title_en": "Repeated decimal blocks and leading digits at arbitrary positions",
-    "result_en": "For k>91 the five exists for periodically repeated blocks up to 99,999,999 at arbitrary widths, for at most 4 constant-digit runs, and for every leading-digit position when the remainder is at most 1,000,000,000.",
-    "left_fork_pr": "https://github.com/mohui666/open-math-agents/pull/10",
+    "result_en": "For k>91 the five exists for periodically repeated blocks up to 99,999,999 at arbitrary widths, for at most 4 constant-digit runs, and for every leading-digit position when the remainder is at most 5,000,000,000.",
+    "left_fork_pr": "https://github.com/mohui666/open-math-agents/pull/11",
     "related_research_submission": {
       "pr": "https://github.com/lefttosolve2/open-math-agents/pull/220695"
     }
@@ -166,22 +166,24 @@
     "problem": "A131617",
     "section": "一般性结果",
     "title": "低位避开 5 时的首位分布与例外数上界",
-    "result": "任意 N 个连续指数中的例外数为 O(N^0.934526)。筛选约 1.4 log₁₀ N 个低位全部避开 5 后，有效数字仍服从本福特分布。Lean 核对分块双射和数字能量，调和分析证明见文稿。",
+    "result": "任意 N 个连续指数中的例外数为 O(N^0.934526)。筛选约 1.4 log₁₀ N 个低位全部避开 5 后，有效数字仍服从本福特分布。Lean 核对分块双射和数字能量，调和分析证明见文稿。 任意连续 N 个余数中，除 O(N^0.934526) 个以外都允许任意首位及位置。",
     "source": "https://oeis.org/A131617",
-    "archive": "https://github.com/mohui666/open-math-agents/blob/3b3424bf8125e243881d03297af2f58061367da0/research/oeis-a131617/A131617LeadingTrailing.lean",
+    "archive": "https://github.com/mohui666/open-math-agents/blob/8369c3f88bdb75bdbf8eef9af4f2fb96790f6c32/research/oeis-a131617/A131617LeadingTrailing.lean",
     "theorems": [
       "A131617LeadingTrailing.low_lift",
       "A131617LeadingTrailing.rectangular_block",
       "A131617LeadingTrailing.high_permutation",
       "A131617LeadingTrailing.mask_energies",
-      "A131617LeadingTrailing.mask_energy_le"
+      "A131617LeadingTrailing.mask_energy_le",
+      "A131617LeadingTrailing.power_class",
+      "A131617LeadingTrailing.edit_cost"
     ],
     "title_en": "Benford significands after excluding low fives and a uniform exceptional-set bound",
-    "result_en": "An interval of N exponents has O(N^0.934526) exceptions. Conditioning on about 1.4 log₁₀ N low places omitting five preserves the Benford limit. Lean checks the block permutation and digit energies. The harmonic analysis is proved in the manuscripts.",
+    "result_en": "An interval of N exponents has O(N^0.934526) exceptions. Conditioning on about 1.4 log₁₀ N low places omitting five preserves the Benford limit. Lean checks the block permutation and digit energies. The harmonic analysis is proved in the manuscripts. In any N consecutive remainders, all but O(N^0.934526) allow every leading digit and position simultaneously.",
     "related_research_submission": {
       "pr": "https://github.com/lefttosolve2/open-math-agents/pull/220695"
     },
-    "left_fork_pr": "https://github.com/mohui666/open-math-agents/pull/8"
+    "left_fork_pr": "https://github.com/mohui666/open-math-agents/pull/11"
   },
   {
     "module": "A131617DigitFrequency",
