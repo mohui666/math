@@ -6,7 +6,7 @@ This is my collection of Lean 4 proofs, reductions, and formalized counterexampl
 
 | Section | Files | Scope |
 | --- | ---: | --- |
-| General results | 2 | Decimal digits for A131617 and a counterexample to the cube-root bound for random bridges. |
+| General results | 3 | Decimal digits for A131617 and a counterexample to the cube-root bound for random bridges. |
 | Finite intervals | 2 | Two adjacent A131617 intervals of 500,000 exponents each. |
 | Conditional reductions | 3 | One branch each of A083557, A160433, and A217157. Each manuscript states the two remaining hypotheses. |
 | Formalizations of known results | 6 | One known result and five known counterexamples, with the arguments or witnesses credited in the manuscripts. |
@@ -17,7 +17,9 @@ When each edge is retained with probability one half, the expected number of bri
 
 ### Powers of three
 
-For every integer $m\ge2$, the digit in position $m+3$ of $3^{10^m}$ is five, counting from zero at the units place. For a density-one set of positive multipliers $u$, there is an offset $j$ for which position $m+j$ of $3^{u10^m}$ is five for every sufficiently large $m$. The conjecture for all exponents $k>91$ remains open.
+For every integer $m\ge2$, the digit in position $m+3$ of $3^{10^m}$ is five, counting from zero at the units place. For a density-one set of positive multipliers $u$, there is an offset $j$ for which position $m+j$ of $3^{u10^m}$ is five for every sufficiently large $m$. An exact suffix formula also gives strings of fives at fixed negative offsets from a period multiple. [Negative offsets](preprints/en/A131617NegativeOffsets.pdf)
+
+The conjecture for all exponents $k>91$ remains open.
 
 [English PDF](preprints/en/A131617MovingDigits.pdf) · [中文 PDF](preprints/zh/A131617MovingDigits.pdf) · [Lean proof](lean/Proofs/A131617MovingDigits.lean) · [OEIS A131617](https://oeis.org/A131617)
 

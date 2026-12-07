@@ -1,0 +1,36 @@
+\documentclass[11pt]{article}
+\newif\ifChinese
+\Chinesefalse
+\usepackage{mathpaper}
+\begin{document}
+\paperTitle{Strings of fives at negative exponent offsets}{OEIS A131617}{General result}
+\paperAbstract{Fix an offset $r\ge4$. For exponents $k$ lying $r$ below a multiple of a decimal period, an exact residue formula determines an entire suffix of $3^k$ and identifies a string of consecutive fives.}
+
+For integers $a,t\ge0$, put $b=3^a$, $r=a+4$, $s=(9t+5)b$, and $L_s=500\cdot10^{s-4}$. All residues are least nonnegative residues. Write $F_w=5(10^w-1)/9$ for the integer consisting of $w\ge1$ copies of the digit five.
+\begin{theorem}
+For every $k\ge0$ such that $L_s\mid k+r$,
+\begin{equation}\label{eq:id}
+        3^r(3^k\bmod 10^s)=1+(45b-1)10^s .
+\end{equation}
+If $1\le w\le s$ and $10^w\le45b$, then the first $w$ digits of the last $s$ decimal places of $3^k$ are all fives.
+\end{theorem}
+\begin{proof}
+First, $10^b\equiv1+9b\pmod{81b}$. The case $a=0$ is immediate. If $10^b=1+9bu$ with $u\equiv1\bmod9$, cubing, subtracting one, and dividing by $27b$ gives $u+9bu^2+27b^2u^3\equiv1\bmod9$. This proves the induction step. Raising to the power $9t+5$ gives
+\begin{equation}\label{eq:lift}
+                         10^s\equiv1+45b\pmod{81b},
+\end{equation}
+since the quadratic and higher binomial terms are multiples of $81b$.
+
+Set $W=10^s$. By \eqref{eq:lift}, $Y=(1+(45b-1)W)/(81b)$ is an integer, since $81b$ divides $(45b)^2$. We have $0<Y<W$ and $3^rY\equiv1\bmod W$. For $s\ge5$, the Carmichael exponents $2^{s-2}$ of $2^s$ and $4\cdot5^{s-1}$ of $5^s$ both divide $L_s$. Thus $3^{k+r}\equiv1\bmod W$. Uniqueness of the inverse gives \eqref{eq:id}.
+
+Put $T=10^w$ and $H=10^{s-w}$. Equation \eqref{eq:id} yields
+\begin{equation}\label{eq:digits}
+       \frac{Y}{H}-F_w=\frac59-\frac{T}{81b}+\frac{1}{81bH}.
+\end{equation}
+When $T\le45b$ the right-hand side belongs to $[0,1)$, so $\lfloor Y/H\rfloor=F_w$.
+\end{proof}
+
+At $a=t=0$, every exponent $k\equiv4996\bmod5000$ gives $3^k\bmod10^5=54321$. With $a=1,t=0$, the last 15 places begin with 55. For fixed $r$, several choices of $t$ give simultaneous prescribed blocks whenever $k+r$ is a common multiple of the corresponding periods. The conjecture for every $k>91$ remains open.
+
+\sources{\href{https://oeis.org/A131617}{OEIS problem}\enspace\textperiodcentered\enspace\href{https://github.com/mohui666/math/blob/e3cff9793730e6b89e505d115a151dfa3da761a8/lean/Proofs/A131617NegativeOffsets.lean}{Lean proof}}
+\end{document}

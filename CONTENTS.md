@@ -2,14 +2,15 @@
 
 [中文首页](README.md) · [English home](README.en.md)
 
-13 份 Lean 文件，涉及 11 道原题。中英文稿使用相同的命题和公式编号。
-Each of the 13 Lean files has two separately typeset editions. The collection covers 11 source problems.
+14 份 Lean 文件，涉及 11 道原题。中英文稿使用相同的命题和公式编号。
+Each of the 14 Lean files has two separately typeset editions. The collection covers 11 source problems.
 
 ## 一般性结果 · General results
 
 | 题目与结论 · Result | 中文 | English | Lean | 来源 · Sources |
 | --- | --- | --- | --- | --- |
 | **三的幂中数字 5 的位置**<br>Stable decimal fives in powers of three<br>证明密度为 1 的乘数族有固定偏移的数字 5，并构造任意长的同位含 5 连续指数段。<br>A digit at a fixed offset persists for a density-one set of multipliers. Arbitrarily long runs of consecutive exponents share a five. | [PDF](preprints/zh/A131617MovingDigits.pdf) · [TeX](preprints/zh/A131617MovingDigits.tex) | [PDF](preprints/en/A131617MovingDigits.pdf) · [TeX](preprints/en/A131617MovingDigits.tex) | [.lean](lean/Proofs/A131617MovingDigits.lean) | [OEIS A131617](https://oeis.org/A131617) · [提交版本 / Snapshot](https://github.com/mohui666/open-math-agents/blob/fb28e434eb0025d311680940fe9960e261b4e3e6/research/oeis-a131617/A131617.lean) |
+| **三的幂在负偏移指数处的连续数字 5**<br>Strings of fives at negative exponent offsets<br>给出负偏移指数族的十进制末位精确公式，并证明指定区间内的数字全为 5。<br>An exact decimal residue determines a prescribed string of consecutive fives for infinitely many exponents. | [PDF](preprints/zh/A131617NegativeOffsets.pdf) · [TeX](preprints/zh/A131617NegativeOffsets.tex) | [PDF](preprints/en/A131617NegativeOffsets.pdf) · [TeX](preprints/en/A131617NegativeOffsets.tex) | [.lean](lean/Proofs/A131617NegativeOffsets.lean) | [OEIS A131617](https://oeis.org/A131617) · [提交版本 / Snapshot](https://github.com/mohui666/math/blob/e3cff9793730e6b89e505d115a151dfa3da761a8/lean/Proofs/A131617NegativeOffsets.lean) |
 | **随机子图中两点之间桥数的立方根上界反例**<br>A counterexample to the cube-root bound for random bridges<br>构造一个 213 边替换图，证明桥数期望与顶点数立方根之比无界。两个有限计数由独立程序核验，其余推导经 Lean 检查。<br>A 213-edge network gives an unbounded ratio of expected bridges to the cube root of the vertex count. Two exact programs verify the finite inputs to the Lean derivation. | [PDF](preprints/zh/BridgeCubeRoot.pdf) · [TeX](preprints/zh/BridgeCubeRoot.tex) | [PDF](preprints/en/BridgeCubeRoot.pdf) · [TeX](preprints/en/BridgeCubeRoot.tex) | [.lean](lean/Proofs/BridgeCubeRoot.lean) | [MO 356093](https://mathoverflow.net/questions/356093) · [提交版本 / Snapshot](https://github.com/mohui666/math/blob/c2290941c6fcb569d4b1125bfe0092c44c75e55a/lean/Proofs/BridgeCubeRoot.lean) |
 
 ## 有限区间证明 · Finite intervals
