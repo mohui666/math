@@ -1,0 +1,38 @@
+\documentclass[11pt]{article}
+\newif\ifChinese\Chinesetrue
+\usepackage{mathpaper}
+\begin{document}
+\paperTitle{指数至多有两个非零十进制位时，三的幂含有数字 5}{OEIS A131617}{一般性结果}
+\paperAbstract{对每个大于 91 且十进制至多有两个非零位的指数 $k$，$3^k$ 都含有数字 5。数字所在的位置及相距的位数均无上限。另一个指数族允许给任意一个数位项加上 0 到 91 的偏移。我们还构造了能避开任意指定宽度的移动数块检验的指数。}
+
+记 $G(k)$ 为“$3^k$ 的十进制展开含有 5”，从右起以个位为第 0 位。OEIS 记录的猜想是，91 为不满足 $G(k)$ 的最大指数。
+\begin{theorem}\label{thm:main}
+设 $a,b\in\{0,\ldots,9\}$，$i,j\ge0$。若 $k=a10^i+b10^j>91$，则 $G(k)$ 成立。此外，若 $0\le r\le91$，$1\le b\le9$ 且 $r+b10^j>91$，则 $G(r+b10^j)$ 成立。
+\end{theorem}
+
+\subhead{随指数位置移动的数块}
+置 $P=10^{65}$，$m=67+t$（$t\ge0$），$D=10^{m+1}$。将 $3^{10^{67}}$ 模 $10^{133}$ 的最小非负剩余减一后除以 $10^{68}$，所得整数记为 $C$。只要 $3^r<D$，从第 $m+1$ 位开始的连续 65 位就满足
+\begin{equation}\label{eq:block}
+ \left\lfloor\frac{3^{r+u10^m}}{D}\right\rfloor\bmod P
+       = (3^r u C)\bmod P.
+\end{equation}
+从 3 出发，迭代 $x\mapsto x^{10}\bmod 10^{133}$ 共 67 次，得到 $1+10^{68}C$。写 $3^{10^m}=1+D c_m$。两边取十次幂，由 $10P\mid D$ 可知 $c_{m+1}\equiv c_m\pmod{P}$。所以对任意 $m\ge67$ 都有 $c_m\equiv C\pmod{P}$。再将 $1+D c_m$ 取 $u$ 次幂并乘 $3^r$，得到式 \eqref{eq:block}。含 $D^2$ 的高次项在整除后取模时消失，而 $3^r<D$ 保证低位不会进位。
+
+对式 \eqref{eq:block} 的右边做两张有限表。第一张取 $r=0$、$u=a+b10^g$，其中 $1\le a\le9$、$0\le b\le9$、$0\le g\le65$。更大的间距与 $g=65$ 同余。第二张取 $0\le r\le91$、$u=b$、$1\le b\le9$。两张表分别有 5,940 和 828 项，每一项都含 5。将 $u$ 替换为同一模 $P$ 剩余类中的任意数，所得结论仍成立。
+
+\newpage
+\subhead{定理 \ref{thm:main} 的证明}
+将两个位置排列成 $i\le j$，略去零项，使第一项的系数为正。记 $r=a10^i$。
+\begin{enumerate}
+\item 若 $i\ge67$，在第一张表中取 $m=i$、$g=j-i$。
+\item 若 $i<67$ 且 $j\ge92$，由 $3^{10^j}\equiv1\pmod{10^{92}}$，$3^{r+b10^j}$ 与 $3^r$ 的末 92 位相同。对 $r>91$ 的有限多个 $a,i$，直接检查 $3^r$ 的这 92 位均能找到 5。若 $r\le91$，在第二张表中取 $m=j$。
+\item 若 $i<67$ 且 $i\le j<92$，将两个幂在模 $10^{160}$ 下的剩余相乘。计入位置相同和系数为零的情况后，指数大于 91 的 389,483 组参数全部含 5。从右起第一个 5 的位置最大为 156，指数 $k=3+4\cdot10^{91}$ 达到这一值。
+\end{enumerate}
+对于任意偏移 $r\le91$，第二张表覆盖 $j\ge67$，其余 $j<67$ 的情形对末 160 位再作有限检查。所有检查均用模幂完成。\hfill\qedsymbol
+
+\subhead{固定宽度为什么不足以证明原猜想}
+对任意 $w\ge1$，以及任意满足 $m\ge67$、$m+1\ge w$ 的 $m$，存在个位为 1 的乘数 $u<10^w$，使 $3^{u10^m}$ 从第 $m+1$ 位开始的 $w$ 位补零后为 $00\ldots002$。事实上 $c_m\equiv C\equiv22\pmod{100}$，故 $c_m=2n$ 且 $n\equiv1\pmod{10}$。取 $n$ 模 $10^w$ 的逆元 $u$，则 $u\equiv1\pmod{10}$ 且 $u c_m\equiv2\pmod{10^w}$。由 $10^w\mid D$，上述二项式展开也适用于这一宽度。取 $k=668\cdot10^{82}$，这个数块最初的 65 位都没有 5，数块内首个 5 的偏移为 77。
+
+对其余指数，去掉最高位，写作 $k=r+a10^j$。当 $j\ge2$ 时，$3^{10^j}\equiv1\pmod{10^{j+1}}$，因此 $3^r$ 最低 $j+1$ 位中的每一个 5 都能保留。若存在大于 91 的最小反例，它必须满足 $r>91$，且 $3^r$ 虽然含有 5，但所有 5 都位于这段保留区间之上。这种情形下如何保证出现 5 尚待证明。
+\sources{\href{https://oeis.org/A131617}{OEIS 原题}\enspace\textperiodcentered\enspace\href{https://lefttosolve.com/p/oeis-a131617}{官方题面}\enspace\textperiodcentered\enspace\href{https://github.com/mohui666/math/blob/main/lean/Proofs/A131617SparseExponents.lean}{Lean 证明与证书}}
+\end{document}
