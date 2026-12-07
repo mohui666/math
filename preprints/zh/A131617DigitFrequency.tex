@@ -1,0 +1,83 @@
+\documentclass[11pt]{article}
+\newif\ifChinese\Chinesetrue
+\usepackage{mathpaper}
+\newcommand{\ee}{\mathrm e}
+\begin{document}
+\paperTitle{三的幂在深层数位中有多少个 5}{OEIS A131617}{一般性结果}
+\paperAbstract{从任意连续 $N$ 个非负指数中均匀抽取一个。在三的相应次幂中，取一段长度与 $\log N\log\log N$ 同阶的指定十进制数位，其中 5 的个数满足中心极限定理。在这段内任取固定个数的不同位置，其数字渐近独立、均匀；位置可以相邻。估计对指数区间的起点一致成立。}
+以个位为第零位，记 $d_j(x)=\lfloor x/10^j\rfloor\bmod10$，$\ln$ 为自然对数。对充分大的 $N$，取
+\begin{equation}\label{eq:window}
+ U=\left\lfloor \frac{\log_{10}N\,\log_2(\ln N)}{32}\right\rfloor,
+ \qquad X(k)=\#\{U<m\le2U:d_{m-1}(3^k)=5\}.
+\end{equation}
+\begin{theorem}\label{t:law}
+在任一长为 $N$ 的非负整数区间 $I$ 中均匀选 $k$。固定 $r,B$，任取两两不同的 $m_i\in(U,2U]$ 及数字 $a_i$，有
+\begin{equation}\label{eq:joint}
+ \Pr_I\big(d_{m_i-1}(3^k)=a_i\ \forall i\le r\big)
+ =10^{-r}+O_{r,B}((\ln N)^{-B}).
+\end{equation}
+当 $N\to\infty$，$(X-U/10)/\sqrt{9U/100}$ 依分布收敛到标准正态，该收敛对区间起点一致。固定正整数 $s$ 和 $\epsilon>0$，满足 $|X-U/10|>\epsilon U$ 的指数至多有 $O_{s,\epsilon}(N/U^s)$ 个。
+\end{theorem}
+取 $\epsilon=1/20$ 可知，除去比例趋于零的一部分指数，仅这一段中就有至少 $U/20$ 个 5。对每个大于 91 的指数是否至少有一个 5，仍待证明。
+
+\subhead{反复差分后得到等比数列}
+令 $\ee(x)=\exp(2\pi i x)$，$\Delta_h f(j)=f(j+h)-f(j)$。固定 $U<m\le2U$，设
+\[
+ d=\lfloor\log_2(\ln N)/4\rfloor,\quad e=\lfloor m/(d+1/2)\rfloor,
+ \quad v=m-de,\quad D=10^e,\quad q=10^v .
+\]
+有 $e/2\le v<e/2+d+1$。当 $N$ 充分大时，
+\begin{equation}\label{eq:scales}
+ N^{1/10}<D<N^{1/3},\qquad N^{1/25}<q<N^{1/5},\qquad v\le e .
+\end{equation}
+将 $I$ 按步长 $L=500\cdot10^{e-4}=D/20$ 分成等差数列。每列长度 $J\ge\lfloor N/L\rfloor\gg N^{2/3}$。首项为 $k_0$ 的列对应 $u A^j$，其中 $u=3^{k_0}$，$A=3^L=1+Dc$。由 $3^{500}\equiv10001\bmod10^5$ 出发，每取一次十次幂，系数模 10 保持不变，所以 $c$ 与 10 互素。归纳给出
+\begin{equation}\label{eq:diff}
+ \Delta_{h_1}\cdots\Delta_{h_t}(uA^j)=u A^j\prod_{i=1}^t(A^{h_i}-1).
+\end{equation}
+由 $A^h-1\equiv hDc\bmod D^2$，取 $t=d$、$h_d=1$，对相位序列 $\ee(buA^j/10^m)$ 作 $d-1$ 次乘法差分，所得序列相邻两项之比为
+\begin{equation}\label{eq:ratio}
+ \ee\big(bu c^d h_1\cdots h_{d-1}/q\big).
+\end{equation}
+因为 $10^m=D^d q$ 且 $q\mid D$，额外含一个 $D$ 的项均消失。
+\newpage
+\subhead{指数和的一致估计}
+设 $b\ne0$，$\gcd(|b|,q)\le N^{1/100}$，取 $H=\lfloor N^{1/(100d)}\rfloor$。当 $1\le h_i\le H$，有 $\gcd(|b|,q)\prod h_i\le N^{2/100}<q$。又 $u,c$ 均与 $q$ 互素，因此式 \eqref{eq:ratio} 不等于 1，任意连续区间上的等比和绝对值至多为 $q$。
+
+设 $|z_j|\le1$，支撑在一个至多长 $J$ 的区间上，区间外补零。对 $H$ 个平移的和应用柯西不等式，得
+\[
+ \left|\frac1J\sum_jz_j\right|^2
+ \le\frac2H+2\max_{1\le h<H}\left|\frac1J\sum_j z_{j+h}\overline{z_j}\right|
+ \qquad(H\le J).
+\]
+各平移的支撑并集至多长 $J+H-1$。展开平方后，对角项的权为 $H$，相距 $h$ 的两项权为 $2(H-h)$。反复差分后的支撑交集仍是区间。在深度 $d-1$，归一化和至多为 $q/J\le1/H$。逐层代回，得每列的上界 $4H^{-1/2^{d-1}}$，加权平均也满足同一上界。由 $2^d\le(\ln N)^{1/4}$，对每个固定的 $B$，
+\begin{equation}\label{eq:exp}
+ \frac1N\left|\sum_{k\in I}\ee(b3^k/10^m)\right|
+ \le4H^{-1/2^{d-1}}\ll_B(\ln N)^{-B}.
+\end{equation}
+
+\subhead{相邻位置对应的频率可以相消}
+取 $Y$ 在 $[0,1)$ 上均匀分布，$m_*=\max m_i$。比较 $x_i=\{3^k/10^{m_i}\}$ 与 $y_i=\{10^{m_*-m_i}Y\}$。后一组量的小数点后首位正是均匀整数 $\lfloor10^{m_*}Y\rfloor$ 在对应位置的数字，因而精确独立。
+
+取整数 $|b_i|\le T$，其中 $T$ 是 $\ln N$ 的固定次幂。合并相位后，分子为 $b=\sum_i b_i10^{m_*-m_i}$。若总和为零，两组相位的平均相等。若 $b\ne0$，存在一个原偏移 $g=m_*-m_i$，使 $b=10^g b'$，且 $|b'|$ 的因子 2 和 5 的全部幂次之积至多为 $(2+rT)^{C_r}$。
+
+证明如下。按偏移从小到大读取非零系数，一组从偏移 $g$ 开始，记除去 $10^g$ 后的当前和为 $S$。若 $S=0$，舍去该组，从下一项开始。若下一项偏移为 $g+j$ 且 $2^j>|S|>0$，此项以及后续各项都无法改变 $S$ 的 2 和 5 的赋值。否则 $10^j\le|S|^4$，新和的绝对值至多为 $|S|+T|S|^4$。总共至多 $r$ 步，从而得到所述上界，最后一组也适用。在 $m_i=m_*-g$ 处对 $b'$ 使用式 \eqref{eq:exp}。当 $b\ne0$，比较相位的积分为零，两组相位平均的差因而对任意 $B$ 都为 $O_{r,B}((\ln N)^{-B})$。
+\newpage
+\subhead{从相位平均到数位分布}
+数字 $a_i$ 对应圆周上的区间 $[a_i/10,(a_i+1)/10)$。设 $B\ge1$，取 $\eta=(\ln N)^{-B-1}$，$T=\lceil(\ln N)^{3B+3}\rceil$。将每个区间的指示函数与次数为 $T$、积分为 1 的非负 Fejér 核卷积，得到取值在 $[0,1]$ 之间的三角多项式。距离两个端点均至少 $\eta$ 时，多项式与指示函数相差 $O(1/(T\eta))$；这是将核的尾部上界 $O(1/(T\|y\|^2))$ 积分所得。
+
+比较变量落入端点邻域的概率为 $O(\eta)$。对每个实测坐标，使用一维 Erdős--Turán 不等式和式 \eqref{eq:exp}，其区间差异度至多为
+\[
+ O\!\left(T^{-1}+(\log T)\sup_{1\le b\le T}\left|N^{-1}\sum_{k\in I}\ee(b3^k/10^{m_i})\right|\right).
+\]
+因此在两组期望中，用多项式代替全部指示函数的误差同为 $O_{r,B}((\ln N)^{-B})$。将多项式相乘至多有 $(2T+1)^r$ 项，合并前每项的系数绝对值至多为 1。上一页的相位估计可取任意高的对数精度，足以吸收这一因子，式 \eqref{eq:joint} 得证。
+
+\subhead{矩方法与数字 5 的个数}
+令 $Z\sim\mathrm{Binomial}(U,1/10)$。对固定 $j$，将 $(X-U/10)^j$ 展开为 $U^j$ 个中心化指示函数的乘积。若某个位置重复出现，其指示函数只取零或一，故它的任意正整数次幂仍等于自身。对每个乘积用式 \eqref{eq:joint}，与独立变量的期望相差 $O_{j,B}((\ln N)^{-B})$。于是对任意固定 $B$，
+\begin{equation}\label{eq:mom}
+ \mathbb E_I[(X-U/10)^j]=\mathbb E[(Z-U/10)^j]+O_{j,B}(U^j(\ln N)^{-B}).
+\end{equation}
+二项分布的中心矩除以 $(9U/100)^{j/2}$ 后收敛到标准正态矩。具体地，偶数阶 $j=2s$ 时，每个有贡献的位置至少出现两次，恰有 $s$ 对的位置给出高斯矩的主项；奇数阶归一化后趋于零。正态分布由其矩唯一确定，对任意选取的区间列均得同一极限。上述计数还给出 $2s$ 阶中心矩为 $O_s(U^s)$，用 Markov 不等式即得例外数目的上界。\hfill\qedsymbol
+
+配套 Lean 文件的四项定理证明了反复差分恒等式、乘积首项、常斜率及其在十进制指数等差数列上的同余公式。指数和估计与概率结论由本文推导。固定奇素数幂模数下的相关指数和，可参阅 Kerr、Mérai 和 Shparlinski 的工作。
+\sources{\href{https://oeis.org/A131617}{OEIS A131617}\enspace\textperiodcentered\enspace\href{https://arxiv.org/abs/2001.03380}{Kerr、Mérai 和 Shparlinski}\enspace\textperiodcentered\enspace\href{https://www.cs.purdue.edu/homes/spa/temp/ait22.pdf}{Erdős--Turán 不等式，附录 E}\enspace\textperiodcentered\enspace\href{https://github.com/mohui666/math/blob/main/lean/Proofs/A131617DigitFrequency.lean}{Lean 源码}}
+\end{document}

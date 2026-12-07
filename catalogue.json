@@ -134,6 +134,27 @@
     "left_fork_pr": "https://github.com/mohui666/open-math-agents/pull/5"
   },
   {
+    "module": "A131617DigitFrequency",
+    "problem": "A131617",
+    "section": "一般性结果",
+    "title": "三的幂的深层十进制数位与正态分布",
+    "result": "在任意长为 N 的指数区间内，约 log N log log N 个深层数位中的 5 的计数满足中心极限定理。固定多个不同数位渐近独立均匀。Lean 验证差分恒等式。",
+    "source": "https://oeis.org/A131617",
+    "archive": "https://github.com/mohui666/open-math-agents/blob/4f60168a7596129b68099e65f896d97587d749db/research/oeis-a131617/A131617DigitFrequency.lean",
+    "theorems": [
+      "A131617DigitFrequency.exponential_difference",
+      "A131617DigitFrequency.leading_product",
+      "A131617DigitFrequency.constant_step",
+      "A131617DigitFrequency.decimal_difference"
+    ],
+    "title_en": "Deep decimal digits of powers of three and a normal limit",
+    "result_en": "In every interval of N exponents, the count of fives in a block of order log N log log N deep decimal places has a central limit law. Fixed tuples of places are asymptotically uniform. Lean checks the difference identities.",
+    "related_research_submission": {
+      "pr": "https://github.com/lefttosolve2/open-math-agents/pull/220695"
+    },
+    "left_fork_pr": "https://github.com/mohui666/open-math-agents/pull/6"
+  },
+  {
     "module": "A131617NegativeOffsets",
     "problem": "A131617",
     "section": "一般性结果",
