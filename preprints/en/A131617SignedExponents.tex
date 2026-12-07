@@ -1,0 +1,51 @@
+\documentclass[11pt]{article}
+\newif\ifChinese\Chinesefalse
+\usepackage{mathpaper}
+\begin{document}
+\paperTitle{Powers of three at exponents with repeated decimal digits}{OEIS A131617}{General result}
+\paperAbstract{An exponent $k>91$ consisting of at most three constant-digit runs gives a decimal five in $3^k$. The run lengths are unrestricted. Independently, if every digit of an arbitrary positive integer is repeated at least 28 times, the resulting exponent has the same property. The latter theorem, including its finite tables, is checked by the Lean kernel.}
+\begin{theorem}\label{t:inflated}
+Choose a positive integer and independently replace each decimal digit by at least 28 copies of itself. The power of three at the resulting exponent contains a five. For every single repeated digit giving an exponent above 91, the same conclusion holds at all lengths.
+\end{theorem}
+Write $R_m=(10^m-1)/9$ and $d_j(x)=\lfloor x/10^j\rfloor\bmod10$. For $1\le a\le8$, any exponent ending in 23 copies of $a$ gives a five at the following positions, starting at zero.
+\[
+\begin{array}{c|rrrrrrrr}a&1&2&3&4&5&6&7&8\\\hline
+ j&4&3&2&22&2&2&19&4\end{array}
+\]
+Indeed the low 23 places of $3^{aR_{23}}$ are computed by the recurrence $v_0=1$, $v_{j+1}=3v_j^{10}\bmod10^{23}$ followed by the $a$th power. Additional exponent digits preserve these positions because $3^{10^m}\equiv1\pmod{10^{m+1}}$ for $m\ge2$.
+
+Set $P=10^{26}$ and $C_w=(3^{10^{w+2}}-1)/10^{w+3}$. Its residue is
+\[C_{26}\bmod P=31485069328008084427865522.\]
+For $m\ge28$ and $D=10^{m+1}$ the stable-block theorem gives
+\begin{equation}\label{eq:block}
+ \lfloor 3^{u10^m}/D\rfloor\equiv u C_{26}\pmod P .
+\end{equation}
+Suppose the final run consists of zeros. Write $k=u10^m$, where the preceding run ends in at least 26 copies of $b\in\{1,\ldots,9\}$. Thus $u\equiv bR_{26}\pmod P$. For these nine values of $b$, the rightmost five in \eqref{eq:block} has positions $8,10,8,4,8,1,2,2,8$ within the block.
+
+For a final run of nines put $k=(u+1)10^m-1$, $Y=3^k$. If there is no preceding digit take $u=b=0$. Otherwise $u\equiv b R_{26}\pmod P$ with $0\le b\le8$. Since $3Y\bmod D=1$ and $D\equiv1\bmod3$, we have $3(Y\bmod D)=1+2D$. Hence
+\begin{equation}\label{eq:carry}
+ 2+3\lfloor Y/D\rfloor\equiv(u+1)C_{26}\pmod P .
+\end{equation}
+The rightmost fives occur at positions $21,1,14,7,3,16,4,25,1$. Adjacent equal input digits merge into a single longer run, proving the first assertion. For $k=10^m-1$, $m\ge24$, the same calculation with $w=22$ gives $d_{m+22}(3^k)=5$. Single runs of length less than 24 are checked by the recurrence modulo $10^{150}$.
+\newpage
+\subhead{A signed certificate for three arbitrary runs}
+\begin{theorem}\label{t:signed}
+Let $k>91$ and $d\in\{1,9\}$. If $dk$ is a sum of at most four terms $a10^j$ at distinct nonnegative positions, with $1\le|a|\le9$, then $3^k$ contains a five.
+\end{theorem}
+For a decimal word consisting of runs of lengths $i,j,h$ with digits $a,b,c$ from the units end, the identity
+\begin{equation}\label{eq:runs}
+ 9k=-a+(a-b)10^i+(b-c)10^{i+j}+c10^{i+j+h}
+\end{equation}
+proves the announced three-run consequence. Zero coefficients disappear. Words with one or two runs use the shorter telescoping expansion. The three lengths in this result may all be one.
+
+Here are the finite computations and the reductions that make the positions unbounded. For $M=620$ choose $e$ inverse to $d$ modulo $4\cdot10^{M-1}$ and set $G=3^e\bmod10^M$. Euler's theorem gives $G^{dk}=3^k\bmod10^M$. At a signed partial numerator $r$, a five at position $p$ in $G^r$ persists whenever the next position is at least $\max(2,p)$. This follows from $G^{10^j}\equiv1\bmod10^{j+1}$, with the same congruence for its inverse. Only smaller next positions require testing.
+
+Every visited prefix without a five must pass an explicit check $r=dn$ with $n\in\{-3,-2,-1\}$ or $0\le n\le91$ and $3^n$ five-free. At such a prefix, let $j$ be the first new position and $U$ the signed remaining multiplier with units coefficient nonzero. The final numerator is $dn+U10^j$. Eligibility implies $d\mid U$. When $n\ge0$ and $10^{j+1}>3^n$, the high block modulo $10^w$ equals $3^n(U/d)C_w$ if $j\ge w+2$. When $n=-h<0$, put $D=10^{j+1}$ and choose $0\le z<3^h$ with $1+zD\equiv0\bmod3^h$. Division of $3^{(U/d)10^j}$ by $3^h$ gives the block
+\[
+ (3^h)^{-1}\big((U/d)C_w-z\big)\pmod{10^w}.
+\]
+The program checks all residues of $D$ in the cycle of ten modulo $3^h$. It computes the linear expression for $U$ to 280 places. After finding a five at $p$, inserting an additional term with gap greater than $p$ cannot disturb it. Recursing on the remaining gaps gives a finite tree. The largest $p$ for each prefix sets a sufficient threshold $j\ge p+3$ by coherence of the coefficients. All smaller $j$ are tested directly. At a terminal, the leading sign is positive because lower terms have total absolute value below $10^j$. A short affine block of the modular product is tested first, then the full 620-place product when needed. The program rejects every unresolved eligible branch.
+
+The four-term search checked \textbf{11,424,649,122} terminal cases for $d=1$ and \textbf{6,258,254,346} for $d=9$. Theorem~\ref{t:inflated}, the carry identity and \eqref{eq:runs} are kernel proofs. Theorem~\ref{t:signed} uses the accompanying exact GMP program for its finite trees. The unrestricted A131617 claim remains open.
+\sources{\href{https://oeis.org/A131617}{OEIS A131617}\enspace\textperiodcentered\enspace\href{https://github.com/mohui666/math/tree/main/computations/A131617SignedExponents}{Exact integer certificate}\enspace\textperiodcentered\enspace\href{https://github.com/mohui666/math/blob/main/lean/Proofs/A131617SignedExponents.lean}{Lean source}}
+\end{document}

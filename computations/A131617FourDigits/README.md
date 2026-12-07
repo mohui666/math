@@ -22,3 +22,9 @@ g++ -std=c++17 -O3 verify.cpp -lgmp -o verify
 ```
 
 The optional arguments are a zero-based shard number and a total shard count. All shards together partition the first nonzero position.
+
+The direct mode computes the entire 520-place modular product at every terminal. Windows replayed all 977,713,722 terminals in this mode and agreed with the short-block run on every shard's node count.
+
+```sh
+./verify 0 1 --direct
+```

@@ -108,6 +108,32 @@
     "left_fork_pr": "https://github.com/mohui666/open-math-agents/pull/4"
   },
   {
+    "module": "A131617SignedExponents",
+    "problem": "A131617",
+    "section": "一般性结果",
+    "title": "三段重复数字指数与任意数字的拉长",
+    "result": "所有大于 91 且至多由三段相同数字组成的指数均成立。对任意正整数，把每个数位各重复至少 28 次所得指数也成立，后者完整形式化。",
+    "source": "https://oeis.org/A131617",
+    "archive": "https://github.com/mohui666/open-math-agents/blob/52046f95f8dc602b29a22dc1fd266114e1db9f5b/research/oeis-a131617/A131617SignedExponents.lean",
+    "theorems": [
+      "A131617SignedExponents.repunit_value",
+      "A131617SignedExponents.inverse_block",
+      "A131617SignedExponents.repeated_suffix",
+      "A131617SignedExponents.nines_digit",
+      "A131617SignedExponents.repdigits",
+      "A131617SignedExponents.zero_run",
+      "A131617SignedExponents.nine_run",
+      "A131617SignedExponents.three_runs_numerator",
+      "A131617SignedExponents.digit_inflation"
+    ],
+    "title_en": "Three constant-digit runs and arbitrary digit repetitions",
+    "result_en": "Three unrestricted constant-digit runs are covered above 91 by signed integer certificates. Lean fully proves that repeating every digit independently at least 28 times yields an exponent whose power contains five.",
+    "related_research_submission": {
+      "pr": "https://github.com/lefttosolve2/open-math-agents/pull/220695"
+    },
+    "left_fork_pr": "https://github.com/mohui666/open-math-agents/pull/5"
+  },
+  {
     "module": "A131617NegativeOffsets",
     "problem": "A131617",
     "section": "一般性结果",
