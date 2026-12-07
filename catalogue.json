@@ -108,6 +108,31 @@
     "left_fork_pr": "https://github.com/mohui666/open-math-agents/pull/4"
   },
   {
+    "module": "A131617PeriodicBlocks",
+    "problem": "A131617",
+    "section": "一般性结果",
+    "title": "重复数字块与任意位置的首位",
+    "result": "任意重复长度与补零宽度下，块值至 99,999,999 的周期指数均成立。至多 4 段常数字的指数也成立。去掉首位后的余数至 100,000,000 时，证明涵盖其全部首位位置。结论取 k>91。",
+    "source": "https://oeis.org/A131617",
+    "archive": "https://github.com/mohui666/open-math-agents/blob/f34e1e35e046751b24a8a25a480700f0ba93a3b5/research/oeis-a131617/A131617PeriodicBlocks.lean",
+    "theorems": [
+      "A131617PeriodicBlocks.numerator",
+      "A131617PeriodicBlocks.inherited_five",
+      "A131617PeriodicBlocks.moving_block",
+      "A131617PeriodicBlocks.root_readout",
+      "A131617PeriodicBlocks.stable_suffix",
+      "A131617PeriodicBlocks.runs_numerator",
+      "A131617PeriodicBlocks.row_from_finite",
+      "A131617PeriodicBlocks.affine_row"
+    ],
+    "title_en": "Repeated decimal blocks and leading digits at arbitrary positions",
+    "result_en": "For k>91 the five exists for periodically repeated blocks up to 99,999,999 at arbitrary widths, for at most 4 constant-digit runs, and for every leading-digit position when the remainder is at most 100,000,000.",
+    "left_fork_pr": "https://github.com/mohui666/open-math-agents/pull/9",
+    "related_research_submission": {
+      "pr": "https://github.com/lefttosolve2/open-math-agents/pull/220695"
+    }
+  },
+  {
     "module": "A131617SignedExponents",
     "problem": "A131617",
     "section": "一般性结果",
