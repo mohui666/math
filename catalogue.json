@@ -20,6 +20,30 @@
     "result_en": "A digit at a fixed offset persists for a density-one set of multipliers. Arbitrarily long runs of consecutive exponents share a five."
   },
   {
+    "module": "A131617SparseExponents",
+    "problem": "A131617",
+    "section": "一般性结果",
+    "title": "指数至多有两个非零十进制位时的数字 5",
+    "result": "证明所有大于 91 的两项数位指数及任意单项加 0 至 91 偏移；构造任意给定宽度均可避开 5 的移动数块。",
+    "source": "https://oeis.org/A131617",
+    "archive": "https://github.com/mohui666/open-math-agents/blob/6bf44e0285adffe223cd9f0a7b89760a42277e7b/research/oeis-a131617/A131617SparseExponents.lean",
+    "theorems": [
+      "A131617SparseExponents.two_digits",
+      "A131617SparseExponents.small_remainder",
+      "A131617SparseExponents.sparse_low_block",
+      "A131617SparseExponents.shifted_low_block",
+      "A131617SparseExponents.fixed_window_miss"
+    ],
+    "title_en": "A decimal five for exponents with at most two nonzero digits",
+    "result_en": "Two unrestricted digit terms and every one-term exponent with an offset from 0 to 91 are covered above 91. A fixed moving window can miss five at every prescribed width.",
+    "upstream_submission": {
+      "kind": "reduction",
+      "pr": "https://github.com/lefttosolve2/open-math-agents/pull/220695",
+      "snapshot": "https://github.com/lefttosolve2/open-math-agents/blob/176a873bf18860c56de3b133c0678fd92a560243/reductions/oeis-a131617.R2.lean"
+    },
+    "left_fork_pr": "https://github.com/mohui666/open-math-agents/pull/2"
+  },
+  {
     "module": "A131617NegativeOffsets",
     "problem": "A131617",
     "section": "一般性结果",

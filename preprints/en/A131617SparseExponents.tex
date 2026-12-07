@@ -1,0 +1,38 @@
+\documentclass[11pt]{article}
+\newif\ifChinese\Chinesefalse
+\usepackage{mathpaper}
+\begin{document}
+\paperTitle{A decimal five for exponents with at most two nonzero digits}{OEIS A131617}{General result}
+\paperAbstract{For every $k>91$ whose decimal expansion has at most two nonzero digits, $3^k$ contains a five. The positions of the two digits can be arbitrarily large and arbitrarily far apart. A separate family allows any offset from 0 through 91. We also construct exponents that defeat a moving-digit test of any prescribed width.}
+
+Write $G(k)$ if $3^k$ contains a decimal five. Positions start at zero at the units digit. The conjecture recorded in OEIS asks whether 91 is the greatest exponent for which $G(k)$ fails.
+\begin{theorem}\label{thm:main}
+If $a,b\in\{0,\ldots,9\}$, $i,j\ge0$, and $k=a10^i+b10^j>91$, then $G(k)$. Also $G(r+b10^j)$ holds whenever $0\le r\le91$, $1\le b\le9$ and $r+b10^j>91$.
+\end{theorem}
+
+\subhead{A block that moves with the exponent}
+Let $P=10^{65}$, $m=67+t$ with $t\ge0$, and $D=10^{m+1}$. Define $C$ as the least residue obtained by subtracting one from $3^{10^{67}}\bmod 10^{133}$ and dividing by $10^{68}$. The following identity locates a block of 65 decimal places whenever $3^r<D$:
+\begin{equation}\label{eq:block}
+ \left\lfloor\frac{3^{r+u10^m}}{D}\right\rfloor\bmod P
+       = (3^r u C)\bmod P.
+\end{equation}
+Starting at 3 and applying $x\mapsto x^{10}\bmod 10^{133}$ exactly 67 times gives $1+10^{68}C$. Write $3^{10^m}=1+D c_m$. Raising to the tenth power shows that $c_{m+1}\equiv c_m\pmod P$, since $10P\mid D$. Thus $c_m\equiv C\pmod P$ throughout. Raising $1+D c_m$ to the power $u$ and multiplying by $3^r$ proves \eqref{eq:block}. Terms of degree at least two in $D$ vanish after division and reduction, and $3^r<D$ prevents a carry.
+
+Two finite tables give a five in the right side of \eqref{eq:block}. The first tests $r=0$ and $u=a+b10^g$ for $1\le a\le9$, $0\le b\le9$ and $0\le g\le65$. Every larger gap gives the same residue as $g=65$. The second tests $0\le r\le91$ and $u=b$ for $1\le b\le9$. These are 5,940 and 828 tests. Either result holds for every $u$ in the corresponding residue class modulo $P$.
+
+\newpage
+\subhead{Completing the proof of Theorem \ref{thm:main}}
+Order the two positions so $i\le j$ and take the first coefficient positive, omitting zero terms. Put $r=a10^i$.
+\begin{enumerate}
+\item If $i\ge67$, apply the first table with $m=i$ and $g=j-i$.
+\item If $i<67$ and $j\ge92$, the last 92 digits of $3^{r+b10^j}$ agree with those of $3^r$. Indeed $3^{10^j}\equiv1\pmod{10^{92}}$. For $r>91$ the low 92 places of each of the finitely many $3^r$ contain a five. For $r\le91$ apply the second table with $m=j$.
+\item If $i<67$ and $i\le j<92$, compute the products of the two power residues modulo $10^{160}$. All 389,483 parameter tuples above 91, including repeated positions and zero coefficients, pass. The largest position of a rightmost five is 156, attained for $k=3+4\cdot10^{91}$.
+\end{enumerate}
+For an arbitrary offset $r\le91$, the second table covers $j\ge67$. For $j<67$ a separate finite check of the same 160 places finishes the proof. All large powers in the checks are obtained by modular powering.\hfill\qedsymbol
+
+\subhead{Why increasing a fixed width cannot settle the conjecture}
+For every $w\ge1$ and every $m\ge67$ with $m+1\ge w$, there is a multiplier $u<10^w$ ending in one for which the $w$ places beginning at position $m+1$ equal $00\ldots002$ as a padded block. Indeed $c_m\equiv C\equiv22\pmod{100}$. Hence $c_m=2n$ with $n\equiv1\pmod{10}$. Choose $u$ inverse to $n$ modulo $10^w$. Then $u\equiv1\pmod{10}$ and $u c_m\equiv2\pmod{10^w}$. The same binomial expansion works with $10^w\mid D$, proving the claim. At $k=668\cdot10^{82}$ the first 65 places of this block already miss five. Its first five occurs at offset 77.
+
+For the remaining exponents, write $k=r+a10^j$ by stripping its highest digit. For $j\ge2$, $3^{10^j}\equiv1\pmod{10^{j+1}}$, so any five in the lowest $j+1$ places of $3^r$ persists. Consequently a least counterexample above 91 would have $r>91$, with $G(r)$ true and every five of $3^r$ above those places. This propagation case remains open.
+\sources{\href{https://oeis.org/A131617}{OEIS A131617}\enspace\textperiodcentered\enspace\href{https://lefttosolve.com/p/oeis-a131617}{Official problem}\enspace\textperiodcentered\enspace\href{https://github.com/mohui666/math/blob/main/lean/Proofs/A131617SparseExponents.lean}{Lean proof and certificates}}
+\end{document}
