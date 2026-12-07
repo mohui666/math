@@ -2,14 +2,19 @@
 
 [English](README.en.md) · **[浏览证明目录](CONTENTS.md)**
 
-这里收录我在 Left to Solve 上完成的 Lean 4 证明、归约和反例形式化。每份 Lean 文件配有独立的中文、英文自然语言证明，两种语言均提供可直接阅读的 PDF 和可编辑的 LaTeX 源码。目录列出每篇实际证明的结论、原题及对应的提交版本。
+这里收录我围绕 Left to Solve 等公开数学问题完成的 Lean 4 证明、归约、有限计算和反例形式化。每份 Lean 文件配有独立的中文、英文自然语言证明，两种语言均提供可直接阅读的 PDF 和可编辑的 LaTeX 源码。目录列出每篇实际证明的结论、原题及对应的提交版本。
 
 | 内容 | 收录 | 证明范围 |
 | --- | ---: | --- |
 | 一般性结果 | 3 | A131617 的十进制数位定理，以及随机子图桥数立方根上界的反例。 |
 | 有限区间 | 2 | 对 A131617 的两个相邻区间各验证 500,000 个指数。 |
+| 有限博弈 | 1 | 蛇与猎人在 $7\times7$ 棋盘上最优对弈的终局长度为 38 条边。 |
 | 条件归约 | 3 | A083557、A160433、A217157 各证明一个分支归约，每篇写明剩余的两个假设。 |
 | 既有结果的形式化 | 6 | 一项已知结果与五个已知反例的 Lean 证明，文稿注明原问题及所用论证或例子的出处。 |
+
+### 七阶棋盘上的蛇与猎人
+
+蛇从角点连出第一条边，可以保证终局至少有 38 条边。猎人从全部 84 种开局都能把终局限制在 38 条边以内。两份策略证书分别由 Lean 和 C++ 程序逐步复核。[中文证明](preprints/zh/A394517Seven.pdf) · [证书与复核命令](computations/A394517) · [OEIS A394517](https://oeis.org/A394517)
 
 ### 随机子图中的桥
 
@@ -25,7 +30,18 @@
 
 ### 复核与编译
 
-从仓库根目录运行以下命令。Lean 工具链和 mathlib 的版本已锁定，需要安装 elan、Python 3 和 curl。首次准备会下载上游题目声明和前置归约，并逐个校验 SHA-256。
+Lean 默认在 Windows 上运行。仓库锁定了 Lean 和 mathlib 版本。安装 elan、Python 3 和 curl 后，在仓库根目录用 PowerShell 执行以下命令。首次准备会下载上游题目声明和前置归约，并逐个校验 SHA-256。
+
+```powershell
+py -3 -X utf8 scripts/prepare.py
+Push-Location lean
+lake exe cache get
+Pop-Location
+py -3 -X utf8 scripts/check_proofs.py A394517Seven
+py -3 -X utf8 computations/A394517/verify.py
+```
+
+在 macOS 或 Linux 上检查整个证明集可运行以下命令。
 
 ```sh
 python3 scripts/prepare.py

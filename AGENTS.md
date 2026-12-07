@@ -16,7 +16,7 @@
 ## 检查与提交
 
 - 修改 Lean 文件时，按 `README.md` 准备锁定的依赖，并用 `python3 scripts/check_proofs.py <文件基名>` 检查证明及公理依赖。
-- Lean 检查也可以在 Windows 上运行。使用仓库锁定的 Lean 与 mathlib 版本，在仓库根目录运行 `py -3 -X utf8 scripts/check_proofs.py <文件基名>`。
+- Lean 编译、证明检查、公理审计和策略证书复核默认在用户的 Windows 机器上运行。使用仓库锁定的 Lean 与 mathlib 版本，在仓库根目录运行 `py -3 -X utf8 scripts/check_proofs.py <文件基名>`。
 - 修改文稿时，用 `python3 scripts/build_papers.py <文件基名>` 生成双语 PDF，并打开检查。归档改动提交前运行 `python3 scripts/catalogue.py --check`，核对目录和文件配对。
 - 仓库更新通过以 `main` 为目标的 PR 提交，写明结果范围、来源和实际完成的检查。工作完成并通过检查后，默认合并 PR，随后将本地 `main` 快进到远程版本。
 - 合并后清理多余的远程和本地工作分支。删除前核对改动已进入 `main`，并保留仍有独立改动或仍在其他工作区使用的分支。

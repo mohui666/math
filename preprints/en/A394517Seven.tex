@@ -1,0 +1,31 @@
+\documentclass[11pt]{article}
+\newif\ifChinese\Chinesefalse
+\usepackage{mathpaper}
+\begin{document}
+\paperTitle{The Snake and the Hunter on a seven-by-seven grid}{OEIS A394517}{Finite game}
+\paperAbstract{On a square grid of 49 vertices, the snake and the hunter take turns extending a simple path. We give two independently replayable strategy certificates that determine its length under optimal play.}
+
+The snake opens by joining two horizontally or vertically adjacent vertices. Starting with the hunter, the players then alternate adding an unused neighbor to either endpoint. Play ends when neither end can move. The snake maximizes the final number of edges and the hunter minimizes it.
+\begin{theorem}\label{thm:value}
+Under optimal play on the $7\times7$ grid, the final path has exactly $38$ edges and visits $39$ vertices.
+\end{theorem}
+\begin{proof}
+Let $W_q$ mean that the snake can ensure at least $q$ edges. Each move adds one edge. By induction on the remaining moves, one successful child suffices on the snake's turn, and every child must succeed on the hunter's turn. At a terminal position, compare the score directly with $q$.
+
+Number the vertices from $0$ to $48$ in row-major order. The lower certificate opens with $(0,1)$, the horizontal edge at the top left corner. It specifies a snake move and checks every hunter reply. Every branch reaches $38$ edges, which proves $W_{38}$.
+
+The upper certificate specifies hunter moves and checks every snake reply. The square has $2\cdot7\cdot6=84$ undirected opening edges. Rotations and reflections preserve all moves and scores. The lexicographically least endpoint pairs in the $12$ opening orbits are
+\[
+\begin{array}{rrrrrr}
+(0,1)&(1,2)&(1,8)&(2,3)&(2,9)&(3,10)\\
+(8,9)&(9,10)&(9,16)&(10,17)&(16,17)&(17,24).
+\end{array}
+\]
+From every one of these openings the certificate prevents a $39$th edge. To check this, let $\ell$ be the current length and $F$ the unused vertices accessible from either endpoint through unused vertices. Every new vertex belongs to $F$, since the new segment leading to it begins at one of the old endpoints. A branch therefore closes when $\ell+|F|<39$. All other branches continue until terminal or until this bound applies. Thus $W_{39}$ fails. Together the two thresholds give the stated value.
+\end{proof}
+
+\subhead{Replaying the certificates}
+The free set only shrinks. Inaccessible cells stay inaccessible and blocked ends stay blocked. Positions of equal length whose accessible cells and active ends agree up to a square symmetry therefore share a subproof. Below $24$ edges a certificate records choices for its player. At $24$ edges the Lean and C++ checkers independently solve the rest by minimax. The two thresholds require at most $14$ and $15$ further moves, respectively. The Lean kernel checks the bound for an enclosed region and the equivalence between threshold play and the registered minimax definition. Compiled replay checks the two numerical thresholds.
+
+\sources{\href{https://mathoverflow.net/questions/244949}{Original game}. \href{https://oeis.org/A394517}{OEIS A394517} credits Peter Taylor with the first six terms. Qi Wang gives a \href{https://github.com/augustuswindsor/test-codex/tree/3052a06177566c2fccaa0679f8ffef7e9f4b864c/math/mo-244949/formal-6x7}{proof for the $6\times7$ rectangle}. \href{https://github.com/mohui666/math/tree/main/computations/A394517}{Seven-by-seven certificates and checkers}.}
+\end{document}

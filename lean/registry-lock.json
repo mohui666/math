@@ -11,6 +11,7 @@
     "reductions/oeis-a217157.R1.H1.R2.H2.R1.lean": "5fc32838770bee50325c832e822e3760889b7d86679080d44b72eac2c18afd74",
     "reductions/oeis-a217157.R1.H1.R2.lean": "56c415f23cd4f6c921f6094623ca5ee34cc59abf05b55ccaf264434f551f48b1",
     "reductions/oeis-a217157.R1.lean": "fb942818ccdfcabdfd21a0c98e06e2467f7dce56900feff8bf8cdc45632decb6",
+    "statements/mo-244949.lean": "a07562a575e6beed066c1ee034fc72b6c3fb649ba0e426e405aca56d07a268d7",
     "statements/mo-301126.lean": "f5dc5e4b37bbb9a94ec0895d9bc0c70671dd5349aee3c0f6691679a224330ee8",
     "statements/mo-426220.lean": "0ddb221a403e420d909db484b3fce66e80f692722d7e89cc99223f92d6ba4fcc",
     "statements/mo-433111.lean": "d12eb608b867a2a788e9d991c4403a0284b2b20007e22740272d36d5b413ef1a",
