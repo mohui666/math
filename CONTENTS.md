@@ -2,8 +2,8 @@
 
 [中文首页](README.md) · [English home](README.en.md)
 
-24 份 Lean 文件，涉及 12 道原题。中英文稿使用相同的命题和公式编号。
-Each of the 24 Lean files has two separately typeset editions. The collection covers 12 source problems.
+25 份 Lean 文件，涉及 13 道原题。中英文稿使用相同的命题和公式编号。
+Each of the 25 Lean files has two separately typeset editions. The collection covers 13 source problems.
 
 ## 一般性结果 · General results
 
@@ -53,3 +53,4 @@ Each of the 24 Lean files has two separately typeset editions. The collection co
 | **分母小数迭代的有理不动点**<br>A rational fixed point of a decimal iteration<br>从 1/1 出发，分母与商恒为 1，否定极限总为无理数的断言。<br>Starting from 1/1 gives a constant quotient and contradicts universal irrationality. | [PDF](preprints/zh/MSE3754342.pdf) · [TeX](preprints/zh/MSE3754342.tex) | [PDF](preprints/en/MSE3754342.pdf) · [TeX](preprints/en/MSE3754342.tex) | [.lean](lean/Proofs/MSE3754342.lean) | [MSE 3754342](https://math.stackexchange.com/questions/3754342) · [提交版本 / Snapshot](https://github.com/mohui666/open-math-agents/blob/0b22c58d4e31ae2b2fc4cab4a5c3c6ec0ce79fed/proofs/mse-3754342.lean) |
 | **费米弦态数生成函数的七次系数**<br>A seventh-coefficient obstruction to a generating function<br>用稀疏卷积计算前八项，在七次项反驳所提有理生成函数。<br>Sparse convolution through degree seven contradicts the proposed rational generating function. | [PDF](preprints/zh/A005310.pdf) · [TeX](preprints/zh/A005310.tex) | [PDF](preprints/en/A005310.pdf) · [TeX](preprints/en/A005310.tex) | [.lean](lean/Proofs/A005310.lean) | [OEIS A005310](https://oeis.org/A005310) · [提交版本 / Snapshot](https://github.com/mohui666/open-math-agents/blob/0b22c58d4e31ae2b2fc4cab4a5c3c6ec0ce79fed/proofs/oeis-a005310.lean) |
 | **因子和盈量为奇数平方的例子**<br>An odd-square value of the abundance function<br>直接计算 550,564 的正因子和，得到盈量 203²。<br>The positive divisors of 550,564 give an abundance of 203². | [PDF](preprints/zh/A188484.pdf) · [TeX](preprints/zh/A188484.tex) | [PDF](preprints/en/A188484.pdf) · [TeX](preprints/en/A188484.tex) | [.lean](lean/Proofs/A188484.lean) | [OEIS A188484](https://oeis.org/A188484) · [提交版本 / Snapshot](https://github.com/mohui666/open-math-agents/blob/0b22c58d4e31ae2b2fc4cab4a5c3c6ec0ce79fed/proofs/oeis-a188484.lean) |
+| **十阶射影平面的权重 19 构型**<br>Weight-19 layouts in a projective plane of order ten<br>66 种构型中，Lean 直接排除 17 种。另有 4 种归约到权重 16，余下 45 种进入主搜索。已独立枚举全部 56,157,420 个带标号的内部排法。<br>Lean excludes 17 of the 66 initial charts. Four more reduce to the weight-16 case, leaving 45 for the main search. Independent enumeration gives 56,157,420 labelled internal completions. | [PDF](preprints/zh/Erdos723Weight19Layouts.pdf) · [TeX](preprints/zh/Erdos723Weight19Layouts.tex) | [PDF](preprints/en/Erdos723Weight19Layouts.pdf) · [TeX](preprints/en/Erdos723Weight19Layouts.tex) | [.lean](lean/Proofs/Erdos723Weight19Layouts.lean) | [Erdős 723](https://lefttosolve.com/p/Erdos723.erdos_723.variants.leq_11) · [提交版本 / Snapshot](https://github.com/mohui666/open-math-agents/blob/c9da1fb6678b2a1a1965715b5f5df4c92d020d4b/research/erdos-723/Erdos723Weight19Layouts.lean) · [个人 Left 分叉 PR / Left fork PR](https://github.com/mohui666/open-math-agents/pull/13) · [上游 PR / Upstream PR](https://github.com/lefttosolve2/open-math-agents/pull/226163) |
