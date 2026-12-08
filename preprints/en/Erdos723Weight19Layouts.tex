@@ -52,4 +52,26 @@ Lam, Thiel and Swiercz gave the original computational nonexistence proof. Brigh
 \sources{\href{https://doi.org/10.1609/aaai.v35i5.16483}{Bright et al.}\enspace·\enspace
 \href{https://github.com/lefttosolve2/open-math-agents/blob/70902732591c01fb510691ee78f98888a5c1eb05/reductions/Erdos723.erdos_723.variants.leq_11.R1.H2.R2.H4.R1.H2.R2.lean}{The 66 representatives}\enspace·\enspace
 \href{https://github.com/mohui666/math/blob/main/lean/Proofs/Erdos723Weight19Layouts.lean}{Lean proof and witnesses}}
+\newpage
+\subhead{Four additional charts reduce to weight 16}
+In registry charts 6, 7, 31, 34 and 57, three five-secants $A,B,C$ meet pairwise outside $S$. Equation \eqref{eq:degree} allows at most two five-secants through an exterior point, so their three intersections are distinct. No point belongs to three of the four sets $S,A,B,C$. Each pairwise intersection therefore contributes twice to the sum of sizes and zero to the symmetric difference. Hence
+\[
+ |S\mathbin{\triangle}A\mathbin{\triangle}B\mathbin{\triangle}C|
+ =19+3\cdot11-2(3\cdot5+3)=16.
+\]
+Adding the three incidence rows to the original codeword gives another word in the row space. Chart 7 already fails the pencil test. This transfers four additional charts to the separate weight-16 problem, leaving the 45 charts of the published main search. Lean proves the weight identity and its application to the five charts.
+
+\subhead{Every internal completion}
+We matched all 66 author labels to their registry positions. On a fixed set of 19 labelled points, choose an uncovered pair and branch over all remaining triangles containing it. Each completion follows exactly one branch at every step. Independent enumeration over all 66 charts yields $56\,157\,420$ labelled completions.
+
+For each chart we enumerated its full group of point permutations preserving the six five-secants. These permutations match the complete representatives in the two deposited lists, one orbit at a time. The orbit--stabilizer formula gives $650\,370$ orbits. The sum of their sizes agrees with the independent enumeration in every chart. DRAT-trim separately checked 64 of the 66 deposited A2 refutations. Paper cases 6 and 20 remain to be checked.
+
+\subhead{Exterior matching and the final stage}
+Fix a five-secant and consider the three-secants that miss it on $S$. At their exterior intersections with that line they must occur in pairs with disjoint support triples. Lean proves this necessary condition. Checking all representatives finds $5\,762$ failures. Of these, $604$ belong to chart 2 and the remaining $5\,158$ occur in ten other charts.
+
+The archive supplies $24\,882$ partial solutions at the final stage. We regenerated MapleSAT proofs and verified contradictions for $20\,118$ assumption sets with DRAT-trim. The remaining $4\,764$ belong to paper case 9. For all four entries in paper case 49, we also extracted a contradictory set of clauses and translated each inference into a proof term checked by Lean. To close the order-ten branch one must also establish that every possible plane reaches one of those partial solutions. The complete main-search coverage proofs total about 110\,TiB. The authors provide scripts to generate them. The accompanying directory lists the Lean theorems and the separate computations for each chart.
+
+\sources{\href{https://doi.org/10.5281/zenodo.4310317}{Data and original software}\enspace·\enspace
+\href{https://uwaterloo.ca/mathcheck/download/projective-plane-proofs}{Waterloo certificate archive}\enspace·\enspace
+\href{https://github.com/mohui666/math/tree/main/computations/Erdos723Weight19Layouts}{Tables and replay programs}}
 \end{document}

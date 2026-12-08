@@ -52,4 +52,26 @@ Lam、Thiel 与 Swiercz 的工作给出了十阶非存在性的计算证明。Br
 \sources{\href{https://doi.org/10.1609/aaai.v35i5.16483}{Bright 等的论文}\enspace·\enspace
 \href{https://github.com/lefttosolve2/open-math-agents/blob/70902732591c01fb510691ee78f98888a5c1eb05/reductions/Erdos723.erdos_723.variants.leq_11.R1.H2.R2.H4.R1.H2.R2.lean}{66 个代表元}\enspace·\enspace
 \href{https://github.com/mohui666/math/blob/main/lean/Proofs/Erdos723Weight19Layouts.lean}{Lean 证明及见证}}
+\newpage
+\subhead{四种构型归入权重 16}
+第 6、7、31、34、57 种各有三条五割线 $A,B,C$，它们两两交于 $S$ 外。由式 \eqref{eq:degree}，一个外点至多在两条五割线上，因此三个交点不同。把 $S,A,B,C$ 作为点集作对称差。没有点同时出现在三个集合中。每个两两交点在总和中出现两次，在对称差中消失。于是
+\[
+ |S\mathbin{\triangle}A\mathbin{\triangle}B\mathbin{\triangle}C|
+ =19+3\cdot11-2(3\cdot5+3)=16.
+\]
+原码字加上三条线的行向量仍在行空间内。第 7 种已由线束直接排除，因此这一步把另外四种归入权重 16 问题。结合前面的 17 个反证，就得到论文主搜索的 45 种构型。Lean 文件证明了对称差公式与五种构型的归约。权重 16 的非存在性是单独的证明义务。
+
+\subhead{复核全部内部排法}
+我们逐一对齐论文与 Lean 登记表的 66 个编号。固定 19 个支撑点的编号，每次选一个尚未覆盖的点对，枚举所有可覆盖它的三角形。每个排法经过且只经过其中一个分支。对 66 种构型求和，共得 $56\,157\,420$ 个内部排法。
+
+对每一种构型，另行枚举保持六条五割线的所有点置换。用这些置换逐项匹配作者在两个归档中给出的完整代表元，并按轨道--稳定子公式计算各轨道大小。共有 $650\,370$ 个轨道，每种构型的轨道大小之和均与独立穷举的结果相等。66 份 A2 排他性证书中，DRAT-trim 已通过 64 份，余下论文编号 6 和 20。
+
+\subhead{外部配对与终局}
+固定一条五割线，考虑所有与它在 $S$ 内不相交的三割线。它们在五割线的外点相遇时必须两两配对，同一对的两个支撑三元组互不相交。Lean 证明了这个必要条件。对全部代表元逐项检验，有 $5\,762$ 个没有所需配对，其中 $604$ 个属于已排除的第 2 种，其余 $5\,158$ 个分布在另外十种初始构型。
+
+作者留下了 $24\,882$ 个进入最后一步的局部解。本次用 MapleSAT 和 DRAT-trim 验证了其中 $20\,118$ 组假设导致矛盾，余下论文第 9 种的 $4\,764$ 组。对论文第 49 种的全部四组终局输入，我们还提取了各自的矛盾子句，逐步生成由 Lean 内核检查的命题证明。要从这一步推出整个十阶分支，还需证明所有可能的平面都必然落入这批局部解。主搜索的完整覆盖证书约为 110\,TiB，作者公布了生成方法。本文的 Lean 证明及表中逐项复算的边界分别列在配套目录中。
+
+\sources{\href{https://doi.org/10.5281/zenodo.4310317}{作者数据与程序}\enspace·\enspace
+\href{https://uwaterloo.ca/mathcheck/download/projective-plane-proofs}{Waterloo 证书说明}\enspace·\enspace
+\href{https://github.com/mohui666/math/tree/main/computations/Erdos723Weight19Layouts}{66 种构型明细与复算程序}}
 \end{document}

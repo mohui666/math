@@ -490,15 +490,25 @@
     "problem": "Erdős 723",
     "section": "既有结果的形式化改写",
     "title": "十阶射影平面的权重 19 构型",
-    "result": "在 66 种五割线构型中，15 种不能排出 37 条三割线，其余 51 种各有一个可核验的排法。外点计数再排除其中 2 种，留下 49 种待检验。",
+    "result": "66 种构型中，Lean 直接排除 17 种。另有 4 种归约到权重 16，余下 45 种进入主搜索。已独立枚举全部 56,157,420 个带标号的内部排法。",
     "source": "https://lefttosolve.com/p/Erdos723.erdos_723.variants.leq_11",
-    "archive": "https://github.com/mohui666/open-math-agents/blob/0da378476c064cd08787d5f7f2491f98da5126f0/research/erdos-723/Erdos723Weight19Layouts.lean",
+    "archive": "https://github.com/mohui666/open-math-agents/blob/c9da1fb6678b2a1a1965715b5f5df4c92d020d4b/research/erdos-723/Erdos723Weight19Layouts.lean",
     "theorems": [
       "OrderTen.reject_triangle_keys",
       "OrderTen.reject_pencil_keys",
-      "OrderTenWitnesses.completions"
+      "OrderTenWitnesses.completions",
+      "OrderTen.weight16_keys",
+      "OrderTen.row_code_contains_weight16",
+      "OrderTen.exterior_matching",
+      "OrderTen.binary_weight16_of_support"
     ],
     "title_en": "Weight-19 layouts in a projective plane of order ten",
-    "result_en": "Of 66 five-secant charts, 15 admit no 37-row three-secant system and 51 have explicit witnesses. Two of the latter fail an exterior-point count, leaving 49 charts for further tests."
+    "result_en": "Lean excludes 17 of the 66 initial charts. Four more reduce to the weight-16 case, leaving 45 for the main search. Independent enumeration gives 56,157,420 labelled internal completions.",
+    "upstream_submission": {
+      "kind": "reduction",
+      "pr": "https://github.com/lefttosolve2/open-math-agents/pull/226163",
+      "snapshot": "https://github.com/mohui666/open-math-agents/tree/13ca6c7997481ddd49494016a33109bd702a2a3d/reductions"
+    },
+    "left_fork_pr": "https://github.com/mohui666/open-math-agents/pull/13"
   }
 ]
