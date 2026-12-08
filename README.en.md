@@ -10,7 +10,7 @@ This is my collection of Lean 4 proofs, reductions, finite computations, and for
 | Finite intervals | 3 | Two kernel proofs of 500,000 exponents each and a dual scan extending verification to one trillion. |
 | Finite games | 1 | Optimal play in the Snake and the Hunter on the $7\times7$ grid ends at 38 edges. |
 | Conditional reductions | 3 | One branch each of A083557, A160433, and A217157. Each manuscript states the two remaining hypotheses. |
-| Formalizations of known results | 6 | One known result and five known counterexamples, with the arguments or witnesses credited in the manuscripts. |
+| Formalizations of known results | 7 | Previously known results, five counterexamples, and a check of 66 weight-19 layouts for projective planes of order ten. |
 
 ### The Snake and the Hunter on the seven-by-seven grid
 

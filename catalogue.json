@@ -484,5 +484,21 @@
     ],
     "title_en": "An odd-square value of the abundance function",
     "result_en": "The positive divisors of 550,564 give an abundance of 203²."
+  },
+  {
+    "module": "Erdos723Weight19Layouts",
+    "problem": "Erdős 723",
+    "section": "既有结果的形式化改写",
+    "title": "十阶射影平面的权重 19 构型",
+    "result": "在 66 种五割线构型中，15 种不能排出 37 条三割线，其余 51 种各有一个可核验的排法。外点计数再排除其中 2 种，留下 49 种待检验。",
+    "source": "https://lefttosolve.com/p/Erdos723.erdos_723.variants.leq_11",
+    "archive": "https://github.com/mohui666/open-math-agents/blob/0da378476c064cd08787d5f7f2491f98da5126f0/research/erdos-723/Erdos723Weight19Layouts.lean",
+    "theorems": [
+      "OrderTen.reject_triangle_keys",
+      "OrderTen.reject_pencil_keys",
+      "OrderTenWitnesses.completions"
+    ],
+    "title_en": "Weight-19 layouts in a projective plane of order ten",
+    "result_en": "Of 66 five-secant charts, 15 admit no 37-row three-secant system and 51 have explicit witnesses. Two of the latter fail an exterior-point count, leaving 49 charts for further tests."
   }
 ]

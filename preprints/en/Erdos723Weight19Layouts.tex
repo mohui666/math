@@ -1,0 +1,55 @@
+\documentclass[11pt]{article}
+\newif\ifChinese
+\Chinesefalse
+\usepackage{mathpaper}
+\begin{document}
+\paperTitle{Weight-19 layouts in a plane of order ten}{Erdős 723}{Finite geometry}
+\paperAbstract{Of 66 initial layouts of six five-secants, exactly 15 have no internal system of three-secants. The other 51 have explicit completions on the support. Two of these 51 contradict the incidence requirements outside the support. Lean checks both obstructions for arbitrary row and point labels, as well as the 51 witnesses.}
+
+\subhead{The graph left by the five-secants}
+Let $S$ be the support of a primitive weight-19 codeword in a hypothetical projective plane of order ten. We use the incidence profile supplied by the upstream reduction. The plane has 111 points and 111 lines, with 11 lines through each point. A $j$-secant meets $S$ in exactly $j$ points. There are 68 one-secants, 37 three-secants and six five-secants. If $d_j(x)$ counts the $j$-secants through $x$, then
+\begin{equation}\label{eq:degree}
+ d_3(x)+2d_5(x)=\begin{cases}9,&x\in S,\\4,&x\notin S.\end{cases}
+\end{equation}
+Join two of the 19 support points by an edge when they share no five-secant. Two five-secants meet in at most one point, so this graph has $\binom{19}{2}-6\binom{5}{2}=111$ edges. A pair of points determines a unique line. Its 37 three-secants must therefore partition these edges into 37 triangles.
+
+\begin{theorem}
+Number the 66 layouts from one in the order of the Left to Solve registry. The first two rows below give exactly the layouts with no triangle decomposition. The third row admits decompositions on the support but cannot extend to a plane with the stated profile.
+\end{theorem}
+\begin{center}\small
+\begin{tabular}{@{}llr@{}}\toprule
+Obstruction & Registry positions & Count\\\midrule
+Cut size & 12, 17, 19 & 3\\
+Partners at one vertex & 18, 21, 24, 25, 32, 33, 46, 50, 51, 60, 61, 62 & 12\\
+Exterior intersections & 2, 7 & 2\\\bottomrule
+\end{tabular}
+\end{center}
+\subhead{Fifteen internal obstructions}
+A triangle has at most two edges across any cut, so a decomposition implies a cut bound of $2\cdot37=74$. Using the zero-based support labels of the Lean file, layout 12 has 76 edges across $U=\{0,1,2,6,7,8,11,12,14,15\}$. The same set $U=\{0,1,2,3,4,5,11,12,13,14\}$ gives 78 and 76 edges in layouts 17 and 19, respectively.
+
+For the other twelve, fix a vertex $p$ and an independent set $X$ of its neighbours. Suppose the third point of any legal triangle on $px$, for $x\in X$, belongs to $Y$. Distinct $x$ need distinct partners, since otherwise the edge $py$ would occur twice. Hence $|X|\le |Y|$. In layout 18, for example, at $p=10$ the edges to $X=\{3,4\}$ both have 18 as their sole possible partner. The proof checks the adjacency and cardinality conditions for all twelve certificates.
+
+\newpage
+\subhead{Why two internal completions cannot extend}
+In layouts 2 and 7 the support point labelled 18 lies on no five-secant. By \eqref{eq:degree}, nine of its eleven incident lines are three-secants. Only two lines through it are available for other incidences. In each layout, the following pairs of five-secants meet outside $S$. Row labels are zero-based.
+\begin{center}
+\begin{tabular}{@{}cl@{}}\toprule
+Layout & Pairs meeting outside the support\\\midrule
+2 & $\{2,5\},\ \{3,5\},\ \{4,5\}$\\
+7 & $\{3,4\},\ \{3,5\},\ \{4,5\}$\\\bottomrule
+\end{tabular}
+\end{center}
+Write $q_1,q_2,q_3$ for these intersections. Each already lies on two five-secants. Equation \eqref{eq:degree} forces it to lie on exactly two five-secants and no three-secant. As the three pairs of rows differ, the three points are distinct. Any two of them share a five-secant that misses point 18. Their joins to 18 must therefore differ. These joins would give three distinct lines through 18 that are not three-secants, exceeding the available two.
+
+\subhead{The 51 witnesses and the scope of the calculation}
+For each surviving internal layout the source lists 37 triples $(p,q,r)$, encoded as $361p+19q+r$ for $0\le p<q<r<19$. The checker decodes them, sorts all 111 edges with multiplicity, and compares the result with the list of point pairs left uncovered by the five-secants. A SAT solver supplies the witnesses. Lean checks the equalities using the explicit integers.
+
+To apply the obstructions to arbitrary labels, first match the columns belonging to at least two five-secants. None of these columns can repeat, since two points would then share two lines. The five support incidences per row determine the number of columns belonging to that row alone. The total of 19 determines the number of empty columns. Matching each fibre gives a permutation of the support points from the original incidence matrix to the chosen chart. These two tests leave $66-15-2=49$ weight-19 layouts for further exclusion. The full computation proving nonexistence is described in the cited paper.
+
+\subhead{Sources}
+Lam, Thiel and Swiercz gave the original computational nonexistence proof. Bright, Cheung, Stevens, Kotsireas and Ganesh report in their SAT verification that 15 of the 66 initial layouts have no three-secant completion. The numbering here follows the upstream Lean representative list. All cuts, partner counts and witnesses can be checked in the accompanying source.
+
+\sources{\href{https://doi.org/10.1609/aaai.v35i5.16483}{Bright et al.}\enspace·\enspace
+\href{https://github.com/lefttosolve2/open-math-agents/blob/70902732591c01fb510691ee78f98888a5c1eb05/reductions/Erdos723.erdos_723.variants.leq_11.R1.H2.R2.H4.R1.H2.R2.lean}{The 66 representatives}\enspace·\enspace
+\href{https://github.com/mohui666/math/blob/main/lean/Proofs/Erdos723Weight19Layouts.lean}{Lean proof and witnesses}}
+\end{document}
