@@ -612,7 +612,7 @@
     "result": "增量向内、均值为 ±α 且方差同为 σ² 时，各时刻的绝对一阶矩不超过 (α²+σ²)/α。两种分布可不同，且可在零点有原子。",
     "result_en": "For inward increments with means ±α and common variance σ², every absolute first moment is at most (α²+σ²)/α. The laws may differ and may place mass at zero.",
     "source": "https://mathoverflow.net/questions/236296",
-    "archive": "https://github.com/mohui666/open-math-agents/blob/76c7cbe859c3237f9f521408fae40190cf9fd6f7/proofs/mo-236296.R1.H1.lean",
+    "archive": "https://github.com/mohui666/open-math-agents/blob/e8edef6d9699cc748ddcb0f104d411d364d97429/proofs/mo-236296.R1.H1.lean",
     "theorems": [
       "OMA.InwardWalk.inward_bound",
       "OMA.solution"
@@ -634,7 +634,7 @@
     "result": "递减紧集的不可见点对测度收敛，将 Jordan 区域猜想归约到有理多边形和周长逼近。对整个矩形切角族，求得唯一最优形状（相似意义下），并给出最优得分的严格有理界。",
     "result_en": "Invisible-pair mass converges for decreasing compact sets. The Jordan-region bound reduces to rational polygons and perimeter approximation. A separate analytic proof and rational certificate identify the unique optimal rectangular corner notch up to similarity.",
     "source": "https://mathoverflow.net/questions/261700",
-    "archive": "https://github.com/mohui666/open-math-agents/blob/76c7cbe859c3237f9f521408fae40190cf9fd6f7/reductions/mo-261700.R1.H2.R1.lean",
+    "archive": "https://github.com/mohui666/open-math-agents/blob/e8edef6d9699cc748ddcb0f104d411d364d97429/reductions/mo-261700.R1.H2.R1.lean",
     "theorems": [
       "OMA.R_mo_261700_R1_H2_R1.tendsto_invisiblePairs_of_antitone",
       "OMA.R_mo_261700_R1_H2_R1.main"
@@ -660,14 +660,14 @@
     "result": "在 Antamansid 两个基例之外，构造三种旧颜色、八个空点的十一顶点反例，并给出防止逆转的匹配条件。增加预着色顶点和成对空点，把反例扩展到全部 k≥3、b≥7。反例的顶点连通度可任意大，同时直径至多为三。",
     "result_en": "An eleven-vertex example with three old colors and eight blanks complements two witnesses of Antamansid. A matching condition prevents reversal. Palette and vacancy extensions give counterexamples for every k≥3 and b≥7. The witnesses can have arbitrarily high vertex connectivity and diameter at most three.",
     "source": "https://lefttosolve.com/p/wp-vertex-coloring-game.R1.H2.R2.H2",
-    "archive": "https://github.com/mohui666/open-math-agents/tree/76c7cbe859c3237f9f521408fae40190cf9fd6f7/research/wp-vertex-coloring-game",
+    "archive": "https://github.com/mohui666/open-math-agents/tree/e8edef6d9699cc748ddcb0f104d411d364d97429/research/wp-vertex-coloring-game",
     "theorems": [
       "VertexColoringSearch.decideWin_correct",
       "VertexColoringSearch.exact_counterexample_three",
       "VertexColoringSearch.exact_counterexample",
-      "VertexColoringSearch.eight_blank_witness",
       "ColorProtection.fresh_of_one_exception",
-      "ColorConnectivity.short_walk_after_deletion"
+      "ColorConnectivity.short_walk_after_deletion",
+      "SharedWaiting.even_wait"
     ],
     "submission_type": "Prior registered counterexamples, a new eleven-vertex witness and a sufficient condition for a winning fresh move.",
     "left_fork_pr": "https://github.com/mohui666/open-math-agents/pull/18",
@@ -686,7 +686,7 @@
     "result": "证明在新增顶点各自作为单点分支时，给定自子式模型可延拓的充要条件，并证明延拓保留真性。",
     "result_en": "Characterizes when a self-minor model extends across an arbitrary attachment with singleton branches at the new vertices, and proves that properness is preserved.",
     "source": "https://www.openproblemgarden.org/op/seymours_self_minor_conjecture",
-    "archive": "https://github.com/mohui666/open-math-agents/blob/76c7cbe859c3237f9f521408fae40190cf9fd6f7/research/opg-seymours-self-minor-conjecture/Attachment.lean",
+    "archive": "https://github.com/mohui666/open-math-agents/blob/e8edef6d9699cc748ddcb0f104d411d364d97429/research/opg-seymours-self-minor-conjecture/Attachment.lean",
     "theorems": [
       "MathArchive.SeymourAttachment.lift_model",
       "MathArchive.SeymourAttachment.lift_model_iff",
@@ -709,7 +709,7 @@
     "result": "固定内切圆和边数时，正多边形在每个同心圆上的占有弧长最小。对单纯形，由已有的局部有限测度定理推出任意旋转不变 Borel 测度的结论。Lean 验证平面角间隙不等式及其临界等号。",
     "result_en": "The regular tangential polygon minimizes the occupied length on each concentric circle. Compactness extends the locally finite simplex theorem to every rotation-invariant Borel measure. Lean verifies the planar angular-gap inequality and critical equality.",
     "source": "https://mathoverflow.net/questions/211376",
-    "archive": "https://github.com/mohui666/open-math-agents/tree/76c7cbe859c3237f9f521408fae40190cf9fd6f7/research/mo-211376",
+    "archive": "https://github.com/mohui666/open-math-agents/tree/e8edef6d9699cc748ddcb0f104d411d364d97429/research/mo-211376",
     "theorems": [
       "MathArchive.TangentialPolygonShells.uncovered_lower_bound",
       "MathArchive.TangentialPolygonShells.critical_equality"

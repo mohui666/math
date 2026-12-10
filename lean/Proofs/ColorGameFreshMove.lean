@@ -1,7 +1,7 @@
+import Proofs.ColorGameFreshMove.PairedWaiting
 import Proofs.ColorGameFreshMove.ResilientCore
 import Proofs.ColorGameFreshMove.AntamansidThree
 import Proofs.ColorGameFreshMove.AntamansidFour
-import Proofs.ColorGameFreshMove.EightBlanks
 
 namespace ColorProtection
 open OMA.S_wp_vertex_coloring_game Function

@@ -18,7 +18,7 @@ All other pairs are nonadjacent. Bob places fresh color $3$ on vertex $6$.
 Add a blank vertex $10$ adjacent precisely to $0,2,9$. On the resulting graph Alice wins from the original Bob-to-move state and loses from the fresh-color state.
 \end{proposition}
 \begin{proof}
-For each reachable position, evaluate a complete coloring as true and a blocked position as false. Otherwise take the disjunction of the child values on Alice's turn and the conjunction on Bob's turn. This recursion terminates because each legal move removes one vacancy. The following counts include terminal positions and identify repeated states reached in different orders. The companion certificate proves the recurrence equivalent to the registered inductive definition, then evaluates the two roots.
+For each reachable position, evaluate a complete coloring as true and a blocked position as false. Otherwise take the disjunction of the child values on Alice's turn and the conjunction on Bob's turn. This recursion terminates because each legal move removes one vacancy. The following counts include terminal positions and identify repeated states reached in different orders. The Lean proof identifies this recurrence with the registered game. Two Python implementations independently give the two outcomes for the eleven-vertex graph.
 \[
 \begin{array}{lrrrr}
  &\multicolumn{2}{c}{\text{original, Alice wins}}&
@@ -49,6 +49,6 @@ If Alice wins the original Bob-to-move position and at most one remaining vertex
 \begin{proof}
 Any later blocked vertex $x$ must have a neighbor colored $a$ for every $a\in L(x)$. These neighbors were originally blank, each was originally eligible to receive its assigned color, and none is $v$. Distinct colors require distinct neighbors, hence $x$ was covered. Immediately after the fresh move every remaining blank retains all its legal old colors and has at least one because Alice originally won. Alice first colors the sole covered vertex if there is one. Subsequently no legal sequence can block a vertex, so the finite board is completed.
 \end{proof}
-The Lean file verifies the three finite witnesses, the matching criterion and the length-three walk bound after deletions. The extensions in Theorem~2 follow from the game-tree arguments above.
+The Lean file verifies the two ten-vertex witnesses, the matching criterion and the length-three walk bound after deletions. The extensions in Theorem~2 follow from the game-tree arguments above.
 \sources{\href{https://lefttosolve.com/p/wp-vertex-coloring-game.R1.H2.R2.H2}{Registered partial-position problem}\enspace\textperiodcentered\enspace \href{https://github.com/lefttosolve2/open-math-agents/issues/244564}{Antamansid, obstruction report (244564)}}
 \end{document}
