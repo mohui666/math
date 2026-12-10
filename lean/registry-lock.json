@@ -1,5 +1,5 @@
 {
-  "revision": "a551c4a27c6c176437347d0dfa7a089d07986c3c",
+  "revision": "7252456d3487698905e62a722de0eaa4ba71d515",
   "files": {
     "reductions/oeis-a083557.R1.H2.R1.H1.R1.lean": "fdc6874a675c50717818876ce1e00b8d2d7afa743adfcf2b3c3fdadd5b8b911b",
     "reductions/oeis-a083557.R1.H2.R1.lean": "a64fb1bbe435159ab9e4cc236115567af941c6b562c83c333abd288e8645536c",
@@ -11,6 +11,7 @@
     "reductions/oeis-a217157.R1.H1.R2.H2.R1.lean": "5fc32838770bee50325c832e822e3760889b7d86679080d44b72eac2c18afd74",
     "reductions/oeis-a217157.R1.H1.R2.lean": "56c415f23cd4f6c921f6094623ca5ee34cc59abf05b55ccaf264434f551f48b1",
     "reductions/oeis-a217157.R1.lean": "fb942818ccdfcabdfd21a0c98e06e2467f7dce56900feff8bf8cdc45632decb6",
+    "reductions/oeis-a389368.R1.lean": "59fab95622850dc0639e016007149985928fedcebaf26c8f870154d03a574460",
     "statements/mo-244949.lean": "a07562a575e6beed066c1ee034fc72b6c3fb649ba0e426e405aca56d07a268d7",
     "statements/mo-301126.lean": "f5dc5e4b37bbb9a94ec0895d9bc0c70671dd5349aee3c0f6691679a224330ee8",
     "statements/mo-426220.lean": "0ddb221a403e420d909db484b3fce66e80f692722d7e89cc99223f92d6ba4fcc",
@@ -21,6 +22,7 @@
     "statements/oeis-a131617.lean": "ec365a20c18893dd3daa69c4d7eff89dda9342162a6791b0692d0a811a3424ef",
     "statements/oeis-a160433.lean": "c9ceae796bcfdb8a621387783f3455fb65692d3b8cd833abd856a58a28968638",
     "statements/oeis-a188484.lean": "0fda6d70e7491610085feaf1a8a94f3ac425976f996b19d89efaee333c87ee5e",
-    "statements/oeis-a217157.lean": "183030f7b97d5b9fa1481e6d80bca6d67502363228eac810dadb5b21ff245f01"
+    "statements/oeis-a217157.lean": "183030f7b97d5b9fa1481e6d80bca6d67502363228eac810dadb5b21ff245f01",
+    "statements/oeis-a389368.lean": "bc5458efdecc8df7ec926d34c7b8b0669040e7e83e6b38e9bbb455cb3d9ad426"
   }
 }

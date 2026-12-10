@@ -531,5 +531,27 @@
     "result_en": "Explicit prime values cover all 4,500 odd inputs from 1001 to 9999. A three-factor gap holds at every odd target, and both endpoints have witnesses.",
     "submission_type": "Partial result on a reduction step; the unrestricted existence claim remains open.",
     "left_fork_pr": "https://github.com/mohui666/open-math-agents/pull/14"
+  },
+  {
+    "module": "A389368OrbitReduction",
+    "problem": "A389368",
+    "section": "条件归约",
+    "title": "前 100 个起点的轨道归约",
+    "result": "54 个起点在 20 步内到达 1，其余 46 个在 66 步内到达 12 个代表值之一。原有限子题与这 12 个代表值均到达 1 等价。",
+    "source": "https://oeis.org/A389368",
+    "archive": "https://github.com/mohui666/open-math-agents/blob/6ad6e111741d205e18f5014272daa852eb5b358a/reductions/oeis-a389368.R1.H1.R1.lean",
+    "theorems": [
+      "OMA.R_oeis_a389368_R1_H1_R1.main",
+      "OMA.R_oeis_a389368_R1_H1_R1.necessary"
+    ],
+    "title_en": "A twelve-orbit reduction for the first 100 starting values",
+    "result_en": "54 starts reach 1 within 20 steps. The other 46 reach twelve representatives within 66 steps. Termination for these twelve is equivalent to the finite claim.",
+    "submission_type": "Conditional reduction of a registered step.",
+    "left_fork_pr": "https://github.com/mohui666/open-math-agents/pull/15",
+    "upstream_submission": {
+      "pr": "https://github.com/lefttosolve2/open-math-agents/pull/244600",
+      "file": "reductions/oeis-a389368.R1.H1.R1.lean",
+      "commit": "d6a4a4fef761e014c2e1e0d0a34ef30f69bbf15f"
+    }
   }
 ]
