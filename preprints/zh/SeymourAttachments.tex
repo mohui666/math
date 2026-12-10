@@ -1,0 +1,25 @@
+\documentclass[11pt]{article}
+\newif\ifChinese\Chinesetrue
+\usepackage{mathpaper}
+\begin{document}
+\paperTitle{图拼接后如何保留一个真子式}{Seymour 自子式问题}{图论}
+\paperAbstract{给定一个把图表示为自身子式的模型，在任意一批新顶点及其连边加入后，我们给出沿用原分支集、令每个新顶点自成一支的充要条件。若原模型是真子式，新模型也是真子式。}
+
+设简单图 $K$ 的顶点分为 $V$ 和 $W$，$V$ 上的诱导子图为 $G$。在 $G$ 的自子式模型中，每个顶点 $v$ 对应一个非空连通分支集 $B_v$。不同分支集互不相交，每条边 $uv$ 都能由连接 $B_u$ 和 $B_v$ 的一条边实现。模型若删去了顶点、收缩了边，或删去了分支之间多余的边，就给出真子式。
+
+\begin{theorem}\label{thm:attach}
+保留每个 $B_v$，并令每个 $w\in W$ 的分支集为 $\{w\}$。这族分支集是 $K$ 的自子式模型，当且仅当每条跨边 $vw$（$v\in V,w\in W$）均满足
+\begin{equation}\label{eq:port}
+B_v\cap N_K(w)\ne\varnothing.
+\end{equation}
+条件成立时，旧模型的真性传给新模型。
+\end{theorem}
+\begin{proof}
+旧分支集依然连通，且与新增的单点分支不交。$V$ 内的边由原模型实现，$W$ 内的边直接连接两个单点。跨边 $vw$ 必须接到唯一可用的终点 $w$，故恰好需要式 \eqref{eq:port}。旧模型中被删去的顶点依旧未被覆盖，含两个顶点的分支集仍有两个顶点。最后，$G$ 是诱导子图，所以旧分支间曾需删去的多余边在 $K$ 中仍为多余边。
+\end{proof}
+
+例如，取射线 $v_0v_1v_2\cdots$，把任意图仅经 $v_0$ 接到射线上。选 $B_{v_0}=\{v_0,v_1\}$，并令 $B_{v_i}=\{v_{i+1}\}$（$i\ge1$）。每条跨边的旧端点 $v_0$ 均在自己的分支中，故式 \eqref{eq:port} 成立。这样收缩第一条边后，任意复杂的附加图都可以原样保留。一般可数无限图是否总有真自子式仍待解决。
+
+\sources{\href{https://www.openproblemgarden.org/op/seymours_self_minor_conjecture}{原问题}\enspace\textperiodcentered\enspace
+\href{https://lefttosolve.com/p/opg-seymours-self-minor-conjecture}{登记命题}}
+\end{document}

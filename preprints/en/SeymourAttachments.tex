@@ -1,0 +1,25 @@
+\documentclass[11pt]{article}
+\newif\ifChinese\Chinesefalse
+\usepackage{mathpaper}
+\begin{document}
+\paperTitle{Extending self-minors across graph attachments}{Seymour's self-minor problem}{Graph theory}
+\paperAbstract{Given a self-minor model, we characterize when it extends after adjoining arbitrary vertices and edges while keeping the new vertices as singleton branches. The extension preserves properness.}
+
+Let $K$ be a simple graph with vertex partition $V\sqcup W$, and let $G$ be the subgraph induced by $V$. A self-minor model assigns to each vertex $v$ of $G$ a nonempty connected branch set $B_v$. Distinct branches are disjoint and every edge $uv$ is represented by an edge between $B_u$ and $B_v$. A proper model deletes a vertex, contracts an edge, or deletes a surplus edge between branches.
+
+\begin{theorem}\label{thm:attach}
+Retain the branches $B_v$ and assign the singleton $\{w\}$ to each $w\in W$. The resulting family is a self-minor model of $K$ if and only if every crossing edge $vw$, with $v\in V$ and $w\in W$, satisfies
+\begin{equation}\label{eq:port}
+B_v\cap N_K(w)\ne\varnothing.
+\end{equation}
+Under this condition a proper original model gives a proper extended model.
+\end{theorem}
+\begin{proof}
+The old branches remain connected and are disjoint from the singleton branches. Edges inside $V$ are realized by the original model, and edges inside $W$ by their endpoints. A crossing edge $vw$ has only one possible endpoint in the new branch, namely $w$, giving precisely \eqref{eq:port}. An omitted old vertex remains omitted, and any branch with two vertices retains them both. Finally, an edge between branches indexed by nonadjacent old vertices remains surplus because $G$ is induced in $K$.
+\end{proof}
+
+For example, attach an arbitrary graph to a ray $v_0v_1v_2\cdots$ using only $v_0$ on the ray. Take $B_{v_0}=\{v_0,v_1\}$ and $B_{v_i}=\{v_{i+1}\}$ for $i\ge1$. Each crossing edge is represented by itself. Contracting the first ray edge thus preserves the attached graph. Whether every countably infinite graph has a proper self-minor remains open.
+
+\sources{\href{https://www.openproblemgarden.org/op/seymours_self_minor_conjecture}{Original problem}\enspace\textperiodcentered\enspace
+\href{https://lefttosolve.com/p/opg-seymours-self-minor-conjecture}{Registered statement}}
+\end{document}

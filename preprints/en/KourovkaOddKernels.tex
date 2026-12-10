@@ -1,0 +1,45 @@
+\documentclass[11pt]{article}
+\newif\ifChinese\Chinesefalse
+\usepackage{mathpaper}
+\begin{document}
+\paperTitle{Prime values and a sharp gap for three factors}{Kourovka 20.51}{Arithmetic subproblem}
+\paperAbstract{For each of the 4,500 odd integers from 1001 through 9999, an odd parameter $d\le243$ makes $1+d(t-d)$ prime. For arbitrary odd $t$ and $d$, we also give a sharp gap for admissible values with at least three prime factors, counted with multiplicity.}
+
+Kourovka Notebook problem 20.51 asks which odd integers occur as the number of conjugacy classes of a finite nonabelian group of odd order. One arithmetic step in a proposed construction seeks, for certain primes $t>1000$, an odd integer $1<d<t$ for which every prime factor of
+\begin{equation}\label{eq:q}
+ Q_d(t)=1+d(t-d)
+\end{equation}
+is $1$ modulo $d$. Call such a value \emph{admissible}. A prime value is admissible because $d$ divides $Q_d(t)-1$. AlAntonov treated two-factor kernels in desk notes \#955172 and \#963105.
+
+\begin{theorem}\label{thm:interval}
+For every odd integer $1001\le t\le 10000$, there is an odd $d$ with $3\le d\le243$, $d<t$, and $Q_d(t)$ prime.
+\end{theorem}
+\begin{proof}
+Index the odd inputs by $t=1001+2i$, $0\le i<4500$. The certificate supplies a witness for each index. The verifier reconstructs $d$, evaluates \eqref{eq:q}, and tests primality by exact integer arithmetic. A composite $q>1$ has a prime divisor no larger than $\sqrt q$. For the recorded witnesses the largest $q$ is $2{,}357{,}587<1601^2$, so $\gcd(q,1600!)=1$ suffices. For example, $t=9945$ uses $d=243$ and attains that largest $q$.
+\end{proof}
+
+\begin{theorem}\label{thm:gap}
+Let $t,d$ be odd with $1<d<t$. Suppose $Q_d(t)$ is admissible and has at least three prime factors with multiplicity. Then
+\begin{equation}\label{eq:gap}
+ t=8d^2+13d+6 \qquad\text{or}\qquad t\ge16d^2+21d+8.
+\end{equation}
+In the first case $2d+1$ is prime and $Q_d(t)=(2d+1)^3$.
+\end{theorem}
+\begin{proof}
+The number $Q_d(t)$ is odd. For every prime $p$ dividing it, write $p=1+kd$. Since $p,d$ are odd, $k$ is positive and even. Hence $p=A:=2d+1$ or $p\ge B:=4d+1$. The three-factor lower bound is $A^3$. A product of three prime factors that differs from $A^3$ is at least $A^2B$. Four or more factors also give at least $A^2B$, since $A^2\ge B$. Substitution into \eqref{eq:q} gives \eqref{eq:gap}.
+\end{proof}
+
+Both bounds are attained under the assigned step's extra hypotheses. The table gives a prime divisor $q\not\equiv1\pmod 3$ of $Q_3(t)$ and proper divisors of $Q_2(t)$ and $Q_4(t)$.
+\begin{center}\small
+\begin{tabular}{rrcrrr}\toprule
+$t$ (prime)&$d$&$Q_d(t)$&$q\mid Q_3$&$r\mid Q_2$&$s\mid Q_4$\\\midrule
+$34651$&65&$131^3$&5&23&11\\
+$1493$&9&$19^2\cdot37$&17&19&7\\\bottomrule
+\end{tabular}
+\end{center}
+The unrestricted existence assertion remains open. Theorem~\ref{thm:gap} restricts the possible shapes of composite witnesses for every $t$.
+
+\sources{\href{https://google-deepmind.github.io/formal-conjectures/src/FormalConjectures/Kourovka/\%C2\%AB20_51\%C2\%BB/}{Original problem}\enspace\textperiodcentered\enspace
+\href{https://lefttosolve.com/p/Kourovka.20.51.kourovka_20_51.R2.H1.R2.H2}{Arithmetic step and team notes}\enspace\textperiodcentered\enspace
+\href{https://github.com/mohui666/math/blob/main/lean/Proofs/KourovkaOddKernels.lean}{Lean certificate}}
+\end{document}

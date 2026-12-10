@@ -1,0 +1,67 @@
+\documentclass[11pt]{article}
+\newif\ifChinese
+\Chinesetrue
+\usepackage{mathpaper}
+\begin{document}
+\paperTitle{外逼近下不可见点对的测度}{MathOverflow 261700}{几何概率}
+\paperAbstract{对单调递减的平面紧集，不可见点对的测度收敛到交集的相应测度。由此，猜想中的最优上界可归约为有理多边形上的估计和周长收敛的多边形外逼近。在整个矩形切角族中，除相似变换外，最优形状唯一，由正方形挖去一个正方形角得到。最大得分严格介于 0.1130961572 和 0.1130961573 之间。}
+
+设 $S\subset\mathbb R^2$ 为紧集，记 $I(S)=\{(x,y)\in S^2:[x,y]\not\subset S\}$，其四维勒贝格测度为 $M(S)$。对面积 $A>0$、周长 $L$ 的 Jordan 区域，独立均匀取两点时，不可见概率为 $q=M(S)/A^2$。猜想中的上界写作 $16\pi M(S)\le L^2A$。
+
+\begin{theorem}
+若紧集 $P_n$ 单调递减且交为 $S$，则 $M(P_n)\to M(S)$。
+\end{theorem}
+\begin{proof}
+令 $B_n=S^2\cap I(P_n)$，$D_n=P_n^2\mathbin{\backslash} S^2$。若两端在 $S$ 内的线段经过 $S=\bigcap_nP_n$ 外一点，则自某项起该点落在每个 $P_n$ 外。因此 $B_n\uparrow I(S)$，同时 $D_n\downarrow\varnothing$。各 $D_n$ 可测，且 $P_0^2$ 的测度有限。由包含关系
+\[
+ B_n\subset I(P_n)\subset I(S)\cup D_n
+\]
+和测度的单调连续性可得结论。对任意闭集 $K$，线段只要经过 $K$ 外一点，就必在某个有理插值参数处经过 $K$ 外，由此可知 $I(K)$ 可测。
+\end{proof}
+
+因此，只需证明有理顶点 Jordan 多边形满足上界，并把任意目标区域用包含它的有理多边形 $P_n$ 递减逼近，且 $L(P_n)\to L(S)$。面积也从上方收敛，在多边形不等式中取极限即得结论。这两项仍是归约假设。Baur 的引理 7.1 给出了周长收敛的嵌套解析边界外逼近。
+
+\paragraph{矩形角部缺口}
+对边长为 $W,H$ 的矩形，从右上角挖去宽、高占比分别为 $c,d\in(0,1)$ 的矩形。剩余图形的面积为 $A=WH(1-cd)$，周长为 $L=2(W+H)$。只有分处两条外臂的点才可能互不可见，两臂面积分别为 $WHc(1-d)$ 和 $WHd(1-c)$。令 $s=\sqrt{cd}$。利用 $(1-c)(1-d)\le(1-s)^2$ 和 $4WH\le(W+H)^2$，可得
+\[
+ \frac{4\pi A}{L^2}q\le \frac{\pi}{2}\frac{s^2(1-s)}{1+s}
+ \le \frac{\pi}{2}\left(\frac{\sqrt5-1}{2}\right)^5 < 0.142 .
+\]
+有理因子的导数与 $1-s-s^2$ 同号。此处对缺口的计算独立于 Lean 归约。
+
+\sources{\href{https://mathoverflow.net/questions/261700}{O'Rourke 原题}\enspace\textperiodcentered\enspace
+\href{https://github.com/lefttosolve2/open-math-agents/blob/584860399082770758b714b9f94613a65358456f/reductions/mo-261700.R1.lean}{题库登记的上界}\enspace\textperiodcentered\enspace
+\href{https://arxiv.org/html/2612.01944v2\#S7}{Baur 引理 7.1}}
+\newpage
+\section*{矩形缺口族的唯一最优形状}
+O'Rourke 曾数值研究对称 L 形。现在让外框和缺口的长宽均可变化，并在相似变换及角部选择的意义下确定等号情形。记 $u=cd$、$v=(1-c)(1-d)$、$k=v/u$。以凹顶点为原点，分属两臂的点写为 $(a,-b)$ 和 $(-e,f)$。线段离开区域当且仅当 $af>be$。把四个独立坐标各自归一化到 $[0,1]$，该事件概率为 $Q(k)=\Pr(Z_1>kZ_2)$，其中 $Z_1,Z_2$ 相互独立，各自是两个独立均匀数之积。每个乘积在 $(0,1)$ 上的分布函数为 $z(1-\log z)$。对其密度 $-\log z$ 积分，并在 $k>1$ 时交换两个乘积，得
+\[
+ Q(k)=
+ \begin{cases}
+ 1-k(2-\log k)/4,&0<k\le1,\\
+ (2+\log k)/(4k),&k\ge1.
+ \end{cases}
+\]
+乘以两点分居两臂的概率 $2uv/(1-u)^2$ 即得 $q$。于是得分为
+\[
+ \frac{2\pi WH}{(W+H)^2}\,\frac{u^2 kQ(k)}{1-u}.
+\]
+第一个因子恰在 $W=H$ 时最大。函数 $kQ(k)$ 在 $(0,1]$ 上的导数为 $1-k(3-2\log k)/4\ge1/4$，在 $[1,\infty)$ 上的导数为 $1/(4k)>0$。固定 $u$ 时，$v=1-c-d+u$ 恰在 $c=d=\sqrt u$ 时最大。因此最优外框与缺口必定都是正方形。
+
+令 $x=(1-c)/c$，$t=\log x$。此时得分为
+\[
+ P(x)=\frac{\pi}{2}\frac{xQ(x^2)}{(1+x)^2(2+x)}.
+\]
+由于 $\log(a+e^t)$ 对 $a>0$ 严格凸，有理因子的对数关于 $t$ 严格凹。当 $t\le0$ 时，$Q(e^{2t})=1-(1-t)e^{2t}/2$ 是正的凹函数，其二阶导数为 $2te^{2t}$。当 $t\ge0$ 时，$\log Q(e^{2t})=\log(1+t)-2t-\log 2$ 也凹。零点左右的一阶对数导数相同。因此 $\log P(e^t)$ 严格凹，又因得分在两端都趋于零，最大点唯一。
+
+当 $x<1$ 时，关于 $t$ 的对数导数为
+\[
+ 1-\frac{2x}{1+x}-\frac{x}{2+x}
+ -\frac{x^2(1-2\log x)}{2-x^2(1-\log x)} .
+\]
+对数和 $\pi$ 的有理区间运算表明，导数在 $0.39762480870$ 处为正，在 $0.39762480872$ 处为负。将最大点限制在此区间内，可得
+\[
+ 0.1130961572<\max P<0.1130961573 .
+\]
+最优缺口边长约占外框边长的 $0.715499606$。区间证书对对数采用反双曲正切级数，对 $\pi$ 采用 Machin 的反正切恒等式。
+\end{document}

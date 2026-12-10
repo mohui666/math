@@ -1,0 +1,43 @@
+\documentclass[11pt]{article}
+\newif\ifChinese\Chinesefalse
+\usepackage{mathpaper}
+\begin{document}
+\paperTitle{An eight-cycle at the two smallest orders}{Erdős 64}{Rooted graphs}
+\paperAbstract{Let $r$ have degree $d$ in a graph of minimum degree at least three. If its neighborhood is independent, the graph is $4$-cycle-free and deleting $r$ makes it bipartite, then both orders $3d+1$ and $3d+2$ force an eight-cycle. This reduces the mixed-neighborhood problem to two classes of graphs.}
+
+\begin{theorem}
+Let $G$ be a finite simple graph of order $n$, with minimum degree at least three. Suppose $d=\deg(r)$, $N(r)$ is independent, $G$ has no $4$-cycle, and $G-r$ is bipartite. If $n\le3d+2$, then $G$ contains a simple cycle of length eight.
+\end{theorem}
+\begin{proof}
+Each $u\in N(r)$ has at least two neighbors outside $\{r\}\cup N(r)$. Choose two of them and call $u$ their parent. Two distinct parents cannot share a child, since together with $r$ they would give a $4$-cycle. Thus we have chosen $2d$ distinct children and
+\begin{equation}\label{eq:range}
+  3d+1\le n\le 3d+2.
+\end{equation}
+At most one vertex outside the root and its neighbors is unchosen. Any vertex there is adjacent to at most one vertex of $N(r)$, again by exclusion of $4$-cycles. The induced graph on all vertices outside $\{r\}\cup N(r)$ therefore has minimum degree at least two. It contains a cycle, which is even because $G-r$ is bipartite. Write its vertices as $x_0,\ldots,x_{L-1}$, starting at the exceptional vertex if it lies on the cycle.
+
+A four-edge path of children $y_0,\ldots,y_4$ whose endpoints have different parents $p_0,p_4$ gives the simple eight-cycle
+\begin{equation}\label{eq:octagon}
+  r,p_0,y_0,y_1,y_2,y_3,y_4,p_4,r.
+\end{equation}
+If $L\ge10$, the nine successive vertices $x_1,\ldots,x_9$ are children. To avoid \eqref{eq:octagon}, $x_1,x_5,x_9$ would all have the same parent, though only two children were chosen per parent. If $L=6$, use $x_1,\ldots,x_5$. A shared parent of $x_1$ and $x_5$ gives a $4$-cycle with $x_0$, whereas different parents give \eqref{eq:octagon}. The case $L=4$ is excluded, and $L=8$ is already the desired cycle.
+\end{proof}
+
+\newpage
+\subhead{Two remaining cases for the mixed-neighborhood problem}
+Call a simple cycle of length $2^k$, $k\ge2$, a \emph{dyadic cycle}. The registered problem concerns finite simple graphs with a root $r$ of degree $d\ge4$, minimum degree at least three, no $4$-cycle, independent $N(r)$, and $n\ge3d+1$. Each edge outside $r$ has a degree-three endpoint. Either $d=4$ or all neighbors of $r$ have degree three. Some proper two-coloring of $G-r$ assigns each color to at least two neighbors of $r$. The problem asks whether every such graph has a dyadic cycle.
+
+\begin{theorem}
+The registered problem follows if every graph in each of the following two classes has a dyadic cycle.
+\begin{itemize}
+\item[$H_1$.] A finite nonempty bipartite graph of minimum degree at least three. Every nonempty proper induced subgraph has a vertex of degree at most two within that subgraph. Every vertex has a degree-three neighbor. There are no cycles of length four or eight, and $n\ge3\deg(v)+3$ for every vertex $v$.
+\item[$H_2$.] A graph with all the registered hypotheses, with $n\ge3d+3$, that is nonbipartite and has $G-r$ 2-degenerate. The latter condition means that each nonempty induced subgraph of $G-r$ has a vertex of degree at most two.
+\end{itemize}
+\end{theorem}
+\begin{proof}
+First suppose a finite nonempty bipartite graph of minimum degree at least three has no dyadic cycle. Choose a nonempty induced subgraph $B$ of least order with minimum degree at least three. Its proper nonempty induced subgraphs each have a vertex of degree at most two. For any $v\in V(B)$, such a vertex in $B-v$ had degree at least three in $B$, so it was adjacent to $v$ and had degree exactly three. There are no $4$- or $8$-cycles in $B$. A bipartition makes every vertex neighborhood independent and remains proper after deleting a vertex. Theorem~1 therefore gives $|V(B)|\ge3\deg_B(v)+3$ for every $v$. This places $B$ in $H_1$, a contradiction.
+
+Now take a graph satisfying the registered hypotheses. Theorem~1 covers $n\le3d+2$ directly. If $G$ is bipartite, the preceding argument applies. If $G-r$ has a nonempty induced subgraph of minimum degree at least three, that subgraph is bipartite and its dyadic cycle is also a cycle of $G$. In the remaining case $n\ge3d+3$, $G$ is nonbipartite, and $G-r$ is 2-degenerate. This is exactly $H_2$.
+\end{proof}
+\sources{\href{https://www.erdosproblems.com/64}{Erdős problem 64}\enspace\textperiodcentered\enspace
+\href{https://github.com/lefttosolve2/open-math-agents/pull/125835}{Registered mixed-neighborhood problem (PR 125835)}}
+\end{document}
