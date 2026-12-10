@@ -1,5 +1,7 @@
 # 十阶射影平面的 66 种权重 19 构型
 
+对阶数不超过 11 的有限射影平面，Lean 证明了其阶数是素数幂或等于 10。补充模块组合了登记归约及阶数 6 的排除证明。以下检查点处理剩余的十阶情形。[补充 Lean 证明](../../lean/Proofs/Erdos723Weight19Layouts/OrderTenRemaining.lean) · [上游登记归约](https://github.com/lefttosolve2/open-math-agents/blob/main/reductions/Erdos723.erdos_723.variants.leq_11.R1.lean)
+
 A1 指六条五割线与 19 个支撑点的关联矩阵。A2 指同一支撑上的 37 条三割线，它们恰好覆盖 A1 留下的 111 个点对。逐项结果使用上游登记号，同时给出论文号。[全部 66 种明细](charts.tsv) · [两套编号的显式置换](labels.tsv) · [Lean 源码](https://github.com/mohui666/math/blob/main/lean/Proofs/Erdos723Weight19Layouts.lean)
 
 | 检验 | 已得到的结论 | 验证方式 |

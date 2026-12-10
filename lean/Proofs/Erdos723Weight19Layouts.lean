@@ -1,4 +1,5 @@
 import Mathlib
+import Proofs.Erdos723Weight19Layouts.OrderTenRemaining
 
 /-! # Order-ten projective planes and the 66 weight-19 A1 charts
 
