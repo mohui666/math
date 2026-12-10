@@ -1,0 +1,43 @@
+\documentclass[11pt]{article}
+\newif\ifChinese
+\Chinesetrue
+\usepackage{mathpaper}
+\begin{document}
+\paperTitle{把前 100 条轨道归约到 12 条}{OEIS A389368}{条件归约}
+\paperAbstract{迭代 A389368 时，从 $1$ 到 $100$ 的起点中，有 $54$ 个在至多 $20$ 步内到达 $1$。其余 $46$ 条轨道都在至多 $66$ 步内到达表中的某个起点。由此，证明这 $12$ 个起点均可到达 $1$，就足以解决整个区间。}
+
+记 $\nu_p(t)$ 为素数 $p$ 在正整数 $t$ 中的指数。对 $n\ge 1$，令 $b(n)=3n-2$（$n$ 为奇数）或 $3n-1$（$n$ 为偶数）。定义
+\begin{equation}\label{eq:map}
+ T(n)=5b(n)+1,\qquad
+ a(n)=\frac{T(n)}{2^{\nu_2(T(n))}\,3^{\nu_3(T(n))}} .
+\end{equation}
+例如 $b(6)=17$，故 $T(6)=86$，第一步为 $a(6)=43$。每做一步，所得值都与 $6$ 互素。若 $\gcd(x,6)=1$，则 $x$ 为奇数，$T(x)=3(5x-3)$ 且 $3\nmid 5x-3$，故
+\begin{equation}\label{eq:odd}
+                 a(x)=(5x-3)/2^{\nu_2(5x-3)} .
+\end{equation}
+
+记 $a^{[j]}$ 为 $a$ 的 $j$ 次迭代（$a^{[0]}$ 为恒等映射），记 $P(x)$ 表示存在 $j\ge0$ 使 $a^{[j]}(x)=1$。在下表中，沿轨道首次遇到任一列出值即停止。末列给出各组停止步数的最大值。
+\begin{center}\small
+\begin{tabular}{@{}llrr@{}}
+\toprule
+组别 & 停止值 & 起点数 & 最多步数\\
+\midrule
+已达 $1$ & $1$ & $54$ & $20$\\
+区间内 $I$ & $38,49,58,66,86,88,97$ & $17$ & $66$\\
+区间外 $O$ & $313,523,553,613,673$ & $29$ & $22$\\
+\bottomrule
+\end{tabular}
+\end{center}
+\begin{theorem}
+若对所有 $s\in I$ 都有 $P(s)$，且对所有 $s\in O$ 都有 $P(s)$，则每个 $1\le n\le100$ 都满足 $P(n)$。
+\end{theorem}
+\begin{proof}
+对每个 $n=1,\ldots,100$，从 $x=n$ 开始，反复按 \eqref{eq:map} 除尽 $2$ 和 $3$，直至 $x\in\{1\}\cup I\cup O$。计入零步，所得停点和步数按上表汇总。逐边可用整数等式复核。若 $T(x)=2^u3^v y$ 且 $\gcd(y,6)=1$，则 $a(x)=y$。全部路径共用到 $248$ 条不同的边，最大轨道值为 $3\,357\,031$。设起点经 $j$ 步到达 $s$。若 $s=1$，已经得到 $P(n)$。若 $s\ne1$，由相应假设取 $k$ 使 $a^{[k]}(s)=1$，便有 $a^{[j+k]}(n)=1$。
+\end{proof}
+
+反过来，$I$ 中七个数本身就在原区间内，$O$ 中五个数依次是 $42,70,74,82,90$ 的一步像。因 $a(1)=1$，若起点能到达 1，其一步像也能到达 1。故两组假设合起来与原有限命题等价。它们是否成立仍待证明。
+
+\sources{\href{https://oeis.org/A389368}{OEIS A389368}\enspace\textperiodcentered\enspace
+\href{https://github.com/lefttosolve2/open-math-agents/blob/7252456d3487698905e62a722de0eaa4ba71d515/reductions/oeis-a389368.R1.lean}{上游有限子题}\enspace\textperiodcentered\enspace
+\href{https://github.com/lefttosolve2/open-math-agents/blob/7252456d3487698905e62a722de0eaa4ba71d515/reductions/oeis-a389368.R2.lean}{上游的奇数递推公式}}
+\end{document}

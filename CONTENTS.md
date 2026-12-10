@@ -2,8 +2,8 @@
 
 [中文首页](README.md) · [English home](README.en.md)
 
-26 份 Lean 文件，涉及 14 道原题。中英文稿使用相同的命题和公式编号。
-Each of the 26 Lean files has two separately typeset editions. The collection covers 14 source problems.
+27 份 Lean 文件，涉及 15 道原题。中英文稿使用相同的命题和公式编号。
+Each of the 27 Lean files has two separately typeset editions. The collection covers 15 source problems.
 
 ## 一般性结果 · General results
 
@@ -43,6 +43,7 @@ Each of the 26 Lean files has two separately typeset editions. The collection co
 | **最大素因子迭代的三步与四步下降**<br>Three- and four-step descent in a greatest-prime-factor iteration<br>在指定分支中证明短程下降，把余下情况归约到两种素数链。<br>Two prime-chain hypotheses suffice for the remaining descent cases of the parent step. | [PDF](preprints/zh/A083557Descent.pdf) · [TeX](preprints/zh/A083557Descent.tex) | [PDF](preprints/en/A083557Descent.pdf) · [TeX](preprints/en/A083557Descent.tex) | [.lean](lean/Proofs/A083557Descent.lean) | [OEIS A083557](https://oeis.org/A083557) · [提交版本 / Snapshot](https://github.com/mohui666/open-math-agents/blob/e5755bfd64c08343d9be330657ae240998f30e3d/reductions/oeis-a083557.R1.H2.R1.H1.R1.H2.R1.lean) |
 | **阶乘之后的素数与合数偏移**<br>Prime gaps and composite offsets above a factorial<br>证明有任意大的素数具有合数偏移，并将首个素数的偏移问题归约到两类。<br>Arbitrarily large primes have composite offset. Two prime-gap hypotheses suffice for the first-offset claim. | [PDF](preprints/zh/A160433PrimeOffsets.pdf) · [TeX](preprints/zh/A160433PrimeOffsets.tex) | [PDF](preprints/en/A160433PrimeOffsets.pdf) · [TeX](preprints/en/A160433PrimeOffsets.tex) | [.lean](lean/Proofs/A160433PrimeOffsets.lean) | [OEIS A160433](https://oeis.org/A160433) · [提交版本 / Snapshot](https://github.com/mohui666/open-math-agents/blob/e5755bfd64c08343d9be330657ae240998f30e3d/reductions/oeis-a160433.R1.H1.R1.lean) |
 | **幂的相邻重复数字与剩余类**<br>Adjacent equal digits in small powers<br>证明指定分支的 15,625 个子类中，15,623 类在前 15 次幂内有相邻重复数字。<br>Covers 15,623 of the 15,625 subclasses in the specified branch using exponents at most 15. | [PDF](preprints/zh/A217157RepeatedDigits.pdf) · [TeX](preprints/zh/A217157RepeatedDigits.tex) | [PDF](preprints/en/A217157RepeatedDigits.pdf) · [TeX](preprints/en/A217157RepeatedDigits.tex) | [.lean](lean/Proofs/A217157RepeatedDigits.lean) | [OEIS A217157](https://oeis.org/A217157) · [提交版本 / Snapshot](https://github.com/mohui666/open-math-agents/blob/e5755bfd64c08343d9be330657ae240998f30e3d/reductions/oeis-a217157.R1.H1.R2.H2.R1.H2.R1.lean) |
+| **前 100 个起点的轨道归约**<br>A twelve-orbit reduction for the first 100 starting values<br>54 个起点在 20 步内到达 1，其余 46 个在 66 步内到达 12 个代表值之一。原有限子题与这 12 个代表值均到达 1 等价。<br>54 starts reach 1 within 20 steps. The other 46 reach twelve representatives within 66 steps. Termination for these twelve is equivalent to the finite claim. | [PDF](preprints/zh/A389368OrbitReduction.pdf) · [TeX](preprints/zh/A389368OrbitReduction.tex) | [PDF](preprints/en/A389368OrbitReduction.pdf) · [TeX](preprints/en/A389368OrbitReduction.tex) | [.lean](lean/Proofs/A389368OrbitReduction.lean) | [OEIS A389368](https://oeis.org/A389368) · [提交版本 / Snapshot](https://github.com/mohui666/open-math-agents/blob/6ad6e111741d205e18f5014272daa852eb5b358a/reductions/oeis-a389368.R1.H1.R1.lean) · [个人 Left 分叉 PR / Left fork PR](https://github.com/mohui666/open-math-agents/pull/15) · [上游 PR / Upstream PR](https://github.com/lefttosolve2/open-math-agents/pull/244600) |
 
 ## 既有结果的形式化改写 · Formalizations of known results
 

@@ -1,0 +1,43 @@
+\documentclass[11pt]{article}
+\newif\ifChinese
+\Chinesefalse
+\usepackage{mathpaper}
+\begin{document}
+\paperTitle{Reducing the first 100 orbits to twelve}{OEIS A389368}{Conditional reduction}
+\paperAbstract{Under iteration of A389368, $54$ of the first $100$ starting values reach $1$ in at most $20$ steps. Each of the other $46$ reaches one of twelve specified values in at most $66$ steps. Proving that these twelve reach $1$ would settle the entire range.}
+
+Write $\nu_p(t)$ for the exponent of a prime $p$ in a positive integer $t$. For $n\ge 1$, let $b(n)=3n-2$ for odd $n$ and $b(n)=3n-1$ for even $n$. Define
+\begin{equation}\label{eq:map}
+ T(n)=5b(n)+1,\qquad
+ a(n)=\frac{T(n)}{2^{\nu_2(T(n))}\,3^{\nu_3(T(n))}} .
+\end{equation}
+For example, $b(6)=17$ and $T(6)=86$, so the first step gives $a(6)=43$. Every output is coprime to $6$. If $\gcd(x,6)=1$, then $x$ is odd, $T(x)=3(5x-3)$ and $3\nmid 5x-3$. Hence
+\begin{equation}\label{eq:odd}
+                 a(x)=(5x-3)/2^{\nu_2(5x-3)} .
+\end{equation}
+
+Write $a^{[j]}$ for the $j$-fold iterate, with $a^{[0]}$ the identity, and let $P(x)$ mean that $a^{[j]}(x)=1$ for some $j\ge0$. In the table, stop each orbit when it first hits any listed value. The last column gives the largest stopping time in each group.
+\begin{center}\small
+\begin{tabular}{@{}llrr@{}}
+\toprule
+Group & Stopping values & Starts & Max.\ steps\\
+\midrule
+Reached $1$ & $1$ & $54$ & $20$\\
+Inside the range, $I$ & $38,49,58,66,86,88,97$ & $17$ & $66$\\
+Outside the range, $O$ & $313,523,553,613,673$ & $29$ & $22$\\
+\bottomrule
+\end{tabular}
+\end{center}
+\begin{theorem}
+If $P(s)$ holds for every $s\in I$ and $P(s)$ holds for every $s\in O$, then $P(n)$ holds for every $1\le n\le100$.
+\end{theorem}
+\begin{proof}
+For each $n=1,\ldots,100$, start at $x=n$ and use \eqref{eq:map} to strip all factors of $2$ and $3$ until $x\in\{1\}\cup I\cup O$. Counting an initial hit as zero steps gives the table. One verifies each edge using integers. If $T(x)=2^u3^v y$ and $\gcd(y,6)=1$, then $a(x)=y$. The paths use $248$ distinct edges, and the largest value visited is $3\,357\,031$. Suppose $a^{[j]}(n)=s$. If $s=1$, then $P(n)$ holds. Otherwise the corresponding hypothesis provides $k$ with $a^{[k]}(s)=1$, so $a^{[j+k]}(n)=1$.
+\end{proof}
+
+Conversely, the seven elements of $I$ lie in the original interval. The five elements of $O$ are the respective one-step images of $42,70,74,82,90$. As $a(1)=1$, reaching 1 from a starting value also implies reaching 1 from its image. Thus the two hypotheses together are equivalent to the finite claim. They remain open.
+
+\sources{\href{https://oeis.org/A389368}{OEIS A389368}\enspace\textperiodcentered\enspace
+\href{https://github.com/lefttosolve2/open-math-agents/blob/7252456d3487698905e62a722de0eaa4ba71d515/reductions/oeis-a389368.R1.lean}{Upstream finite subproblem}\enspace\textperiodcentered\enspace
+\href{https://github.com/lefttosolve2/open-math-agents/blob/7252456d3487698905e62a722de0eaa4ba71d515/reductions/oeis-a389368.R2.lean}{Upstream odd recurrence}}
+\end{document}
