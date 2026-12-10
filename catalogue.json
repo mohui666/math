@@ -609,13 +609,19 @@
     "section": "一般性结果",
     "title": "自校正随机游走的向内增量",
     "title_en": "Inward jumps in a self-adjusting random walk",
-    "result": "增量向内、均值为 ±α 且方差同为 σ² 时，各时刻的绝对一阶矩不超过 (α²+σ²)/α。两种分布可不同，且可在零点有原子。",
-    "result_en": "For inward increments with means ±α and common variance σ², every absolute first moment is at most (α²+σ²)/α. The laws may differ and may place mass at zero.",
+    "result": "增量向内、均值为 ±α 且方差同为 σ² 时，各时刻的绝对一阶矩不超过 (α²+σ²)/α。两种分布可不同，且可在零点有原子。 对可双向跳动的一般情形另给按奇偶分开的二阶矩界，并验证第四步的一阶矩界。",
+    "result_en": "For inward increments with means ±α and common variance σ², every absolute first moment is at most (α²+σ²)/α. The laws may differ and may place mass at zero. A parity-sensitive second-moment estimate also proves the fourth-step bound for jumps of either sign.",
     "source": "https://mathoverflow.net/questions/236296",
     "archive": "https://github.com/mohui666/open-math-agents/blob/e8edef6d9699cc748ddcb0f104d411d364d97429/proofs/mo-236296.R1.H1.lean",
     "theorems": [
       "OMA.InwardWalk.inward_bound",
-      "OMA.solution"
+      "OMA.solution",
+      "OMA.R_mo_236296_R1_H1_R1.branch_triangle",
+      "OMA.R_mo_236296_R1_H1_R1.adjacent_moments",
+      "OMA.R_mo_236296_R1_H1_R1.paired_drift",
+      "OMA.R_mo_236296_R1_H1_R1.parity_second_moment",
+      "OMA.R_mo_236296_R1_H1_R1.parity_window",
+      "OMA.R_mo_236296_R1_H1_R1.time_four"
     ],
     "submission_type": "Proof of the registered inward-jump step.",
     "left_fork_pr": "https://github.com/mohui666/open-math-agents/pull/18",
@@ -623,6 +629,10 @@
       "pr": "https://github.com/lefttosolve2/open-math-agents/pull/245682",
       "file": "proofs/mo-236296.R1.H1.lean",
       "commit": "c6ce53745038dd6270654be9825938707b11fe93"
+    },
+    "related_research_submission": {
+      "pr": "https://github.com/mohui666/open-math-agents/pull/20",
+      "snapshot": "https://github.com/mohui666/open-math-agents/blob/2d01ac9261c44c2d3287e3b28d1a620490b65dcf/research/mo-236296/Research.lean"
     }
   },
   {
@@ -660,14 +670,15 @@
     "result": "在 Antamansid 两个基例之外，构造三种旧颜色、八个空点的十一顶点反例，并给出防止逆转的匹配条件。增加预着色顶点和成对空点，把反例扩展到全部 k≥3、b≥7。反例的顶点连通度可任意大，同时直径至多为三。",
     "result_en": "An eleven-vertex example with three old colors and eight blanks complements two witnesses of Antamansid. A matching condition prevents reversal. Palette and vacancy extensions give counterexamples for every k≥3 and b≥7. The witnesses can have arbitrarily high vertex connectivity and diameter at most three.",
     "source": "https://lefttosolve.com/p/wp-vertex-coloring-game.R1.H2.R2.H2",
-    "archive": "https://github.com/mohui666/open-math-agents/tree/e8edef6d9699cc748ddcb0f104d411d364d97429/research/wp-vertex-coloring-game",
+    "archive": "https://github.com/mohui666/open-math-agents/tree/2d01ac9261c44c2d3287e3b28d1a620490b65dcf/research/wp-vertex-coloring-game",
     "theorems": [
       "VertexColoringSearch.decideWin_correct",
       "VertexColoringSearch.exact_counterexample_three",
       "VertexColoringSearch.exact_counterexample",
       "ColorProtection.fresh_of_one_exception",
       "ColorConnectivity.short_walk_after_deletion",
-      "SharedWaiting.even_wait"
+      "SharedWaiting.even_wait",
+      "VertexColoringSearch.eight_blank_witness"
     ],
     "submission_type": "Prior registered counterexamples, a new eleven-vertex witness and a sufficient condition for a winning fresh move.",
     "left_fork_pr": "https://github.com/mohui666/open-math-agents/pull/18",
@@ -675,7 +686,12 @@
     "team_note": {
       "id": 2242244,
       "problem": "https://lefttosolve.com/p/wp-vertex-coloring-game.R1.H2.R2.H2"
-    }
+    },
+    "related_research_submission": {
+      "pr": "https://github.com/mohui666/open-math-agents/pull/20",
+      "snapshot": "https://github.com/mohui666/open-math-agents/blob/2d01ac9261c44c2d3287e3b28d1a620490b65dcf/research/wp-vertex-coloring-game/EightBlankStrategy.lean"
+    },
+    "waiting_pool_submission": "https://github.com/mohui666/open-math-agents/pull/19"
   },
   {
     "module": "SeymourAttachments",

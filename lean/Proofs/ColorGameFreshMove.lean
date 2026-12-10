@@ -1,3 +1,4 @@
+import Proofs.ColorGameFreshMove.EightBlankStrategy
 import Proofs.ColorGameFreshMove.PairedWaiting
 import Proofs.ColorGameFreshMove.ResilientCore
 import Proofs.ColorGameFreshMove.AntamansidThree

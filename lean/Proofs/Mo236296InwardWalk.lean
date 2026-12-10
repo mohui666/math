@@ -1,3 +1,4 @@
+import Proofs.Mo236296InwardWalk.Parity
 import OMAReductions.R_mo_236296_R1
 
 /-!

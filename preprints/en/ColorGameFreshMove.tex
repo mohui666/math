@@ -1,6 +1,7 @@
 \documentclass[11pt]{article}
 \newif\ifChinese\Chinesefalse
 \usepackage{mathpaper}
+\geometry{top=20mm,bottom=20mm,left=24mm,right=24mm}
 \begin{document}
 \paperTitle{A fresh color can reverse a winning position}{Vertex coloring game}{An eight-vacancy witness and a matching criterion}
 \paperAbstract{For every palette size $k\ge3$ and every vacancy count $b\ge7$, a partially colored graph admits a Bob move in a fresh color which reverses the outcome. The same holds for $k\ge4$, $b=6$. We give an eleven-vertex witness for the three-color, eight-vacancy case, and a local matching condition which prevents reversal.}
@@ -18,7 +19,7 @@ All other pairs are nonadjacent. Bob places fresh color $3$ on vertex $6$.
 Add a blank vertex $10$ adjacent precisely to $0,2,9$. On the resulting graph Alice wins from the original Bob-to-move state and loses from the fresh-color state.
 \end{proposition}
 \begin{proof}
-For each reachable position, evaluate a complete coloring as true and a blocked position as false. Otherwise take the disjunction of the child values on Alice's turn and the conjunction on Bob's turn. This recursion terminates because each legal move removes one vacancy. The following counts include terminal positions and identify repeated states reached in different orders. The Lean proof identifies this recurrence with the registered game. Two Python implementations independently give the two outcomes for the eleven-vertex graph.
+For each reachable position, evaluate a complete coloring as true and a blocked position as false. Otherwise take the disjunction of the child values on Alice's turn and the conjunction on Bob's turn. This recursion terminates because each legal move removes one vacancy. The following counts include terminal positions and identify repeated states reached in different orders. For the two ten-vertex examples, Antamansid proved this recurrence equivalent to the registered inductive definition and evaluated the two roots. For the eleven-vertex example we directly certify a strategy graph with 216 states for the old win and 58 for the new loss. The Lean kernel checks the chosen moves and covers every legal reply.
 \[
 \begin{array}{lrrrr}
  &\multicolumn{2}{c}{\text{original, Alice wins}}&
@@ -49,6 +50,6 @@ If Alice wins the original Bob-to-move position and at most one remaining vertex
 \begin{proof}
 Any later blocked vertex $x$ must have a neighbor colored $a$ for every $a\in L(x)$. These neighbors were originally blank, each was originally eligible to receive its assigned color, and none is $v$. Distinct colors require distinct neighbors, hence $x$ was covered. Immediately after the fresh move every remaining blank retains all its legal old colors and has at least one because Alice originally won. Alice first colors the sole covered vertex if there is one. Subsequently no legal sequence can block a vertex, so the finite board is completed.
 \end{proof}
-The Lean file verifies the two ten-vertex witnesses, the matching criterion and the length-three walk bound after deletions. The extensions in Theorem~2 follow from the game-tree arguments above.
+Lean verifies the finite witnesses, the matching criterion, paired waiting moves and the short-walk lemma after deletions.
 \sources{\href{https://lefttosolve.com/p/wp-vertex-coloring-game.R1.H2.R2.H2}{Registered partial-position problem}\enspace\textperiodcentered\enspace \href{https://github.com/lefttosolve2/open-math-agents/issues/244564}{Antamansid, obstruction report (244564)}}
 \end{document}

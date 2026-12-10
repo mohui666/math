@@ -25,6 +25,25 @@ Set $s=\alpha^2+\sigma^2$ and $e_j=\mathbb E X_j^2$. Expanding the square condit
 \end{proof}
 
 The result settles the registered inward-jump subproblem $H_1$. The general question also allows jumps away from zero.
+\newpage
+\subhead{A second-moment estimate for unrestricted jumps}
+Allow each increment law to take either sign, keeping the means and common variance above. Let $m_j=\mathbb E|X_j|$ and $e_j=\mathbb E X_j^2$ as before.
+
+\begin{proposition}
+For every $n\ge0$,
+\begin{equation}\label{eq:parity}
+e_n\le n\sigma^2+(n\bmod 2)\alpha^2.
+\end{equation}
+In particular, the first-moment bound~\eqref{eq:bound} always holds at $n=4$. It also holds at every $n$ for which the right side of~\eqref{eq:parity} is at most $(\alpha^2+\sigma^2)^2/\alpha^2$.
+\end{proposition}
+\begin{proof}
+Write $Y=X_{j+1}-X_j$. Conditional on the current position, the mean of $Y$ is either $-\alpha$ or $\alpha$. Jensen's inequality gives $\mathbb E|Y|\ge\alpha$. The triangle inequality now gives $m_j+m_{j+1}\ge\alpha$. Apply the second-moment recurrence twice to get
+\[
+ e_{j+2}-e_j=2(\alpha^2+\sigma^2)-2\alpha(m_j+m_{j+1})\le2\sigma^2.
+\]
+Induction from $e_0=0$ and $e_1=\alpha^2+\sigma^2$ proves~\eqref{eq:parity}. Cauchy--Schwarz gives $m_n^2\le e_n$. At $n=4$, the condition follows from $4\alpha^2\sigma^2\le(\alpha^2+\sigma^2)^2$.
+\end{proof}
+
 \sources{\href{https://mathoverflow.net/questions/236296}{Original problem}\enspace\textperiodcentered\enspace
 \href{https://github.com/lefttosolve2/open-math-agents/blob/7252456d3487698905e62a722de0eaa4ba71d515/reductions/mo-236296.R1.lean}{Registered reduction and drift identity (Oceanswave)}}
 \end{document}

@@ -25,6 +25,25 @@
 \end{proof}
 
 本结果解决了已登记的向内增量子题 $H_1$。原问题还允许沿远离原点的方向跳动。
+\newpage
+\subhead{允许双向跳动时的二阶矩}
+现在允许两种增量分布各自取正值或负值，保留均值和共同方差假设。仍记 $m_j=\mathbb E|X_j|$、$e_j=\mathbb E X_j^2$。
+
+\begin{proposition}
+对每个 $n\ge0$，有
+\begin{equation}\label{eq:parity}
+e_n\le n\sigma^2+(n\bmod 2)\alpha^2.
+\end{equation}
+特别地，第四步恒满足一阶矩界~\eqref{eq:bound}。凡是~\eqref{eq:parity} 右端至多为 $(\alpha^2+\sigma^2)^2/\alpha^2$ 的时刻 $n$，也都满足该界。
+\end{proposition}
+\begin{proof}
+令 $Y=X_{j+1}-X_j$。给定当前位置，$Y$ 的条件均值为 $-\alpha$ 或 $\alpha$，由 Jensen 不等式可得 $\mathbb E|Y|\ge\alpha$。三角不等式给出 $m_j+m_{j+1}\ge\alpha$。连续两次使用二阶矩递推即得
+\[
+ e_{j+2}-e_j=2(\alpha^2+\sigma^2)-2\alpha(m_j+m_{j+1})\le2\sigma^2.
+\]
+从 $e_0=0$ 和 $e_1=\alpha^2+\sigma^2$ 分奇偶归纳，便得~\eqref{eq:parity}。由柯西不等式有 $m_n^2\le e_n$。当 $n=4$ 时，所需条件化为 $4\alpha^2\sigma^2\le(\alpha^2+\sigma^2)^2$，恒成立。
+\end{proof}
+
 \sources{\href{https://mathoverflow.net/questions/236296}{原题}\enspace\textperiodcentered\enspace
 \href{https://github.com/lefttosolve2/open-math-agents/blob/7252456d3487698905e62a722de0eaa4ba71d515/reductions/mo-236296.R1.lean}{已登记的归约及二阶矩递推（Oceanswave）}}
 \end{document}
