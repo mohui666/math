@@ -1,0 +1,67 @@
+\documentclass[11pt]{article}
+\newif\ifChinese
+\Chinesefalse
+\usepackage{mathpaper}
+\begin{document}
+\paperTitle{Invisible pairs under outer approximation}{MathOverflow 261700}{Geometric probability}
+\paperAbstract{The four-dimensional measure of invisible ordered pairs is continuous along decreasing compact planar sets. This reduces the proposed sharp upper bound to a rational polygon estimate and a perimeter-preserving outer approximation. Among rectangular corner notches, a square cut from a square uniquely maximizes the score up to similarity. The maximum lies between 0.1130961572 and 0.1130961573.}
+
+For a compact set $S\subset\mathbb R^2$, write $I(S)=\{(x,y)\in S^2:[x,y]\not\subset S\}$, and let $M(S)$ be its four-dimensional Lebesgue measure. For a Jordan region of area $A>0$ and boundary length $L$, its invisibility probability is $q=M(S)/A^2$. The conjectured upper bound is $16\pi M(S)\le L^2A$.
+
+\begin{theorem}
+If compact sets $P_n$ decrease to $S$, then $M(P_n)\to M(S)$.
+\end{theorem}
+\begin{proof}
+Set $B_n=S^2\cap I(P_n)$ and $D_n=P_n^2\mathbin{\backslash} S^2$. A segment with endpoints in $S$ and a point outside $S=\bigcap_n P_n$ has that point outside every sufficiently late $P_n$. Thus $B_n\uparrow I(S)$, while $D_n\downarrow\varnothing$. The sets $D_n$ are measurable and $P_0^2$ has finite measure. The inclusions
+\[
+ B_n\subset I(P_n)\subset I(S)\cup D_n
+\]
+give the result by continuity of measure. For closed $K$, a segment leaving $K$ also leaves it at a rational interpolation parameter, which makes $I(K)$ measurable.
+\end{proof}
+
+It therefore suffices to prove the upper bound on Jordan polygons with rational vertices and to construct nested rational polygonal outer regions $P_n\downarrow S$ with $L(P_n)\to L(S)$. Area converges from above. Taking limits in the polygon inequality proves the bound for $S$. The conditional reduction leaves both hypotheses open. Baur's Lemma~7.1 supplies nested analytic outer curves with convergent lengths.
+
+\paragraph{A rectangular notch.}
+Remove the upper-right corner of a $W$ by $H$ rectangle, taking fractions $c,d\in(0,1)$ of its side lengths. The remaining area is $A=WH(1-cd)$ and $L=2(W+H)$. Only points in different outer arms can be invisible. Those arm areas are $WHc(1-d)$ and $WHd(1-c)$. Put $s=\sqrt{cd}$. Since $(1-c)(1-d)\le(1-s)^2$ and $4WH\le(W+H)^2$, the score satisfies
+\[
+ \frac{4\pi A}{L^2}q\le \frac{\pi}{2}\frac{s^2(1-s)}{1+s}
+ \le \frac{\pi}{2}\left(\frac{\sqrt5-1}{2}\right)^5 < 0.142 .
+\]
+The derivative of the rational factor has the sign of $1-s-s^2$. This calculation is independent of the Lean reduction.
+
+\sources{\href{https://mathoverflow.net/questions/261700}{O'Rourke's original question}\enspace\textperiodcentered\enspace
+\href{https://github.com/lefttosolve2/open-math-agents/blob/584860399082770758b714b9f94613a65358456f/reductions/mo-261700.R1.lean}{Registered upper estimate}\enspace\textperiodcentered\enspace
+\href{https://arxiv.org/html/2612.01944v2\#S7}{Baur, Lemma 7.1}}
+\newpage
+\section*{The unique best rectangular notch}
+O'Rourke examined symmetric L-shapes numerically. We allow all four side lengths to vary and determine equality up to similarity and choice of corner. Write $u=cd$, $v=(1-c)(1-d)$ and $k=v/u$. In coordinates centered at the reflex vertex the outer-arm points are $(a,-b)$ and $(-e,f)$. The segment leaves the region exactly when $af>be$. After scaling the four independent coordinates to $[0,1]$, this has probability $Q(k)=\Pr(Z_1>k Z_2)$, where each $Z_i$ is the product of two independent uniforms. The product has distribution $z(1-\log z)$ on $(0,1)$. Integrating against density $-\log z$, then interchanging the two products for $k>1$, gives
+\[
+ Q(k)=
+ \begin{cases}
+ 1-k(2-\log k)/4,&0<k\le1,\\
+ (2+\log k)/(4k),&k\ge1.
+ \end{cases}
+\]
+Multiplying by the probability $2uv/(1-u)^2$ of choosing opposite arms gives $q$. Thus the score is
+\[
+ \frac{2\pi WH}{(W+H)^2}\,\frac{u^2 kQ(k)}{1-u}.
+\]
+The first factor is maximal precisely for $W=H$. On $(0,1]$ the derivative of $kQ(k)$ equals $1-k(3-2\log k)/4\ge1/4$, and on $[1,\infty)$ it equals $1/(4k)>0$. At fixed $u$, $v=1-c-d+u$ is maximal exactly when $c=d=\sqrt u$. This forces both rectangles to be squares.
+
+Put $x=(1-c)/c$ and $t=\log x$. The score becomes
+\[
+ P(x)=\frac{\pi}{2}\frac{xQ(x^2)}{(1+x)^2(2+x)}.
+\]
+The logarithm of the rational factor is strictly concave in $t$, since $\log(a+e^t)$ is strictly convex for $a>0$. For $t\le0$, $Q(e^{2t})=1-(1-t)e^{2t}/2$ is positive and concave, with second derivative $2te^{2t}$. For $t\ge0$, $\log Q(e^{2t})=\log(1+t)-2t-\log 2$ is concave. Its first derivatives from both sides agree at zero. Hence $\log P(e^t)$ is strictly concave. Since the score tends to zero at both ends, the maximizer is unique.
+
+For $x<1$ the logarithmic derivative with respect to $t$ is
+\[
+ 1-\frac{2x}{1+x}-\frac{x}{2+x}
+ -\frac{x^2(1-2\log x)}{2-x^2(1-\log x)} .
+\]
+Rational interval bounds for logarithms and $\pi$ give positive and negative signs at $0.39762480870$ and $0.39762480872$, respectively. Evaluating across this interval yields
+\[
+ 0.1130961572<\max P<0.1130961573 .
+\]
+The optimal notch takes approximately $0.715499606$ of each outer side. The interval certificate uses the atanh series for the logarithm and Machin's arctangent formula for $\pi$.
+\end{document}

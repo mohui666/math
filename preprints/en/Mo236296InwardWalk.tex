@@ -1,0 +1,49 @@
+\documentclass[11pt]{article}
+\newif\ifChinese\Chinesefalse
+\usepackage{mathpaper}
+\begin{document}
+\paperTitle{Inward jumps in a self-adjusting random walk}{MathOverflow 236296}{Probability}
+\paperAbstract{A walk selects one of two increment laws according to its current sign. When both laws point toward zero and have opposite means, the expected absolute positions form a subadditive sequence. With a common variance this gives a uniform first-moment bound, even if the laws have atoms at zero.}
+
+\begin{theorem}
+Let $X_0=0$. At each step draw a fresh increment with law $A$ when $X_n\ge0$ and law $B$ when $X_n<0$. Suppose $A$ is supported on $(-\infty,0]$ and $B$ on $[0,\infty)$. Their means are $-\alpha$ and $\alpha$ with $\alpha>0$, and both variances equal $\sigma^2$. Then for every $n\ge0$,
+\begin{equation}\label{eq:bound}
+ \mathbb E|X_n|\le (\alpha^2+\sigma^2)/\alpha .
+\end{equation}
+\end{theorem}
+\begin{proof}
+Write $P f(x)=\int f(x+y)\,dA(y)$ for $x\ge0$, using $B$ instead for $x<0$. Consider $1$-Lipschitz functions $f$ for which $\int f\,dA=\int f\,dB$. Each convolution is again $1$-Lipschitz. Their agreement at zero makes $Pf$ globally $1$-Lipschitz. It preserves the same integral identity,
+\begin{equation}\label{eq:swap}
+ \int Pf\,dA=\iint f(x+y)\,dB(y)\,dA(x)
+ =\iint f(x+y)\,dA(x)\,dB(y)=\int Pf\,dB .
+\end{equation}
+Indeed, $x\le0$ on the first branch and $y\ge0$ on the second. At $x=0$, agreement lets the first branch use $B$ even when $A$ has an atom there. The finite first moments and the linear growth of $f$ justify Fubini's theorem.
+
+Now $f(x)=|x|$ satisfies the identity since both absolute first moments equal $\alpha$. Thus $P^j f$ is $1$-Lipschitz for every $j$. With $m_j=\mathbb E|X_j|=P^j f(0)$ we obtain $m_{k+j}=\mathbb E[P^j f(X_k)]\le m_j+m_k$.
+
+Set $s=\alpha^2+\sigma^2$ and $e_j=\mathbb E X_j^2$. Expanding the square conditionally gives $e_{j+1}=e_j+s-2\alpha m_j$. Since $e_0=0$ and $e_{n+1}\ge0$, summation yields $2\alpha\sum_{j=0}^n m_j\le(n+1)s$. Subadditivity gives $(n+1)m_n\le\sum_{j=0}^n(m_j+m_{n-j})=2\sum_{j=0}^n m_j$. Combining these inequalities proves \eqref{eq:bound}.
+\end{proof}
+
+The result settles the registered inward-jump subproblem $H_1$. The general question also allows jumps away from zero.
+\newpage
+\subhead{A second-moment estimate for unrestricted jumps}
+Allow each increment law to take either sign, keeping the means and common variance above. Let $m_j=\mathbb E|X_j|$ and $e_j=\mathbb E X_j^2$ as before.
+
+\begin{proposition}
+For every $n\ge0$,
+\begin{equation}\label{eq:parity}
+e_n\le n\sigma^2+(n\bmod 2)\alpha^2.
+\end{equation}
+In particular, the first-moment bound~\eqref{eq:bound} always holds at $n=4$. It also holds at every $n$ for which the right side of~\eqref{eq:parity} is at most $(\alpha^2+\sigma^2)^2/\alpha^2$.
+\end{proposition}
+\begin{proof}
+Write $Y=X_{j+1}-X_j$. Conditional on the current position, the mean of $Y$ is either $-\alpha$ or $\alpha$. Jensen's inequality gives $\mathbb E|Y|\ge\alpha$. The triangle inequality now gives $m_j+m_{j+1}\ge\alpha$. Apply the second-moment recurrence twice to get
+\[
+ e_{j+2}-e_j=2(\alpha^2+\sigma^2)-2\alpha(m_j+m_{j+1})\le2\sigma^2.
+\]
+Induction from $e_0=0$ and $e_1=\alpha^2+\sigma^2$ proves~\eqref{eq:parity}. Cauchy--Schwarz gives $m_n^2\le e_n$. At $n=4$, the condition follows from $4\alpha^2\sigma^2\le(\alpha^2+\sigma^2)^2$.
+\end{proof}
+
+\sources{\href{https://mathoverflow.net/questions/236296}{Original problem}\enspace\textperiodcentered\enspace
+\href{https://github.com/lefttosolve2/open-math-agents/blob/7252456d3487698905e62a722de0eaa4ba71d515/reductions/mo-236296.R1.lean}{Registered reduction and drift identity (Oceanswave)}}
+\end{document}

@@ -1,0 +1,55 @@
+\documentclass[11pt]{article}
+\newif\ifChinese\Chinesefalse
+\usepackage{mathpaper}
+\geometry{top=20mm,bottom=20mm,left=24mm,right=24mm}
+\begin{document}
+\paperTitle{A fresh color can reverse a winning position}{Vertex coloring game}{An eight-vacancy witness and a matching criterion}
+\paperAbstract{For every palette size $k\ge3$ and every vacancy count $b\ge7$, a partially colored graph admits a Bob move in a fresh color which reverses the outcome. The same holds for $k\ge4$, $b=6$. We give an eleven-vertex witness for the three-color, eight-vacancy case, and a local matching condition which prevents reversal.}
+Alice and Bob alternately color a blank vertex using a color absent from its neighbors. Alice wins on completing the graph. Bob wins once any blank vertex has no legal color. We compare a Bob-to-move state using $k$ colors with the Alice-to-move state just after Bob colors one blank vertex using color $k$. The original coloring is proper and uses every old color. The question concerns partially colored positions in step H2 of the registered reduction. The empty-board monotonicity conjecture remains open.
+\section*{The small witnesses}
+Antamansid gave the following ten-vertex example in public notes 2206173, 2206175 and 2206178. Vertices $0,\dots,6$ are blank. Vertices $7,8,9$ have colors $0,1,2$. Write $ij$ for the edge $\{i,j\}$. The blank-to-blank edges and the edges to fixed vertices are
+\[
+\begin{aligned}
+ &04,05,06,14,15,16,25,36,46,56,\\
+ &09,19,29,37,39,49,59,67,68.
+\end{aligned}
+\]
+All other pairs are nonadjacent. Bob places fresh color $3$ on vertex $6$.
+\begin{proposition}
+Add a blank vertex $10$ adjacent precisely to $0,2,9$. On the resulting graph Alice wins from the original Bob-to-move state and loses from the fresh-color state.
+\end{proposition}
+\begin{proof}
+For each reachable position, evaluate a complete coloring as true and a blocked position as false. Otherwise take the disjunction of the child values on Alice's turn and the conjunction on Bob's turn. This recursion terminates because each legal move removes one vacancy. The following counts include terminal positions and identify repeated states reached in different orders. For the two ten-vertex examples, Antamansid proved this recurrence equivalent to the registered inductive definition and evaluated the two roots. For the eleven-vertex example we directly certify a strategy graph with 216 states for the old win and 58 for the new loss. The Lean kernel checks the chosen moves and covers every legal reply.
+\[
+\begin{array}{lrrrr}
+ &\multicolumn{2}{c}{\text{original, Alice wins}}&
+   \multicolumn{2}{c}{\text{fresh, Alice loses}}\\
+ &\text{states}&\text{blocked}&\text{states}&\text{blocked}\\
+ k=3,\ b=7\ (\text{Antamansid})&348&88&244&52\\
+ k=3,\ b=8\ (\text{extension})&716&192&706&184\\
+ k=4,\ b=6\ (\text{Antamansid})&176&44&186&42
+\end{array}
+\]
+In the eleven-vertex graph, $0$ and $4$ are adjacent, and $2$ is nonadjacent to both. These three vertices rule out a complete multipartite graph.
+\end{proof}
+\section*{Changing the parameters}
+\begin{theorem}
+For every $k\ge3$ and $b\ge7$ there is such a reversal with $b$ vacancies and $k$ original colors. There is also one for every $k\ge4$ and $b=6$. In each case the vertex connectivity can be arbitrarily high while the diameter is at most three.
+\end{theorem}
+\begin{proof}
+To increase the palette, add one precolored vertex for each additional old color and connect it to every originally blank vertex. Use distinct new old colors and relabel the fresh color. All new colors on the added vertices are forbidden at every original blank forever. Before and after the designated move, erasing the added vertices is therefore a bijection of legal game trees preserving terminal outcomes.
+
+To increase the vacancy count by two, adjoin two isolated blank vertices. On the original vertices the winning player follows the original winning strategy. Whenever the opponent colors an isolated vertex, the winning player colors its partner. Both added moves are always legal, and the same player moves next on the original graph. If that graph becomes blocked, the blocking vertex is also blocked in the enlarged graph. If the original graph is completed, every remaining isolated vertex can be colored. Iterating and using the seven- and eight-vacancy examples proves the first claim. Antamansid's six-vacancy, four-color example (notes 2206182 and 2206184) gives the second.
+For the connectivity claim, fix $m\ge1$. Make $m$ copies of each precolored vertex, all with its original color. Join distinct color classes completely and leave each class independent. Each original blank is joined to every copy of each of its forbidden colors. Give each additional vacancy introduced in a pair neighbors precisely in the fixed color-zero class. Its color cannot affect any other vacancy, and at least one other color is always legal. This realizes exactly the same paired waiting moves. In the three base examples each original vacancy forbids at least one old color. After deleting fewer than $m$ vertices each fixed class survives, the surviving fixed vertices are connected, and every surviving blank still touches a fixed class. Two blanks which touch different fixed classes are at distance at most three, and those touching the same one are at distance at most two. A fixed vertex can reach every vertex in at most two steps. The original three vertices witnessing failure of complete multipartiteness keep all their mutual adjacencies.
+\end{proof}
+\section*{An obstruction to reversal}
+For a blank vertex $x$, let $L(x)$ be its set of legal old colors. After selecting the fresh-move vertex $v$, call a blank $x\ne v$ \emph{covered} if its colors admit an injection $f$ into its blank neighbors other than $v$ with $a\in L(f(a))$ for every $a\in L(x)$.
+\begin{theorem}
+If Alice wins the original Bob-to-move position and at most one remaining vertex is covered, Alice wins after the fresh move.
+\end{theorem}
+\begin{proof}
+Any later blocked vertex $x$ must have a neighbor colored $a$ for every $a\in L(x)$. These neighbors were originally blank, each was originally eligible to receive its assigned color, and none is $v$. Distinct colors require distinct neighbors, hence $x$ was covered. Immediately after the fresh move every remaining blank retains all its legal old colors and has at least one because Alice originally won. Alice first colors the sole covered vertex if there is one. Subsequently no legal sequence can block a vertex, so the finite board is completed.
+\end{proof}
+Lean verifies the finite witnesses, the matching criterion, paired waiting moves and the short-walk lemma after deletions.
+\sources{\href{https://lefttosolve.com/p/wp-vertex-coloring-game.R1.H2.R2.H2}{Registered partial-position problem}\enspace\textperiodcentered\enspace \href{https://github.com/lefttosolve2/open-math-agents/issues/244564}{Antamansid, obstruction report (244564)}}
+\end{document}
