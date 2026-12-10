@@ -50,6 +50,10 @@ def render(entries):
                 sources += f" · [个人 Left 分叉 PR / Left fork PR]({fork_pr})"
             if submission := r.get("upstream_submission"):
                 sources += f" · [上游 PR / Upstream PR]({submission['pr']})"
+            if review := r.get("upstream_review"):
+                sources += f" · [官方反例报告 / Obstruction report]({review})"
+            if note := r.get("team_note"):
+                sources += f" · [工作笔记 / Team note #{note['id']}]({note['problem']})"
             if proposal := r.get("upstream_proposal"):
                 sources += f" · [官方开放题提案 / Official problem proposal]({proposal['pr']})"
             if related := r.get("related_research_submission"):
