@@ -369,6 +369,34 @@
     "left_fork_pr": "https://github.com/mohui666/open-math-agents/pull/16"
   },
   {
+    "module": "Erdos64RootOrderReduction",
+    "problem": "Erdős 64",
+    "section": "条件归约",
+    "title": "最小的两种图阶均强制出现八圈",
+    "result": "若根度为 d，根邻域独立，删根后二分，最小度至少为三且无四圈，则 n≤3d+2 强制出现八圈。剩余情形为最小度至少为三的顶点极小二分图，以及删根后为 2-退化图的非二分图。",
+    "source": "https://www.erdosproblems.com/64",
+    "archive": "https://github.com/mohui666/open-math-agents/blob/b5b5f46c999b217ed92ca00922c93a1024ea0483/reductions/Erdos64.erdos_64.R3.H2.R1.H1.R2.H1.R1.H2.R1.H2.R1.lean",
+    "theorems": [
+      "OMA.R_Erdos64_erdos_64_R3_H2_R1_H1_R2_H1_R1_H2_R1_H2_R1.paired_residual_layer",
+      "OMA.R_Erdos64_erdos_64_R3_H2_R1_H1_R2_H1_R1_H2_R1_H2_R1.residual_cycle",
+      "OMA.R_Erdos64_erdos_64_R3_H2_R1_H1_R2_H1_R1_H2_R1_H2_R1.small_order_octagon",
+      "OMA.R_Erdos64_erdos_64_R3_H2_R1_H1_R2_H1_R1_H2_R1_H2_R1.bipartite_order_bound",
+      "OMA.R_Erdos64_erdos_64_R3_H2_R1_H1_R2_H1_R1_H2_R1_H2_R1.cubic_neighbor",
+      "OMA.R_Erdos64_erdos_64_R3_H2_R1_H1_R2_H1_R1_H2_R1_H2_R1.bipartite_from_vertex_minimal",
+      "OMA.R_Erdos64_erdos_64_R3_H2_R1_H1_R2_H1_R1_H2_R1_H2_R1.main"
+    ],
+    "title_en": "An eight-cycle at the two smallest orders",
+    "result_en": "For a root of degree d with independent neighborhood and bipartite deletion, order n≤3d+2 forces an eight-cycle in a square-free graph of minimum degree at least three. The remaining cases are vertex-minimal bipartite graphs of minimum degree at least three and nonbipartite graphs with 2-degenerate root deletion.",
+    "submission_type": "Conditional reduction of the registered mixed-neighborhood step with an unconditional small-order theorem.",
+    "registered_reduction": "https://github.com/lefttosolve2/open-math-agents/pull/125835",
+    "left_fork_pr": "https://github.com/mohui666/open-math-agents/pull/17",
+    "upstream_submission": {
+      "pr": "https://github.com/lefttosolve2/open-math-agents/pull/244733",
+      "file": "reductions/Erdos64.erdos_64.R3.H2.R1.H1.R2.H1.R1.H2.R1.H2.R1.lean",
+      "commit": "dd829d37116f337820e6c7f947afd595c4ba91e8"
+    }
+  },
+  {
     "module": "A083557Descent",
     "problem": "A083557",
     "section": "条件归约",
