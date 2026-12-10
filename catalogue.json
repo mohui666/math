@@ -510,5 +510,26 @@
       "snapshot": "https://github.com/mohui666/open-math-agents/tree/13ca6c7997481ddd49494016a33109bd702a2a3d/reductions"
     },
     "left_fork_pr": "https://github.com/mohui666/open-math-agents/pull/13"
+  },
+  {
+    "module": "KourovkaOddKernels",
+    "problem": "Kourovka 20.51",
+    "section": "一般性结果",
+    "title": "奇数核的三个因子界与素数值证书",
+    "result": "对全部 4500 个奇数 1001≤t≤9999 构造素数值。对任意 t 证明合格奇数核的三个因子界，并给出达到两个端点的见证。",
+    "source": "https://lefttosolve.com/p/Kourovka.20.51.kourovka_20_51.R2.H1.R2.H2",
+    "archive": "https://github.com/mohui666/open-math-agents/blob/5ad2d7ea6f01b0790b3ac1976c1b982f222af3b0/research/kourovka-20-51/KourovkaOddKernels.lean",
+    "theorems": [
+      "OMA.KourovkaOddFinite.bounded_prime",
+      "OMA.KourovkaOddFinite.bounded",
+      "KourovkaCube.divisor_gap",
+      "KourovkaCube.three_factor_band",
+      "KourovkaCube.lower_sharp",
+      "KourovkaCube.upper_sharp"
+    ],
+    "title_en": "A three-factor gap and prime-value certificates for odd kernels",
+    "result_en": "Explicit prime values cover all 4,500 odd inputs from 1001 to 9999. A three-factor gap holds at every odd target, and both endpoints have witnesses.",
+    "submission_type": "Partial result on a reduction step; the unrestricted existence claim remains open.",
+    "left_fork_pr": "https://github.com/mohui666/open-math-agents/pull/14"
   }
 ]
