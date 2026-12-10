@@ -6,7 +6,7 @@ This is my collection of Lean 4 proofs, reductions, finite computations, and for
 
 | Section | Files | Scope |
 | --- | ---: | --- |
-| General results | 11 | Decimal digits for A131617 and a counterexample to the cube-root bound for random bridges. |
+| General results | 12 | Decimal digits for A131617, a counterexample to the cube-root bound for random bridges, and a three-factor gap for an arithmetic step of Kourovka 20.51. |
 | Finite intervals | 3 | Two kernel proofs of 500,000 exponents each and a dual scan extending verification to one trillion. |
 | Finite games | 1 | Optimal play in the Snake and the Hunter on the $7\times7$ grid ends at 38 edges. |
 | Conditional reductions | 3 | One branch each of A083557, A160433, and A217157. Each manuscript states the two remaining hypotheses. |

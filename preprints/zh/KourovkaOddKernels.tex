@@ -1,0 +1,45 @@
+\documentclass[11pt]{article}
+\newif\ifChinese\Chinesetrue
+\usepackage{mathpaper}
+\begin{document}
+\paperTitle{素数值证书与三个素因子之间的空档}{Kourovka 20.51}{算术子题}
+\paperAbstract{对从 1001 到 9999 的全部 4500 个奇数 $t$，都能找到奇数 $d\le243$，使 $1+d(t-d)$ 为素数。对任意奇数 $t,d$，若该值满足指定的同余条件并含至少三个素因子（按重数计），则它的最小可能值与其余取值之间有一个可精确计算的空档。}
+
+《Kourovka 笔记》问题 20.51 问，每个大于 3 的奇数能否成为某个奇数阶有限非交换群的共轭类数。一条构造路线归约到以下算术问题。对满足附加条件的素数 $t>1000$，寻找奇数 $1<d<t$，使
+\begin{equation}\label{eq:q}
+ Q_d(t)=1+d(t-d)
+\end{equation}
+的每个素因子模 $d$ 都余 1。下文称满足此条件的值为\textbf{合格值}。若 $Q_d(t)$ 是素数，则它本身是唯一的素因子，且 $d\mid Q_d(t)-1$。AlAntonov 在团队笔记 \#955172 和 \#963105 中讨论了含两个因子的情形。
+
+\begin{theorem}\label{thm:interval}
+对每个奇数 $1001\le t\le10000$，都存在奇数 $3\le d\le243$，使 $d<t$ 且 $Q_d(t)$ 是素数。
+\end{theorem}
+\begin{proof}
+把奇数依次写成 $t=1001+2i$，其中 $0\le i<4500$。证书为每个下标保存一个见证。验证程序还原 $d$，按式 \eqref{eq:q} 计算 $q=Q_d(t)$，再以整数运算检验素性。合数 $q>1$ 必有不超过 $\sqrt q$ 的素因子。表中的 $q$ 最大为 $2{,}357{,}587<1601^2$，故检验 $\gcd(q,1600!)=1$ 即可。例如 $t=9945$ 的见证是 $d=243$，此时恰取到最大的 $q$。
+\end{proof}
+
+\begin{theorem}\label{thm:gap}
+设 $t,d$ 为奇数，$1<d<t$。若 $Q_d(t)$ 是合格值，且按重数计至少有三个素因子，则
+\begin{equation}\label{eq:gap}
+ t=8d^2+13d+6 \qquad\text{或}\qquad t\ge16d^2+21d+8.
+\end{equation}
+在第一种情形中，$2d+1$ 为素数，且 $Q_d(t)=(2d+1)^3$。
+\end{theorem}
+\begin{proof}
+$Q_d(t)$ 为奇数。把任一素因子写成 $p=1+kd$。因为 $p,d$ 均为奇数，$k$ 为正偶数，故 $p=A:=2d+1$ 或 $p\ge B:=4d+1$。三个素因子的乘积至少为 $A^3$。若其中有一个大于 $A$，乘积至少为 $A^2B$。若至少有四个素因子，由 $A^2\ge B$，乘积也至少为 $A^2B$。把两个界代入式 \eqref{eq:q} 即得式 \eqref{eq:gap}。
+\end{proof}
+
+下表给出分别达到两个端点的素数 $t$。末三列说明$Q_3(t)$ 有模 3 不余 1 的素因子，且 $Q_2(t),Q_4(t)$ 各有非平凡真因子。
+\begin{center}\small
+\begin{tabular}{rrcrrr}\toprule
+素数 $t$&$d$&$Q_d(t)$&$q\mid Q_3$&$r\mid Q_2$&$s\mid Q_4$\\\midrule
+$34651$&65&$131^3$&5&23&11\\
+$1493$&9&$19^2\cdot37$&17&19&7\\\bottomrule
+\end{tabular}
+\end{center}
+不设上界时，子题所要求的存在性仍待证明。定理 \ref{thm:gap} 对区间外的 $t$ 也限制了合格合数的因子结构。
+
+\sources{\href{https://google-deepmind.github.io/formal-conjectures/src/FormalConjectures/Kourovka/\%C2\%AB20_51\%C2\%BB/}{原题}\enspace\textperiodcentered\enspace
+\href{https://lefttosolve.com/p/Kourovka.20.51.kourovka_20_51.R2.H1.R2.H2}{算术子题及团队记录}\enspace\textperiodcentered\enspace
+\href{https://github.com/mohui666/math/blob/main/lean/Proofs/KourovkaOddKernels.lean}{Lean 证书}}
+\end{document}
