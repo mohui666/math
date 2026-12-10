@@ -1,0 +1,37 @@
+\documentclass[11pt]{article}
+\newif\ifChinese\Chinesefalse
+\usepackage{mathpaper}
+\begin{document}
+\paperTitle{Descent in two classes for A370394}{A370394.R1.H1.R1.H3}{Partial proof}
+\paperAbstract{The assigned residue class splits into three classes modulo $13122$. Lean verifies strict descent below the starting value at step $15$ for every start in the classes $4275$ and $13023$. Eventual descent in the class $8649$ remains unproved here.}
+
+Consider the iteration on the natural numbers defined by
+\[
+ f(n)=
+ \begin{cases}
+ 5n+1,& n\text{ odd},\\
+ \lfloor n/3\rfloor,& n\text{ even}.
+ \end{cases}
+\]
+The Left to Solve step asks for an iterate strictly below each start $n\equiv4275\pmod{4374}$. Since $13122=3\cdot4374$, the starts split into classes $4275,8649,13023$ modulo $13122$.
+
+\begin{theorem}\label{thm:two}
+If $n\equiv4275$ or $13023\pmod{13122}$, then $f^{15}(n)<n$.
+\end{theorem}
+\begin{proof}
+Evaluating the odd and even branches in sequence gives, for $q\in\mathbb N$,
+\[
+\begin{aligned}
+ f^{15}(13122q+4275)&=\left\lfloor\frac{31250q+10180}{3}\right\rfloor,\\
+ f^{15}(13122q+13023)&=\left\lfloor\frac{31250q+31014}{3}\right\rfloor.
+\end{aligned}
+\]
+In both expressions the numerator is strictly less than three times the start for $q\ge0$. The Lean theorems \texttt{descend\_4275} and \texttt{descend\_13023} verify the calculation step by step. The theorem \texttt{split\_official\_residue} applies the result under the original congruence.
+\end{proof}
+
+\paragraph{The class $8649$.}
+The accompanying notes record a paper argument that for every $K$ some start in this class stays at or above its initial value for the first $K$ steps. A finite refinement into residue classes, each with its own fixed descent bound, would give a uniform bound by taking the maximum. Thus this method cannot cover the class. The chosen start may depend on $K$, so eventual descent for each fixed start remains unproved here. The paper argument has not been formalized in Lean.
+
+\sources{\href{https://lefttosolve.com/p/oeis-a370394.R1.H1.R1.H3}{Registered step}\enspace\textperiodcentered\enspace
+\href{https://github.com/mohui666/math/blob/main/lean/Proofs/A370394Partial.lean}{Lean certificate}}
+\end{document}

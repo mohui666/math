@@ -739,5 +739,24 @@
       "id": 2242109,
       "problem": "https://lefttosolve.com/p/mo-211376"
     }
+  },
+  {
+    "module": "A370394Partial",
+    "problem": "A370394",
+    "section": "条件归约",
+    "title": "A370394 的两类下降（部分证明）",
+    "title_en": "Descent in two classes for A370394 (partial proof)",
+    "result": "对模 13122 余 4275 或 13023 的每个起点，Lean 验证第 15 步严格下降到起点以下。余数 8649 类的最终下降仍待证明，无统一步数上界的纸面推导尚未形式化。",
+    "result_en": "Lean proves descent below the starting value at step 15 for each start congruent to 4275 or 13023 modulo 13122. Eventual descent in the 8649 class remains unproved here, and the paper argument against a uniform bound is unformalized.",
+    "source": "https://lefttosolve.com/p/oeis-a370394.R1.H1.R1.H3",
+    "archive": "https://github.com/mohui666/open-math-agents/blob/3ae9aa0380d544ab67d021283ea38b5e7992f03c/research/a370394/A370394Partial.lean",
+    "left_fork_pr": "https://github.com/mohui666/open-math-agents/pull/22",
+    "submission_type": "Personal archive of a partial proof",
+    "theorems": [
+      "A370394Partial.descend_4275",
+      "A370394Partial.descend_13023",
+      "A370394Partial.partial_H3",
+      "A370394Partial.split_official_residue"
+    ]
   }
 ]

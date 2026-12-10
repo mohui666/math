@@ -1,0 +1,37 @@
+\documentclass[11pt]{article}
+\newif\ifChinese\Chinesetrue
+\usepackage{mathpaper}
+\begin{document}
+\paperTitle{A370394 的两类下降}{A370394.R1.H1.R1.H3}{部分证明}
+\paperAbstract{把登记子题的余数类按模 $13122$ 分成三类。其中余数 $4275$ 和 $13023$ 的任一起点都在第 $15$ 步严格降到起点以下，两项均通过 Lean 验证。余数 $8649$ 的最终下降仍待证明。}
+
+设 $f$ 为自然数上的迭代映射，
+\[
+ f(n)=
+ \begin{cases}
+ 5n+1,& n\text{ 为奇数},\\
+ \lfloor n/3\rfloor,& n\text{ 为偶数}.
+ \end{cases}
+\]
+Left to Solve 子题要求证明，对每个 $n\equiv4275\pmod{4374}$，某一步迭代严格小于 $n$。由于 $13122=3\cdot4374$，这些起点按模 $13122$ 恰好分成余数 $4275,8649,13023$ 三类。
+
+\begin{theorem}\label{thm:two}
+若 $n\equiv4275$ 或 $13023\pmod{13122}$，则 $f^{15}(n)<n$。
+\end{theorem}
+\begin{proof}
+对任意 $q\in\mathbb N$，按每一步的奇偶性应用 $f$，得到
+\[
+\begin{aligned}
+ f^{15}(13122q+4275)&=\left\lfloor\frac{31250q+10180}{3}\right\rfloor,\\
+ f^{15}(13122q+13023)&=\left\lfloor\frac{31250q+31014}{3}\right\rfloor.
+\end{aligned}
+\]
+比较分子与起点的三倍，两式均由 $q\ge0$ 得到严格下降。Lean 源码的 \texttt{descend\_4275} 和 \texttt{descend\_13023} 逐步验证这些计算，\texttt{split\_official\_residue} 将结论应用到原同余条件。
+\end{proof}
+
+\paragraph{余数 8649。}
+随附说明记录了一项纸面推导。对每个给定的 $K$，这一类中存在起点，使前 $K$ 步均未严格降到起点以下。任何有限余数类细分若能为每类指定一个固定下降步数上界，其最大值就会给出全类统一上界，故此法无法覆盖该类。这里的起点可以随 $K$ 改变，每个固定起点是否最终下降仍待证明。纸面推导未作 Lean 验证。
+
+\sources{\href{https://lefttosolve.com/p/oeis-a370394.R1.H1.R1.H3}{登记子题}\enspace\textperiodcentered\enspace
+\href{https://github.com/mohui666/math/blob/main/lean/Proofs/A370394Partial.lean}{Lean 证书}}
+\end{document}
