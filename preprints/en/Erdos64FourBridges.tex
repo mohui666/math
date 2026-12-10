@@ -1,0 +1,28 @@
+\documentclass[11pt]{article}
+\newif\ifChinese\Chinesefalse
+\usepackage{mathpaper}
+\begin{document}
+\paperTitle{Four bridges and the bipartite Erdős--Gyárfás conjecture}{Erdős 64}{Conditional reduction}
+\paperAbstract{A registered subproblem asks for a cycle of power-of-two length in a graph that becomes bipartite after deleting one vertex. We show that solving this subproblem would settle the Erdős--Gyárfás conjecture for every finite nonempty bipartite graph of minimum degree at least three.}
+
+A \emph{dyadic cycle} is a simple cycle of length $2^k$ for some $k\ge2$. Write $H_2$ for the following statement. Suppose a finite simple graph $S$ has minimum degree at least three and a vertex $r$ of degree at least four. Every edge outside $r$ has a cubic endpoint. Either $r$ has degree four or all its neighbors are cubic. The graph has no $4$-cycle, the neighbors of $r$ form an independent set, and $|V(S)|\ge 1+3\deg(r)$. Finally, $S-r$ admits a proper two-coloring with at least two neighbors of $r$ in each color. Then $S$ has a dyadic cycle.
+
+\begin{theorem}
+If $H_2$ holds, every finite nonempty bipartite graph of minimum degree at least three has a dyadic cycle.
+\end{theorem}
+\begin{proof}
+Suppose $G$ were a counterexample. Choose a spanning subgraph $B\subseteq G$ with minimum degree at least three and as few edges as possible. Each edge of $B$ has a cubic endpoint, since an edge between two vertices of degree at least four could be deleted. Choose a vertex $x$ of degree greater than three if one exists, and any vertex otherwise. Every neighbor of $x$ is cubic.
+
+Take four disjoint copies $B_0,\ldots,B_3$ and a new vertex $r$. Join $r$ to the copy $x_i$ of $x$ in each $B_i$. The resulting graph $S$ satisfies
+\begin{equation}\label{eq:size}
+ \deg_S(r)=4,\qquad |V(S)|=4|V(B)|+1\ge 17.
+\end{equation}
+Indeed, $B$ has at least four vertices. The only old vertex whose degree changes in each copy is $x_i$. Its old neighbors still have degree three, so each edge outside $r$ retains a cubic endpoint. The four $x_i$ are independent. Flip the bipartition colors separately in the copies so that $x_0,x_1$ have one color and $x_2,x_3$ have the other.
+
+Each new edge is a bridge. Thus every simple cycle of $S$ projects into one copy of $B$ with the same length. In particular $S$ has no $4$-cycle, since such a cycle would already occur in $G$. Now $H_2$ forces a dyadic cycle in $S$, which projects back to $G$, contrary to assumption.\end{proof}
+
+The theorem establishes an implication. The mixed-neighborhood subproblem and the unrestricted bipartite case remain open.
+\sources{\href{https://www.erdosproblems.com/64}{Erdős problem 64}\enspace\textperiodcentered\enspace
+\href{https://github.com/lefttosolve2/open-math-agents/pull/125835}{Registered $H_2$, BobAlex1234 (PR 125835)}\enspace\textperiodcentered\enspace
+\href{https://arxiv.org/abs/2609.28594}{Ducoffe--Dumitru, finite verification (2026)}}
+\end{document}

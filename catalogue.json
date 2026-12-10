@@ -348,6 +348,27 @@
     }
   },
   {
+    "module": "Erdos64FourBridges",
+    "problem": "Erdős 64",
+    "section": "条件归约",
+    "title": "四条桥与二分图上的 Erdős–Gyárfás 猜想",
+    "result": "证明混色邻域子题 H2 蕴含全部最小度至少为三的非空有限二分图都含二幂圈。所得归约保留圈长。",
+    "source": "https://www.erdosproblems.com/64",
+    "archive": "https://github.com/mohui666/open-math-agents/blob/20b10214a240c4f58f8da14b146c5b67fe031b63/research/erdos-64/Erdos64FourBridges.lean",
+    "theorems": [
+      "ErdosFourBridges.bridge",
+      "ErdosFourBridges.cycle_projects",
+      "ErdosFourBridges.minimal_spanning",
+      "ErdosFourBridges.bipartite_of_registered"
+    ],
+    "title_en": "Four bridges and the bipartite Erdős–Gyárfás conjecture",
+    "result_en": "The registered mixed-neighborhood step implies the dyadic-cycle conjecture for every finite nonempty bipartite graph of minimum degree at least three. Every cycle in the construction projects with its length.",
+    "submission_type": "Converse-direction implication for a registered reduction step. The step and the bipartite conjecture remain open.",
+    "registered_reduction": "https://github.com/lefttosolve2/open-math-agents/pull/125835",
+    "registered_snapshot": "https://github.com/lefttosolve2/open-math-agents/blob/307d386b03b93f0052c000c626e8fbc8acc83a53/reductions/Erdos64.erdos_64.R3.H2.R1.H1.R2.H1.R1.H2.R1.lean",
+    "left_fork_pr": "https://github.com/mohui666/open-math-agents/pull/16"
+  },
+  {
     "module": "A083557Descent",
     "problem": "A083557",
     "section": "条件归约",
