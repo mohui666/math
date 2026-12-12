@@ -1,0 +1,72 @@
+\documentclass[11pt]{article}
+\newif\ifChinese\Chinesetrue
+\usepackage{mathpaper}
+\begin{document}
+\paperTitle{交换核上的关系提升与 SixTower 的障碍}{arXiv 2309.16252}{群论 · 部分结果}
+\paperAbstract{固定商群中的标记后，沿交换核提升关系的问题可化为群同态的像判定。Lean 形式化了一般判据。独立的 Python 枚举表明，在一个 $1920$ 阶二生成完美群中，任意生成对都无法满足 SixTower 两条关系中的任何一条。}
+
+Nikolov 猜想 A 问，对每个 $d\ge2$，能否找到一个有限生成完美群，使每个至多由 $d$ 个元素生成的有限完美群都是它的商群。考察一个候选群时，可以先固定生成元在较小商群中的像，再问它们能否提升并保持关系。
+
+\subhead{提升判据}
+设群同态 $p:G\to Q$ 的核 $K$ 交换，$x=(x_i)_{i\in I}\in G^I$。标记 $(p(x_i))_{i\in I}$ 的每个提升唯一写成 $ax=(a_ix_i)_{i\in I}$，其中 $a\in K^I$。对自由群 $F(I)$ 中的一族关系词 $(r_j)_{j\in J}$，令 $r(x)=(r_j(x))_{j\in J}$。
+
+\begin{theorem}\label{thm:lift}
+映射 $D:K^I\to K^J$，$D(a)=r(ax)r(x)^{-1}$ 是群同态。若商群中的标记满足全部关系，则
+\begin{equation}\label{eq:image}
+ \exists a\in K^I,\quad r(ax)=1
+ \quad\Longleftrightarrow\quad r(x)^{-1}\in\operatorname{im}D.
+\end{equation}
+若 $S$ 生成 $K^I$，同态 $\chi:K^J\to B$ 满足 $\chi(D(s))=1$ 对所有 $s\in S$ 成立，且 $\chi(r(x)^{-1})\ne1$，则不存在满足关系的提升。
+\end{theorem}
+\begin{proof}
+令 $f,t,g:F(I)\to G$ 分别为在 $ax,x,bx$ 处的求值同态。它们与 $p$ 复合后在生成元上一致，故在所有词上一致。因此 $D$ 取值于 $K^J$。令 $h(w)=f(w)t(w)^{-1}g(w)$。对任意词 $u,v$，元素 $f(v)t(v)^{-1}$ 和 $t(u)^{-1}g(u)$ 均在 $K$ 中，故可交换。于是
+\[
+\begin{aligned}
+ h(uv)&=f(u)\bigl(f(v)t(v)^{-1}\bigr)\bigl(t(u)^{-1}g(u)\bigr)g(v)\\
+      &=h(u)h(v).
+\end{aligned}
+\]
+在第 $i$ 个自由生成元上，$h$ 的值为 $a_ib_ix_i$，因此 $h$ 就是在 $(ab)x$ 处的求值同态。对各 $r_j$ 求值并右乘 $r_j(x)^{-1}$，得 $D(ab)=D(a)D(b)$。若商群中的关系成立，则 $r(x)\in K^J$，从定义即得式 \eqref{eq:image}。最后，$\chi\circ D$ 在生成集上平凡，故在全群上平凡，排除了 $r(x)^{-1}$ 属于像的可能。
+\end{proof}
+
+当 $K$ 是初等交换 $2$ 群时，改用加法记号，关系值为 $R(z)=c+Dz$，其中 $c=R(0)$。若二进制向量 $m$ 与 $c$ 的点积为 $1$，与 $D$ 的每一列的点积为 $0$，则所有 $m\cdot R(z)$ 均为 $1$。若 $m$ 只使用某一条关系的坐标，就能单独排除该关系。
+
+\newpage
+\subhead{有限计算 · 两条关系分别受阻}
+AtTheGallows 在 Left to Solve 笔记 \#2409038 中给出 SixTower 的表示。记 $[a,b]=aba^{-1}b^{-1}$，令
+\[
+ W(m,n)=x^m y^{-n}x^m x^{-6}y^6x^{-6},\qquad s=W(12,3),\quad t=W(18,2).
+\]
+两条关系为
+\begin{equation}\label{eq:six}
+ x=[s,x]^3[t,x]^{-1},\qquad y=[s^{-1},y]^3[t^{-1},y]^{-1}.
+\end{equation}
+各关系词取左端乘以右端的逆。winsid96 在笔记 \#2410161 中给出下述扩张、核的基以及两条关系同时成立的障碍。以下用 Python 独立核算，并逐条检验。
+
+\paragraph{构造。}
+将 $\{0,\ldots,4\}$ 上的偶置换按单行记法的字典序编号，乘法取 $gh(i)=g(h(i))$。将编号为 $\{0,1,2\}$ 的子群的 $20$ 个左陪集各写成递增三元组，按字典序排列。取无序顶点对 $\{0,10\}$ 在 $A_5$ 左作用下的轨道为边集，将 $30$ 条边按字典序排列。所有编号从 $0$ 起。以整数第 $i$ 位表示第 $i$ 条边的二元系数，在边空间与 $A_5$ 的半直积中取
+\[
+ (c,g)(d,h)=(c+g(d),gh),\qquad E=\langle(62881828,3),(1046097924,19)\rangle .
+\]
+枚举得到 $|E|=1920$，投影到 $A_5$ 的每个纤维有 $32$ 个元素。核 $K$ 非中心，按位异或相加，一组有序基为
+\[
+ (32538984,\ 49376619,\ 69619766,\ 413357814,\ 672674181).
+\]
+生成对 $(3,19)$ 的 $1024$ 个提升都生成 $E$。因此任何满射到 $A_5$ 的子群都等于 $E$。特别地，由于 $A_5$ 完美，$E$ 的导群满射到 $A_5$，故 $E$ 完美。
+
+\paragraph{核验。}
+在 $A_5$ 的 $3600$ 个有序对中有 $2280$ 个生成对。只要求式 \eqref{eq:six} 的第一条、只要求第二条、同时要求两条，均筛出同一组 $120$ 个生成对，分为两个大小为 $60$ 的同时共轭轨道。每个纤维取最小边掩码为原点，输入和输出都用低五位表示第一分量，高五位表示第二分量。下表按十进制列出两组证书，列向量按输入位从低到高排列。
+\begin{center}\small
+\begin{tabular}{crcrr}\toprule
+代表元 & $c$ & $D$ 的列 & $m_x$ & $m_y$\\\midrule
+$(16,18)$ & $443$ & $3,0,496,0,893,845,653,51,499,51$ & $12$ & $320$\\
+$(17,20)$ & $980$ & $323,92,287,261,323,409,0,156,0,192$ & $24$ & $512$\\\bottomrule
+\end{tabular}
+\end{center}
+每行的两个掩码分别只用第一、第二分量，均通过上页的点积检验。因共轭元可以提升，结论覆盖两个轨道。脚本还直接核算了 $120\cdot32^2=122880$ 个提升。每组有 $16$ 个不同关系值，各出现 $64$ 次，两个分量均未取零。故保留任意一条关系也无法满射到 $E$。Lean 核验了给定两张表的奇偶性结论。群的构造、枚举和制表由 Python 完成。猜想 A 仍未解决。
+
+\sources{\href{https://arxiv.org/pdf/2309.16252}{原文}\enspace\textperiodcentered\enspace
+\href{https://lefttosolve.com/p/arxiv-2309.16252}{题目及团队记录}\enspace\textperiodcentered\enspace
+\href{https://github.com/mohui666/math/blob/main/lean/Proofs/NikolovAffine.lean}{Lean 判据}\enspace\textperiodcentered\enspace
+\href{https://github.com/mohui666/math/blob/main/computations/NikolovAffine/six_check.py}{Python 枚举脚本}（\texttt{--certificates} 输出全部证书）}
+\end{document}
