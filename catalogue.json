@@ -758,5 +758,30 @@
       "A370394Partial.partial_H3",
       "A370394Partial.split_official_residue"
     ]
+  },
+  {
+    "module": "NikolovAffine",
+    "problem": "Nikolov Conjecture A",
+    "section": "一般性结果",
+    "title": "交换核上的关系提升与 SixTower 的障碍",
+    "title_en": "Lifting relators through abelian kernels and the SixTower obstruction",
+    "result": "Lean 证明了交换核上的提升判据，并核验了两组给定的仿射表。Python 枚举显示，一个 1920 阶完美群的生成对均不满足 SixTower 两条关系中的任意一条。猜想 A 仍未解决。",
+    "result_en": "Lean verifies a lifting criterion for abelian kernels and two supplied affine tables. Python enumeration shows that no generating pair of a perfect group of order 1,920 satisfies even one of the two SixTower relations. Conjecture A remains open.",
+    "source": "https://lefttosolve.com/p/arxiv-2309.16252",
+    "archive": "https://github.com/mohui666/open-math-agents/tree/3c74bdf670d78910d2bac83d4be3a61bab455b8e/research/arxiv-2309.16252",
+    "left_fork_pr": "https://github.com/mohui666/open-math-agents/pull/23",
+    "team_note": {
+      "id": 2411300,
+      "problem": "https://lefttosolve.com/p/arxiv-2309.16252"
+    },
+    "submission_type": "Partial result on the SixTower candidate, with a general criterion and finite certificate checks.",
+    "theorems": [
+      "NikolovAffine.affine",
+      "NikolovAffine.linear",
+      "NikolovAffine.lift_iff",
+      "NikolovAffine.obstruct",
+      "NikolovAffine.Cert.pairA",
+      "NikolovAffine.Cert.pairB"
+    ]
   }
 ]
