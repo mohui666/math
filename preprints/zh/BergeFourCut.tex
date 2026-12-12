@@ -1,0 +1,66 @@
+\documentclass[11pt]{article}
+\newif\ifChinese\Chinesetrue
+\usepackage{mathpaper}
+\begin{document}
+\paperTitle{四边割上的交替换色与完美匹配拼接}{Berge–Fulkerson · R2.H1.R1.H2.R1}{条件归约}
+\paperAbstract{将四条割边的使用方式编码为四种类型。在两组匹配中独立换色，得到一个关于四元素集上两个关系的交集引理。由此，只要割的每一侧分别满足两类局部条件，就能拼出五个完美匹配。}
+
+\subhead{割的一侧需要哪些数据}
+设 $G$ 是有限无桥三正则简单图，任意两侧各有至少两个顶点的边割都至少有四条边。固定一个四边割，两侧各有至少三个顶点。从一侧 $S$ 向外把四条边依次记为 $e_0,e_1,e_2,e_3$。另一侧沿反方向采用同一编号。
+
+在 $S$ 内，每种颜色为每个顶点选取一个相邻顶点作为配偶。如果配偶也在 $S$ 内，两点必须相互选择。用五种颜色 $P_0,P_1,Q_0,Q_1,D$，并要求 $D$ 的配偶都在 $S$ 内。每个顶点在这些颜色中选择同一配偶至多两次。
+
+每条割边恰由一种 $P$ 色和一种 $Q$ 色使用。把下标写成按割边次序排列的四位串。每组都让 $e_0$ 取下标 $0$，考虑下列四种类型。
+\begin{equation}\label{types}
+\begin{array}{c|cccc}
+\text{类型}&0&1&2&3\\ \hline
+\text{下标串}&0000&0011&0101&0110
+\end{array}
+\end{equation}
+在 $T=\{0,1,2,3\}$ 上定义关系 $A_S$。若存在满足以上要求的配偶选择，使 $P,Q$ 两组的类型分别是 $a,b$，就记 $A_S(a,b)$。交换两组可知该关系对称。
+
+\begin{theorem}\label{main}
+假设在每一侧，对任意不同的 $a,b\in T$，都有
+\begin{equation}\label{hit}
+ A_S(a,a)\quad\text{或}\quad A_S(a,b)\quad\text{或}\quad A_S(b,b).
+\end{equation}
+则 $G$ 有五个完美匹配，每条边至多出现两次。
+\end{theorem}
+
+形式化把式~\eqref{hit} 分成两项假设。$\mathrm{H1}$ 处理 $a,b$ 中有一个为零的三对类型，$\mathrm{H2}$ 处理两者都非零的三对类型。二者对割的单侧和任意编号表述，不预先假定另一侧能实现相同的状态。
+
+\subhead{为什么要独立换色}
+只知道每一侧满足式~\eqref{hit}，尚不能保证两侧有共同状态。例如，只含对角线的关系与含全部非对角项的关系互不相交，却都满足该式。关键是匹配的交替路径使每个可实现状态都能扩充成四个状态构成的矩形。
+
+\newpage
+\subhead{从交替路径得到矩形}
+\begin{lemma}\label{rect}
+若 $A_S(a,b)$，则存在 $c\ne a$ 与 $d\ne b$，使得
+\begin{equation}\label{rectangle}
+ A_S(c,b),\qquad A_S(a,d),\qquad A_S(c,d)
+\end{equation}
+同时成立。
+\end{lemma}
+\begin{proof}
+先看 $P$ 组。在 $S\times\{0,1\}$ 上定义两个对合。$u$ 沿当前颜色前往内部配偶，遇到割边则原地不动。$v$ 只翻转颜色下标。于是 $u$ 的四个不动点恰好对应四条割边，而 $v$ 没有不动点。
+
+令 $s$ 对应 $e_0$，$f=u\circ v$。记 $s_i=f^i(s)$，下标按最小正周期 $p$ 计算。由 $u(s)=s$ 及 $ufu=f^{-1}$ 即得
+\[
+ u(s_i)=s_{-i},\qquad v(s_i)=s_{-i-1}.
+\]
+若 $p$ 为奇数，则 $s_{(p-1)/2}$ 被 $v$ 固定，矛盾。因此 $p$ 为偶数，且轨道上恰有 $s_0,s_{p/2}$ 被 $u$ 固定。
+
+轨道对 $u,v$ 都封闭。在轨道外的顶点交换两种 $P$ 色，内部边仍在两端一致地选取，使用次数也不变。四个边界下标中，保留了第零位和另一位，其余两位翻转。故新串仍在表~\eqref{types} 中，类型变为某个 $c\ne a$。对 $Q$ 组独立操作得 $d\ne b$。分别换色或同时换色即得式~\eqref{rectangle}。
+\end{proof}
+
+\subhead{相交与拼接}
+\begin{proof}[定理~\ref{main} 的证明]
+设两侧关系 $L,R$ 不相交。若 $L(x,x)$，由引理~\ref{rect} 得 $L(a,x),L(x,b),L(a,b)$，其中 $a,b\ne x$。若 $a=b$，则 $R$ 无法对 $x,a$ 满足式~\eqref{hit}。故 $a\ne b$。由对称性，$L$ 的第 $x$ 行至少有三项，$R$ 的同一行至多有一项。引理~\ref{rect} 表明非空行至少有两项，故 $R$ 的这一行为空。
+
+式~\eqref{hit} 现迫使 $R(a,a)$ 成立。对调 $L,R$ 重用上述论证，$L$ 的第 $a$ 行为空，与 $L(a,x)$ 矛盾。故两关系都无对角项，又由式~\eqref{hit} 都含 $(0,1)$，矛盾。
+
+取公共状态。对每种颜色，在两侧分别使用相应配偶。由表~\eqref{types}，割边两端的选择一致，每种颜色都给出全图上的无不动点对合。其边构成完美匹配，局部的次数上界原样保留。
+\end{proof}
+
+\sources{边界类型及补图思路来自 E. Mačajová 与 G. Mazzuoccolo 的\href{https://iris.univr.it/retrieve/e14ff6e5-5cce-0209-e053-6605fe0ad24c/macajova_mazzuoccolo_r.pdf}{四边割归约论文}。文献讨论最小反例。本证明保留两项单侧假设，见 \href{https://lefttosolve.com/p/BergeFulkersonConjecture.berge_fulkerson_conjecture.R2.H1.R1.H2}{Left to Solve 登记子题}。}
+\end{document}

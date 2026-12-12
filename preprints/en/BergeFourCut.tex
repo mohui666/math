@@ -1,0 +1,66 @@
+\documentclass[11pt]{article}
+\newif\ifChinese\Chinesefalse
+\usepackage{mathpaper}
+\begin{document}
+\paperTitle{Alternating switches and gluing perfect matchings at a four-edge cut}{Berge–Fulkerson · R2.H1.R1.H2.R1}{Conditional reduction}
+\paperAbstract{Four boundary types encode how a pair of matchings uses the cut. Switching two pairs independently gives an intersection lemma for relations on four elements. Two local hypotheses on each shore then suffice to glue five perfect matchings.}
+
+\subhead{Data on one shore}
+Let $G$ be a finite bridgeless cubic simple graph. Assume every cut with at least two vertices on each side has at least four edges. Fix a four-edge cut with at least three vertices on each side. Number the edges $e_0,e_1,e_2,e_3$ outwards from a shore $S$. Use the reverse orientations and the same indices on the other shore.
+
+In each colour every vertex of $S$ chooses an adjacent partner. When the partner belongs to $S$, the choice must be mutual. Use five colours $P_0,P_1,Q_0,Q_1,D$, with all $D$-partners internal. At each vertex, at most two colours may choose the same neighbour.
+
+Each cut edge is used by one $P$-colour and one $Q$-colour. For each pair, record the four subscripts in edge order. Normalize the first subscript to $0$ and consider the following four types.
+\begin{equation}\label{types}
+\begin{array}{c|cccc}
+\text{type}&0&1&2&3\\ \hline
+\text{subscripts}&0000&0011&0101&0110
+\end{array}
+\end{equation}
+Define a relation $A_S$ on $T=\{0,1,2,3\}$ by declaring $A_S(a,b)$ when such choices exist with types $a,b$ for $P,Q$ respectively. Exchanging the two pairs makes this relation symmetric.
+
+\begin{theorem}\label{main}
+Assume that on each shore, for every two distinct $a,b\in T$,
+\begin{equation}\label{hit}
+ A_S(a,a)\quad\text{or}\quad A_S(a,b)\quad\text{or}\quad A_S(b,b).
+\end{equation}
+Then $G$ admits five perfect matchings in which each edge occurs at most twice.
+\end{theorem}
+
+The formalization splits~\eqref{hit} into two hypotheses. $\mathrm{H1}$ covers the three unordered pairs containing type zero, and $\mathrm{H2}$ covers the three pairs of nonzero types. Each concerns one shore and every numbering of its boundary. Neither asserts that the opposite shore can realize the same state.
+
+\subhead{Why independent switches matter}
+Condition~\eqref{hit} alone cannot guarantee a common state. The diagonal and its complement both satisfy it and are disjoint. The extra fact supplied by alternating paths is that every realizable state belongs to a rectangle of four realizable states.
+
+\newpage
+\subhead{From alternating paths to rectangles}
+\begin{lemma}\label{rect}
+If $A_S(a,b)$ holds, then there exist $c\ne a$ and $d\ne b$ such that
+\begin{equation}\label{rectangle}
+ A_S(c,b),\qquad A_S(a,d),\qquad A_S(c,d)
+\end{equation}
+all hold.
+\end{lemma}
+\begin{proof}
+Consider the $P$-pair. On $S\times\{0,1\}$ define two involutions. The first, $u$, follows the partner of the current colour if internal and fixes the slot otherwise. The second, $v$, flips the colour subscript. Thus $u$ has four fixed points, one for each cut edge, and $v$ has none.
+
+Start at the slot $s$ of $e_0$. Put $f=u\circ v$ and $s_i=f^i(s)$, with indices modulo the least positive period $p$. From $u(s)=s$ and $ufu=f^{-1}$ we get
+\[
+ u(s_i)=s_{-i},\qquad v(s_i)=s_{-i-1}.
+\]
+If $p$ were odd, $v$ would fix $s_{(p-1)/2}$. Thus $p$ is even and the only points of this orbit fixed by $u$ are $s_0,s_{p/2}$.
+
+The orbit is closed under $u$ and $v$. Swap the $P$-colours at all vertices outside it. Each internal edge is still selected consistently at both ends, with unchanged multiplicity. On the boundary, subscript zero at $e_0$ and one other subscript stay fixed. The remaining two flip. The new word is still in~\eqref{types}, with some type $c\ne a$. A separate switch of the $Q$-pair gives $d\ne b$. Doing either switch or both proves~\eqref{rectangle}.
+\end{proof}
+
+\subhead{Intersection and gluing}
+\begin{proof}[Proof of Theorem~\ref{main}]
+Suppose the two shore relations $L,R$ are disjoint. If $L(x,x)$, Lemma~\ref{rect} gives $L(a,x),L(x,b),L(a,b)$ with $a,b\ne x$. Equality $a=b$ would leave $R$ no way to satisfy~\eqref{hit} for $x,a$. Thus $a\ne b$. By symmetry row $x$ of $L$ contains at least three entries, leaving at most one in row $x$ of $R$. By Lemma~\ref{rect} a nonempty row has at least two entries. Hence row $x$ of $R$ is empty.
+
+Condition~\eqref{hit} now forces $R(a,a)$. Switching the roles of the relations shows that row $a$ of $L$ is empty, contradicting $L(a,x)$. Thus neither relation has a diagonal entry. By~\eqref{hit} both contain $(0,1)$, again a contradiction.
+
+Take a common state and use its partners separately on the two shores in each colour. By~\eqref{types} the choices agree across each cut edge. Each colour now defines a fixed-point-free involution on the entire graph. Its edges form a perfect matching and the local multiplicity bound persists.
+\end{proof}
+
+\sources{The boundary types and completions come from E. Mačajová and G. Mazzuoccolo, \href{https://iris.univr.it/retrieve/e14ff6e5-5cce-0209-e053-6605fe0ad24c/macajova_mazzuoccolo_r.pdf}{Reduction of the Berge–Fulkerson conjecture to cyclically 5-edge-connected snarks}. Their argument treats a minimum counterexample. Both local hypotheses remain open here. See the \href{https://lefttosolve.com/p/BergeFulkersonConjecture.berge_fulkerson_conjecture.R2.H1.R1.H2}{registered four-cut step}.}
+\end{document}

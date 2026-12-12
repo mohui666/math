@@ -1,0 +1,43 @@
+\documentclass[11pt]{article}
+\newif\ifChinese\Chinesefalse
+\usepackage{mathpaper}
+\begin{document}
+\paperTitle{A hard bit and inversion with fixed advice}{P vs NP · R4.H1.R1.H2.R3}{Conditional reduction}
+\paperAbstract{Two predictors with opposite fallback bits give an exact account of inversion success. The resulting bound allows the bit to vary on the fibers of an exceptional set of inputs.}
+
+Let $X$ be uniform on $\{0,1\}^n$. Let $f$ map finite binary strings to finite binary strings and let $b$ map them to bits. Write $Y=f(X)$. For a fixed advice string $r$, an inverter $g$ returns $Z=g(n,Y,r)$. Put
+\[
+ s=\Pr[f(Z)=Y],\qquad w=\Pr[f(Z)=Y,\ b(Z)\ne b(X)] .
+\]
+Both probabilities use the entire sample space. The problem allows $Z$ to have any length.
+
+\begin{lemma}\label{count}
+For $d\in\{0,1\}$, let $P_d$ predict $b(Z)$ if $f(Z)=Y$ and $d$ otherwise. If $p_d=\Pr[P_d=b(X)]$, then
+\begin{equation}\label{identity}
+  1+s=p_0+p_1+2w .
+\end{equation}
+\end{lemma}
+\begin{proof}
+When inversion fails, exactly one predictor is correct. When it succeeds, both are correct if the two bits agree and neither is correct if they differ. The expected number of correct predictions is therefore $(1-s)+2(s-w)$, giving~\eqref{identity}.
+\end{proof}
+
+\begin{theorem}\label{bound}
+Suppose $B_n\subseteq\{0,1\}^n$ has probability less than $\delta$. For every $n$-bit string $x\notin B_n$ and every string $z$ of any length, suppose $f(z)=f(x)$ implies $b(z)=b(x)$. If both predictors have $p_d<1/2+\varepsilon$, then
+\begin{equation}\label{estimate}
+ s<2\varepsilon+2\delta .
+\end{equation}
+\end{theorem}
+\begin{proof}
+A valid preimage with the wrong bit forces $X\in B_n$, so $w<\delta$. Apply Lemma~\ref{count}.
+\end{proof}
+
+\subhead{Why agreement within a fiber matters}
+For $n\ge1$, let $f$ delete the first bit and let $b$ read it. An inverter can simply prepend a zero to $Y$. Then $s=1$, yet $w=1/2$ and $p_0=p_1=1/2$. The first bit is independent of $Y$, so even perfect inversion gives no prediction advantage from $Y$ alone.
+
+\subhead{Application to the registered statement}
+Two hypotheses remain. First, there are polynomial-time $f,b$ with negligible exceptional mass such that every polynomial-time predictor has negligible advantage over $1/2$, uniformly over advice of each prescribed polynomial length. Second, the specified TM2 model can compose $g,f,b$ into each verifying predictor in polynomial time.
+
+Fix $g$, the advice-length polynomial and $k\in\mathbb N$. Take the maximum of $4$ and the thresholds for both predictors and the exceptional mass at exponent $k+1$. For all larger lengths and all permitted strings $r$, use $\varepsilon=\delta=n^{-(k+1)}$ in~\eqref{estimate} to obtain $s<4/n^{k+1}\le 1/n^k$. The unconditional existence of a one-way function remains open.
+
+\sources{See \href{https://lefttosolve.com/p/ComplexityTheory.P_ne_NP.R4.H1.R1.H2}{Left to Solve, fixed-advice inversion}. In Lean, \texttt{prediction\_count} proves the integer form of~\eqref{identity}. The declarations \texttt{bound\_from\_counts} and \texttt{main} handle the estimate and the quantifiers.}
+\end{document}
