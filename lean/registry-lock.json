@@ -1,6 +1,8 @@
 {
   "revision": "7252456d3487698905e62a722de0eaa4ba71d515",
   "files": {
+    "reductions/arxiv-2309.16252.R1.H1.R2.lean": "ab712b7cc9efb6d746b39eca0dde4e139ec8fa2b1ddfc4a206cf9523c7a9fe8f",
+    "reductions/arxiv-2309.16252.R1.lean": "6d5d9c273d7ece0bacb95402f7df8976450fb2825d3f3c7f7b0d16770bf8c665",
     "reductions/mo-236296.R1.lean": "194654e9a5034b7cd3b781d56853ab795bbd5f009b4db30a9e6a3977b5b19f6c",
     "reductions/mo-261700.R1.lean": "819a94b6a7e44d9d5a8be3939f4db65e4f75e3b6b3991598db3c03cd5a7a099a",
     "reductions/oeis-a083557.R1.H2.R1.H1.R1.lean": "fdc6874a675c50717818876ce1e00b8d2d7afa743adfcf2b3c3fdadd5b8b911b",
@@ -17,6 +19,7 @@
     "reductions/oeis-a397519.R1.lean": "cdaf31b3eb3f65cd8d4d12d6d63272f2629bb79bfb3974a28a86694ef6624c14",
     "reductions/wp-vertex-coloring-game.R1.H2.R2.lean": "1dac8a431461df3422885cbc51344817eac029c9592497e030e691b8212e29c1",
     "reductions/wp-vertex-coloring-game.R1.lean": "9260eb8b1a766d067baae9b83285f0ff1f1ceec7ade86f79ebe50423ad65e3ac",
+    "statements/arxiv-2309.16252.lean": "626b55f8ebd4ecf8fc9b3bd88c5f0c06f3e4fd2fc8350c1071218deac255e95a",
     "statements/mo-236296.lean": "b9343ebf6596d6bfba64f60b17b19d52dcf27552f61449a1eec280ccb61f5808",
     "statements/mo-244949.lean": "a07562a575e6beed066c1ee034fc72b6c3fb649ba0e426e405aca56d07a268d7",
     "statements/mo-261700.lean": "b53d09ef4f86e1fb812655d6100c37b71757bcaf378a05c794242d80f12dd6cd",
