@@ -1,0 +1,108 @@
+\documentclass[11pt]{article}
+\newif\ifChinese\Chinesefalse
+\usepackage{mathpaper}
+\newcommand{\E}{\mathbb{E}}
+\begin{document}
+\paperTitle{Parallel faces of the hypercube and two density increments}{Erdős 86 · R2.H2.R1}{Conditional reduction}
+\paperAbstract{Two unconditional face selection lemmas give a density increment when directions are unbalanced, or when degrees have high variance but change little under one flip. This leaves two estimates for square-free subgraphs with nearly equal directional densities.}
+
+\subhead{Notation and results}
+Write the vertices of $Q_n$ as $x\in\{0,1\}^n$, with $x^i$ obtained by flipping bit $i$. In a subgraph let $a_i(x)=a_i(x^i)$ indicate the edge $\{x,x^i\}$. Suppose every two-dimensional face misses an edge, equivalently the graph contains no four-cycle. All expectations are uniform and $n\ge1$. Put
+\begin{equation}\label{params}
+ D(x)=\E_i a_i(x),\quad p_i=\E_x a_i(x),\quad p=\E_xD(x).
+\end{equation}
+Thus $p$ is the fraction of all cube edges retained. Consider three measures of variation.
+\begin{equation}\label{stats}
+ B=\E_i|p_i-p|,\quad V=\E_x(D(x)-p)^2,\quad
+ L=\E_{x,i}|D(x^i)-D(x)|.
+\end{equation}
+Here $B$ compares directions, $V$ compares normalized vertex degrees, and $L$ measures changes in normalized degree between adjacent vertices of the entire cube, including pairs whose edge is absent.
+
+\begin{theorem}\label{inc}
+Fix a positive integer $k$. Each of the following holds.
+\begin{enumerate}[label=(\roman*)]
+\item If $B\ge\gamma>0$ and $\gamma n\ge4k$, some $k$-face has density at least $p+\gamma/4$.
+\item If $V\ge\eta>0$, $\eta n\ge4k$ and $kL\le\eta/4$, some $k$-face has density at least $p+\eta/2$.
+\end{enumerate}
+\end{theorem}
+The two increments use only the edge indicators. Restriction to an actual face preserves the exclusion of four-cycles.
+
+\subhead{Two estimates still needed}
+For fixed $\varepsilon>0$ consider square-free subgraphs of density $p\ge1/2+\varepsilon$.
+\begin{itemize}
+\item $\mathrm{H1}$ asks for $\eta,\gamma_1>0$ such that $B\le\gamma_1$ implies $V\ge\eta$ for all sufficiently large $n$.
+\item $\mathrm{H2}$ asks that for every $\eta,\tau>0$ there be a $\gamma_2>0$ such that, for all sufficiently large $n$, $B\le\gamma_2$ and $V\ge\eta$ imply $L\le\tau$.
+\end{itemize}
+Both Lean statements allow the use of~\eqref{signed}, proved below. Together these two estimates imply the conclusion of Erdős problem 86.
+
+\newpage
+\subhead{A face from weighted starting points}
+Choose $k$ directions forming a set $I$. For $T\subseteq I$ let $x^T$ flip every bit in $T$. For fixed $x$, these points run through a $k$-face precisely once.
+
+\begin{lemma}\label{weighted}
+Suppose $0\le w\le1$ and $W=\E_x w(x)>0$. Set
+\[
+ c_i=\E_x|w(x^i)-w(x)|,\qquad
+ b_i=\E_x[w(x)a_i(x)]-k c_i.
+\]
+If $b_i\ge rW$ for each $i\in I$, some face parallel to $I$ has density at least $r$.
+\end{lemma}
+\begin{proof}
+Flip the bits one at a time in any order. The triangle inequality and translation invariance of the uniform distribution give
+\[
+ \E_x|w(x^T)-w(x)|\le\sum_{j\in T}c_j\le\sum_{j\in I}c_j .
+\]
+Since $x\mapsto x^T$ is an involution and $0\le a_i\le1$,
+\[
+ \E_x[w(x)a_i(x^T)]
+   =\E_x[w(x^T)a_i(x)]
+   \ge \E_x[w(x)a_i(x)]-\sum_{j\in I}c_j .
+\]
+Sum over $i\in I$. The right-hand side becomes $\sum_{i\in I}b_i\ge krW$. Average over $T\subseteq I$ and divide by $kW$. The left side now averages the densities of the faces through $x$, with relative weights $w(x)/W$. At least one has density at least $r$.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{inc}]
+In the first case $\sum_i(p_i-p)=0$, so $\sum_i(p_i-p)_+=nB/2$. Subtracting $n\gamma/4$ leaves at least $n\gamma/4\ge k$. Each summand contributes at most one, so at least $k$ directions satisfy $p_i\ge p+\gamma/4$. Apply Lemma~\ref{weighted} with $w=1$.
+
+In the second case choose $w=D$. Positive variance ensures $p=W>0$. Set $r=p+\eta/2$. Since $p\le1$, the hypotheses imply
+\begin{align}
+ \E_i(b_i-rW)
+ &=\E_x D(x)^2-kL-rp \notag\\
+ &=V-kL-\tfrac12 p\eta
+ \ \ge\ \eta/4 .\label{gain}
+\end{align}
+As $b_i-rW\le1$ and the sum is at least $n\eta/4\ge k$, there are at least $k$ directions with $b_i-rW\ge0$. Apply Lemma~\ref{weighted} again.
+\end{proof}
+
+Only the existence proof uses the biased distribution of starting points. The selected face carries its original edges with their usual multiplicity and is a subgraph of $Q_k$. This permits further applications of the same argument.
+
+\newpage
+\subhead{A cubic correlation of parallel edges}
+Let $s_i(x)=2a_i(x)-1$. Write $C=\E_{x,i,j}s_i(x)s_j(x)s_j(x^i)$ with independent directions $i,j$, allowing equality.
+\begin{lemma}\label{sign}
+Every square-free subgraph satisfies
+\begin{equation}\label{signed}
+ C+2\E_x(2D(x)-1)^2+(2p-1)\le 4p/n.
+\end{equation}
+\end{lemma}
+\begin{proof}
+For $i\ne j$, a face with both $j$-edges present contains at most one $i$-edge. Pairing $x$ with $x^j$ gives
+\[
+ \E_x[s_i(x)a_j(x)a_j(x^i)]\le0 .
+\]
+For $i=j$ the average equals $p_i$. Substitute $2a_j=1+s_j$ and average over the directions. Since $s_i(x^i)=s_i(x)$, the two quadratic terms each average to $\E_x(2D(x)-1)^2$. The diagonal contributes $4p/n$.
+\end{proof}
+
+\begin{theorem}\label{end}
+Assume $\mathrm{H1},\mathrm{H2}$. For each $\varepsilon>0$ and all sufficiently large $n$, every subgraph with at least $(1/2+\varepsilon)n2^{n-1}$ edges contains a four-cycle.
+\end{theorem}
+\begin{proof}
+Call $u$ attainable if there are square-free examples of density at least $u$ in arbitrarily large dimensions. All attainable levels are at most one. For any attainable $u$ and any $h>0$ there is an attainable $v\ge u$ for which $v+h$ is unattainable, since otherwise repeated increments would exceed one.
+
+Suppose $1/2+\varepsilon$ is attainable. Obtain $\eta,\gamma_1$ from $\mathrm{H1}$. Take an attainable $p_0\ge 1/2+\varepsilon$ with $p_0+\eta/2$ unattainable. Fix a positive dimension $k$ in which this last level is impossible. Only now choose $\tau=\eta/(4k)$ and obtain $\gamma_2$ from $\mathrm{H2}$. Set $\gamma=\min(\gamma_1,\gamma_2)$. Take an attainable $q\ge p_0$ such that $q+\gamma/4$ is impossible in some fixed dimension $\ell\ge1$.
+
+Take a square-free example of density $p\ge q$ in a dimension large enough for both estimates and for $\eta n\ge4k$ and $\gamma n\ge4\ell$. If $B\ge\gamma$, the $\ell$-face given by Theorem~\ref{inc}(i) contradicts the choice of $\ell$. Hence $B<\gamma$. By Lemma~\ref{sign} and the two hypotheses, we get in turn $V\ge\eta$ and $L\le\eta/(4k)$. Theorem~\ref{inc}(ii) gives a $k$-face contradicting the choice of $k$.
+\end{proof}
+
+\sources{See \href{https://www.erdosproblems.com/86}{Erdős problem 86} and \href{https://lefttosolve.com/p/Erdos86.erdos_86.R2.H2}{Left to Solve step R2.H2}. The Lean declaration \texttt{dense\_graph} gives Theorem~\ref{end}. The theorem \texttt{main} specializes it to the registered step. Both estimates remain open.}
+\end{document}

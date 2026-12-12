@@ -1,0 +1,108 @@
+\documentclass[11pt]{article}
+\newif\ifChinese\Chinesetrue
+\usepackage{mathpaper}
+\newcommand{\E}{\mathbb{E}}
+\begin{document}
+\paperTitle{超立方体的平行面与两种密度增量}{Erdős 86 · R2.H2.R1}{条件归约}
+\paperAbstract{对无四圈的超立方体子图，给出两条无条件成立的选面引理。若各方向的边密度差异大，或顶点度数的方差大而单次翻转引起的变化小，就能选出密度严格更高的低维面。由此可以把问题限制到方向密度接近一致的两种情形。}
+
+\subhead{记号与结论}
+把 $Q_n$ 的顶点写为 $x\in\{0,1\}^n$，$x^i$ 表示翻转第 $i$ 位。设子图中边 $\{x,x^i\}$ 的指示量为 $a_i(x)=a_i(x^i)$。假设每个二维面都至少缺一条边，即子图无四圈。以下期望都取均匀分布，$n\ge1$。记
+\begin{equation}\label{params}
+ D(x)=\E_i a_i(x),\quad p_i=\E_x a_i(x),\quad p=\E_xD(x).
+\end{equation}
+因此 $p$ 是保留的边占全部边的比例。我们考察三种差异。
+\begin{equation}\label{stats}
+ B=\E_i|p_i-p|,\quad V=\E_x(D(x)-p)^2,\quad
+ L=\E_{x,i}|D(x^i)-D(x)|.
+\end{equation}
+$B$ 衡量不同方向的边密度差异，$V$ 衡量不同顶点的度数差异，$L$ 则比较相邻顶点。最后一项在整个超立方体上取平均，包括子图中缺失的边。
+
+\begin{theorem}\label{inc}
+固定正整数 $k$。以下两条结论分别成立。
+\begin{enumerate}[label=(\roman*)]
+\item 若 $B\ge\gamma>0$ 且 $\gamma n\ge4k$，则有一个 $k$ 维面的边密度至少为 $p+\gamma/4$。
+\item 若 $V\ge\eta>0$、$\eta n\ge4k$ 且 $kL\le\eta/4$，则有一个 $k$ 维面的边密度至少为 $p+\eta/2$。
+\end{enumerate}
+\end{theorem}
+两条增量本身只用边的指示量。限制到选出的面以后，无四圈性质自动保留。
+
+\subhead{仍需解决的两项估计}
+给定 $\varepsilon>0$，只考虑 $p\ge1/2+\varepsilon$ 的无四圈子图。
+\begin{itemize}
+\item $\mathrm{H1}$ 要求存在 $\eta,\gamma_1>0$，使充分大的 $n$ 下，$B\le\gamma_1$ 蕴含 $V\ge\eta$。
+\item $\mathrm{H2}$ 要求对任意 $\eta,\tau>0$，存在 $\gamma_2>0$，使充分大的 $n$ 下，$B\le\gamma_2$ 且 $V\ge\eta$ 蕴含 $L\le\tau$。
+\end{itemize}
+Lean 中两项估计还可以使用下文证明的式~\eqref{signed}。我们将证明这两项估计合起来蕴含 Erdős 86 的结论。
+
+\newpage
+\subhead{从加权起点选出一个面}
+选定 $k$ 个方向组成集合 $I$。对 $T\subseteq I$，$x^T$ 表示同时翻转 $T$ 中所有位。固定起点 $x$，顶点 $x^T$ 随 $T$ 遍历恰好给出一个 $k$ 维面。
+
+\begin{lemma}\label{weighted}
+设 $0\le w\le1$ 且 $W=\E_x w(x)>0$。记
+\[
+ c_i=\E_x|w(x^i)-w(x)|,\qquad
+ b_i=\E_x[w(x)a_i(x)]-k c_i.
+\]
+若每个 $i\in I$ 都满足 $b_i\ge rW$，则有一个沿 $I$ 的面密度至少为 $r$。
+\end{lemma}
+\begin{proof}
+沿任意顺序逐位翻转，用三角不等式和均匀分布的平移不变性得
+\[
+ \E_x|w(x^T)-w(x)|\le\sum_{j\in T}c_j\le\sum_{j\in I}c_j .
+\]
+由 $x\mapsto x^T$ 是对合，且 $0\le a_i\le1$，
+\[
+ \E_x[w(x)a_i(x^T)]
+   =\E_x[w(x^T)a_i(x)]
+   \ge \E_x[w(x)a_i(x)]-\sum_{j\in I}c_j.
+\]
+对 $i\in I$ 求和，右端恰好为 $\sum_{i\in I}b_i\ge krW$。再对 $T\subseteq I$ 均匀平均并除以 $kW$。所得左端是以 $w(x)/W$ 为相对权重的各个面的密度平均值，故至少一个面的密度不小于 $r$。
+\end{proof}
+
+\begin{proof}[定理~\ref{inc} 的证明]
+第一种情形下，$\sum_i(p_i-p)=0$，故 $\sum_i(p_i-p)_+=nB/2$。减去 $n\gamma/4$ 后仍至少为 $n\gamma/4\ge k$。每项至多为 $1$，故至少有 $k$ 个方向满足 $p_i\ge p+\gamma/4$。取 $w=1$，应用引理~\ref{weighted}。
+
+第二种情形下，取 $w=D$。方差为正保证 $p=W>0$。令 $r=p+\eta/2$。由 $p\le1$ 与假设，
+\begin{align}
+ \E_i(b_i-rW)
+ &=\E_x D(x)^2-kL-rp \notag\\
+ &= V-kL-\tfrac12 p\eta
+ \ \ge\ \eta/4 .\label{gain}
+\end{align}
+由于 $b_i-rW\le1$，而总和至少为 $n\eta/4\ge k$，至少有 $k$ 个方向的 $b_i-rW$ 非负。再次应用引理~\ref{weighted} 即可。
+\end{proof}
+
+这样选面时，起点的分布只用于证明存在性。选出的面按原有边计数，可直接视作 $Q_k$ 的子图，继续应用同一论证。
+
+\newpage
+\subhead{平行边的三阶相关性}
+令 $s_i(x)=2a_i(x)-1$。记 $C=\E_{x,i,j}s_i(x)s_j(x)s_j(x^i)$，其中 $i,j$ 独立抽取，允许重合。
+\begin{lemma}\label{sign}
+每个无四圈的子图都满足
+\begin{equation}\label{signed}
+ C+2\E_x(2D(x)-1)^2+(2p-1)\le 4p/n.
+\end{equation}
+\end{lemma}
+\begin{proof}
+当 $i\ne j$ 时，在两个 $j$ 向边都存在的面上，两个 $i$ 向边至多存在一条。把 $x$ 与 $x^j$ 配对，得到
+\[
+ \E_x[s_i(x)a_j(x)a_j(x^i)]\le0 .
+\]
+当 $i=j$ 时该平均值等于 $p_i$。代入 $2a_j=1+s_j$ 并对所有方向平均。因为 $s_i(x^i)=s_i(x)$，两个二阶项的平均值都等于 $\E_x(2D(x)-1)^2$。对角项的贡献为 $4p/n$。
+\end{proof}
+
+\begin{theorem}\label{end}
+若 $\mathrm{H1},\mathrm{H2}$ 成立，则对每个 $\varepsilon>0$，充分大的 $n$ 下，保留至少 $(1/2+\varepsilon)n2^{n-1}$ 条边的子图都有四圈。
+\end{theorem}
+\begin{proof}
+称 $u$ 可达，如果任意大的维数中都有边密度至少为 $u$ 的无四圈子图。所有可达水平都不超过 $1$。故对任意可达的 $u$ 及步长 $h>0$，存在可达的 $v\ge u$ 使 $v+h$ 不可达，否则逐步增加就会超过 $1$。
+
+假设 $1/2+\varepsilon$ 可达。先按 $\mathrm{H1}$ 取 $\eta,\gamma_1$，再取可达的 $p_0\ge 1/2+\varepsilon$ 使 $p_0+\eta/2$ 不可达。固定一个正整数 $k$，使该水平在维数 $k$ 已无法达到。此时才能取 $\tau=\eta/(4k)$ 并用 $\mathrm{H2}$ 确定 $\gamma_2$。设 $\gamma=\min(\gamma_1,\gamma_2)$。再取可达的 $q\ge p_0$，使 $q+\gamma/4$ 在某个固定维数 $\ell\ge1$ 无法达到。
+
+取维数足够大且密度 $p\ge q$ 的无四圈子图，使两项估计均适用，并满足 $\eta n\ge4k$ 和 $\gamma n\ge4\ell$。若 $B\ge\gamma$，定理~\ref{inc}(i) 给出的 $\ell$ 维面与 $\ell$ 的选取矛盾。因此 $B<\gamma$。由引理~\ref{sign} 及两项假设，依次得到 $V\ge\eta$ 和 $L\le\eta/(4k)$。定理~\ref{inc}(ii) 给出的 $k$ 维面与 $k$ 的选取矛盾。
+\end{proof}
+
+\sources{参见 \href{https://www.erdosproblems.com/86}{Erdős 问题 86} 与 \href{https://lefttosolve.com/p/Erdos86.erdos_86.R2.H2}{Left to Solve 第 R2.H2 步}。Lean 文件中的 \texttt{dense\_graph} 给出定理~\ref{end}，\texttt{main} 将其用于登记子题。两项估计仍待证明。}
+\end{document}
