@@ -1,0 +1,43 @@
+\documentclass[11pt]{article}
+\newif\ifChinese\Chinesetrue
+\usepackage{mathpaper}
+\begin{document}
+\paperTitle{从难预测比特到固定建议下的求逆界}{P vs NP · R4.H1.R1.H2.R3}{条件归约}
+\paperAbstract{给求逆器配上两种失败时的默认输出，可以精确计数其对比特预测的贡献。即使同一像的原像在少量输入上给出不同的比特，求逆成功率仍有明确上界。}
+
+设 $X$ 在 $\{0,1\}^n$ 上均匀分布，$f$ 将有限二进制串映到有限二进制串，$b$ 是取值为 $0$ 或 $1$ 的函数。令 $Y=f(X)$。给定建议串 $r$，算法 $g$ 输出 $Z=g(n,Y,r)$。记
+\[
+ s=\Pr[f(Z)=Y],\qquad w=\Pr[f(Z)=Y,\ b(Z)\ne b(X)] .
+\]
+这里 $w$ 在全部输入上计数。原题允许 $Z$ 具有任意长度。
+
+\begin{lemma}\label{count}
+对 $d\in\{0,1\}$，当 $f(Z)=Y$ 时令 $P_d=b(Z)$，否则令 $P_d=d$。记 $p_d=\Pr[P_d=b(X)]$。两种预测器的准确率满足恒等式
+\begin{equation}\label{identity}
+  1+s=p_0+p_1+2w .
+\end{equation}
+\end{lemma}
+\begin{proof}
+求逆失败时两个预测器恰有一个答对。求逆成功时，若 $b(Z)=b(X)$ 则两个都答对，若比特不同则两个都答错。故平均答对次数为 $(1-s)+2(s-w)$，整理即得式~\eqref{identity}。
+\end{proof}
+
+\begin{theorem}\label{bound}
+假设存在例外集 $B_n\subseteq\{0,1\}^n$，满足 $\Pr[X\in B_n]<\delta$，且对每个 $x\notin B_n$，任意长度的串 $z$ 只要满足 $f(z)=f(x)$，就有 $b(z)=b(x)$。若两种预测器均满足 $p_d<1/2+\varepsilon$，则
+\begin{equation}\label{estimate}
+ s<2\varepsilon+2\delta .
+\end{equation}
+\end{theorem}
+\begin{proof}
+求逆成功而比特错误必有 $X\in B_n$。代入引理~\ref{count} 即得结论。
+\end{proof}
+
+\subhead{同一像的原像为何需要一致}
+设 $n\ge1$，让 $f$ 删去首位，$b$ 取首位，求逆器只需在 $Y$ 前添一个 $0$。此时 $s=1$，但 $w=1/2$，且 $p_0=p_1=1/2$。事实上首位独立于 $Y$，即使能完美求逆，也不能仅凭 $Y$ 提高预测准确率。
+
+\subhead{应用于登记命题}
+归约保留两项假设。第一，存在多项式时间的 $f,b$，上面的例外比例可忽略，且任意多项式时间预测器在每个给定多项式长度的建议串上，超过 $1/2$ 的优势都可忽略。第二，题目指定的 TM2 模型能在多项式时间内组合 $g,f,b$ 完成上述验算和预测。
+
+固定 $g$、建议长度多项式和 $k\in\mathbb N$。取两个预测器及例外集在指数 $k+1$ 下的三个阈值与 $4$ 的最大值。此后对每个允许的 $r$ 都可取 $\varepsilon=\delta=n^{-(k+1)}$，由式~\eqref{estimate} 得 $s<4/n^{k+1}\le 1/n^k$。这证明了条件蕴含，单向函数的无条件存在性仍待解决。
+
+\sources{原题见 \href{https://lefttosolve.com/p/ComplexityTheory.P_ne_NP.R4.H1.R1.H2}{Left to Solve 固定建议求逆问题}。Lean 中的 \texttt{prediction\_count} 验证式~\eqref{identity} 的整数形式，\texttt{bound\_from\_counts} 和 \texttt{main} 完成估计与量词组合。}
+\end{document}
