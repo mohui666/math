@@ -844,5 +844,36 @@
       "pr": "https://github.com/lefttosolve2/open-math-agents/pull/263284",
       "snapshot": "https://github.com/lefttosolve2/open-math-agents/blob/0d7c1f0fbe3f259e7e6715074d5e12ce676cedd6/reductions/BergeFulkersonConjecture.berge_fulkerson_conjecture.R2.H1.R1.H2.R1.lean"
     }
+  },
+  {
+    "module": "Erdos67Recurrent",
+    "problem": "Erdős 67 · R3.H2",
+    "section": "条件归约",
+    "title": "埃尔德什偏差问题中的回返序列与有限轨道",
+    "title_en": "Recurrence and finite orbits in the Erdős discrepancy problem",
+    "result": "把一致汉明分离的情形归约为两个命题。其一是取值有限、在正整数上非零的完全积性函数的部分和无界，其二是具有一致回返性质的无限轨道情形。两项均保留为假设。",
+    "result_en": "The uniformly Hamming-separated case reduces to unbounded partial sums for nonvanishing completely multiplicative functions of finite range and to the uniformly recurrent infinite-orbit case. Both remain hypotheses.",
+    "source": "https://lefttosolve.com/p/Erdos67.erdos_67.R3.H2",
+    "archive": "https://github.com/mohui666/open-math-agents/tree/e1f2c1a1d627c4d4f28a4bc660523e4bf262de90/research/erdos-67",
+    "submission_type": "Conditional reduction of a step in the formalization of a known theorem",
+    "theorems": [
+      "OMA.R_Erdos67_erdos_67_R3_H2_R1.recurrent_point",
+      "OMA.R_Erdos67_erdos_67_R3_H2_R1.extract",
+      "OMA.R_Erdos67_erdos_67_R3_H2_R1.joint",
+      "OMA.R_Erdos67_erdos_67_R3_H2_R1.inverse_return",
+      "OMA.R_Erdos67_erdos_67_R3_H2_R1.span_bounds",
+      "OMA.R_Erdos67_erdos_67_R3_H2_R1.spectral",
+      "OMA.R_Erdos67_erdos_67_R3_H2_R1.main"
+    ],
+    "left_fork_pr": "https://github.com/mohui666/open-math-agents/pull/26",
+    "team_note": {
+      "id": 2412531,
+      "problem": "https://lefttosolve.com/p/Erdos67.erdos_67.R3.H2"
+    },
+    "upstream_submission": {
+      "kind": "reduction",
+      "pr": "https://github.com/lefttosolve2/open-math-agents/pull/263699",
+      "snapshot": "https://github.com/lefttosolve2/open-math-agents/blob/e8769fefa60d10b5c8486b894d771375977c89db/reductions/Erdos67.erdos_67.R3.H2.R1.lean"
+    }
   }
 ]

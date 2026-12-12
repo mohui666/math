@@ -1,0 +1,88 @@
+\documentclass[11pt]{article}
+\newif\ifChinese\Chinesefalse
+\usepackage{mathpaper}
+\begin{document}
+\paperTitle{Recurrence and finite orbits in the Erdős discrepancy problem}{Erdős 67 · R3.H2}{Number theory · Conditional reduction}
+\paperAbstract{A uniformly separated sign sequence of bounded discrepancy would yield a uniformly recurrent one. If its dilation orbit were finite, we could construct a nonvanishing completely multiplicative function with finite range and bounded ordinary partial sums. We give this reduction and specify its two outstanding hypotheses.}
+
+For $X=\{-1,1\}^{\mathbb N_0}$ and positive integers $d,m$, write
+\begin{equation}\label{eq:action}
+ (T_df)(k)=f(kd),\qquad S_m(f)=\sum_{k=1}^{m} f(k),\qquad
+ D(f)=\sup_{d,m\ge1}|S_m(T_df)|.
+\end{equation}
+Tao's proof of the Erdős discrepancy theorem gives $D(f)=\infty$ for every $f\in X$. We work on one branch of the Lean formalization.
+
+\subhead{Templates and separation}
+A template $y\in X$ has integers $p\ge2,r\ge1$ such that for all $n\ge1$,
+\[
+ y(pn)=y(p)y(n),\qquad p\nmid n\ \Longrightarrow\ y(n+p^r)=y(n).
+\]
+The integer $p$ may be composite. Say $f$ is uniformly separated if for every template $y$ and integer $M\ge0$ there is an $N$ such that
+\begin{equation}\label{eq:sep}
+ \#\{1\le k\le N:f(kd)\ne\sigma y(k)\}>M
+ \qquad(d\ge1,\ \sigma\in\{-1,1\}).
+\end{equation}
+One $N$ must work for all dilations and both signs. Say $g$ is uniformly recurrent if for every $N\ge0$,
+\begin{equation}\label{eq:ret}
+ \exists B\ge1\ \forall a\ge1\ \exists b\in\{1,\ldots,B\}\space{}
+ \forall\,0\le k\le N,\qquad g(kab)=g(k).
+\end{equation}
+
+\begin{lemma}\label{lem:rec}
+For each $f\in X$ there is a $g\in X$ satisfying \eqref{eq:ret} such that for every $L\ge0$ some $t\ge1$ satisfies $f(kt)=g(k)$ for $0\le k\le L$. Thus $D(g)\le D(f)$, and uniform separation passes from $f$ to $g$.
+\end{lemma}
+\begin{proof}
+The product topology makes $X$ compact and all $T_d$ continuous. The orbit closure $\overline{\{T_df:d\ge1\}}$ is closed, nonempty and invariant. Within it every nonempty chain of nonempty closed invariant sets has nonempty intersection by compactness. Zorn's lemma gives a minimal such set $K$. Fix $g\in K$. The orbit closure of each $x\in K$ equals $K$ by minimality.
+
+Let $U$ be the open set of sequences agreeing with $g$ on $0,\ldots,N$. The sets $T_b^{-1}U$ for $b\ge1$ cover $K$. Choose a finite subcover and take $B$ to be the largest index used. Applying the cover to $T_ag$ proves \eqref{eq:ret}. Membership in the orbit closure of $f$ gives the exact prefix agreement.
+
+For fixed $m,d$ in \eqref{eq:action}, take $L=md$ to get $S_m(T_dg)=S_m(T_{dt}f)$. In \eqref{eq:sep}, first fix $y,M$ and the witness $N$ for $f$. For any $d$, take $L=Nd$. The mismatch sets for $T_dg$ and $T_{dt}f$ coincide, so the same $N$ works for $g$.
+\end{proof}
+
+\newpage
+\subhead{A common eigenvector on a finite orbit}
+\begin{lemma}\label{lem:spec}
+Suppose $g$ satisfies \eqref{eq:ret}, its orbit $\mathcal O_g=\{T_dg:d\ge1\}$ is finite and $D(g)<\infty$. Then there is a function $u:\mathbb N_{>0}\to\mathbb C$ with
+\begin{equation}\label{eq:cm}
+ u(1)=1,\quad u(nm)=u(n)u(m),\quad u(n)\ne0,\quad
+ |\operatorname{im}u|<\infty,\quad \sup_m |S_m(u)|<\infty .
+\end{equation}
+\end{lemma}
+\begin{proof}
+For each $h\in\mathcal O_g$ distinct from $g$, choose a coordinate distinguishing it from $g$. Choose $N$ covering those coordinates, taking $N=0$ if there are none. By \eqref{eq:ret}, each $a\ge1$ has a $b\ge1$ with $T_{ab}g=g$. The dilations commute, so $T_{ab}$ fixes the whole orbit.
+
+Set coordinate zero of each orbit point to zero and view the remaining values in $\mathbb C$. In the finite-dimensional complex span $V$ of these functions, $T_b$ is still the inverse of $T_a$. Every generator has finite range and ordinary partial sums bounded by $D(g)$. These properties persist under finite linear combinations, with a bound depending on the coefficients. Indeed,
+\[
+ v=\sum_{j=1}^s c_j h_j
+ \quad\Longrightarrow\quad
+ |S_m(v)|\le D(g)\sum_{j=1}^s|c_j|,\qquad
+ v(\mathbb N_0)\subseteq\sum_{j=1}^s c_j h_j(\mathbb N_0).
+\]
+The sum of sets on the right is finite.
+
+Choose a nonzero common invariant subspace $W$ of least dimension in $V$. For each $d\ge1$, the complex operator $T_d|_W$ has a nonzero eigenvector. Commutativity makes the corresponding eigenspace invariant under all dilations, so it equals $W$. Any nonzero $v\in W$ therefore satisfies $T_dv=\lambda_dv$ for all $d\ge1$, with each $\lambda_d$ nonzero by invertibility.
+
+Evaluation at one gives $v(d)=\lambda_d v(1)$. If $v(1)=0$, then $v$ vanishes on the positive integers and also at zero by construction. This contradicts $v\ne0$. Put $u(n)=v(n)/v(1)$. Then
+\[
+ u(nm)=\lambda_m u(n)=u(m)u(n).
+\]
+Nonvanishing, finite range and bounded partial sums follow.
+\end{proof}
+
+\subhead{Remaining hypotheses}
+\begin{theorem}\label{thm:main}
+Under the following two hypotheses, every sign sequence satisfying \eqref{eq:sep} has unbounded discrepancy.
+\begin{enumerate}
+\item No function satisfies \eqref{eq:cm}.
+\item Every sign sequence satisfying \eqref{eq:sep} and \eqref{eq:ret} with infinite dilation orbit has unbounded discrepancy.
+\end{enumerate}
+\end{theorem}
+\begin{proof}
+Lemma \ref{lem:rec} turns any counterexample into a uniformly recurrent one. An infinite orbit contradicts the second hypothesis. A finite orbit contradicts the first by Lemma \ref{lem:spec}.
+\end{proof}
+The Lean file uses a function on the natural numbers, restricting multiplicativity and nonvanishing to positive inputs. The main theorem proves the implication with both hypotheses explicit.
+
+\sources{\href{https://arxiv.org/abs/1509.05363}{T. Tao, The Erdős discrepancy problem}\enspace\textperiodcentered\enspace
+\href{https://lefttosolve.com/p/Erdos67.erdos_67.R3.H2}{Registered step}\enspace\textperiodcentered\enspace
+\href{https://github.com/mohui666/math/blob/main/lean/Proofs/Erdos67Recurrent.lean}{Lean proof}}
+\end{document}
