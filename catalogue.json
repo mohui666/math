@@ -1046,5 +1046,135 @@
     ],
     "archive": "https://github.com/mohui666/open-math-agents/blob/942909215e8c9dec517e932bb572f7dc43cd4d37/research/arxiv-2309.16252/NikolovRankLength.lean",
     "left_fork_pr": "https://github.com/mohui666/open-math-agents/pull/30"
+  },
+  {
+    "module": "A284024TwoSites",
+    "problem": "OEIS A284024",
+    "section": "条件归约",
+    "title": "规则 782 的双格判据与四代延迟",
+    "title_en": "Two sites and a four-step delay in Rule 782",
+    "result": "第 25 代起，格点 (3,2) 在所有奇数代熄灭，当且仅当两种局部图案始终不出现。这一判据推出 (4,1) 在所需时刻点亮。两种图案的全程排除仍待证明。",
+    "result_en": "From generation 25 onward, (3,2) is dark at every odd generation exactly when two patterns never occur at those times. This criterion implies the required firings of (4,1). Both exclusions remain open.",
+    "source": "https://lefttosolve.com/p/oeis-a284024.R1.H2.R1.H2",
+    "archive": "https://github.com/mohui666/open-math-agents/blob/2cd3b030fd1f400a89e45db721a8f0afb9bb7606/reductions/oeis-a284024.R1.H2.R1.H2.R1.lean",
+    "left_fork_pr": "https://github.com/mohui666/open-math-agents/pull/31",
+    "submission_type": "Conditional reduction. The criterion and four-step delay are proved. The standalone file includes the imported finite grid, checkerboard lemmas, and axis barrier.",
+    "team_note": {
+      "id": 2415324,
+      "problem": "https://lefttosolve.com/p/oeis-a284024.R1.H2.R1.H2"
+    },
+    "theorems": [
+      "OMA.R_oeis_a284024_R1_H2_R1_H2_R1.expand",
+      "OMA.R_oeis_a284024_R1_H2_R1_H2_R1.initial",
+      "OMA.R_oeis_a284024_R1_H2_R1_H2_R1.triangle",
+      "OMA.R_oeis_a284024_R1_H2_R1_H2_R1.detector",
+      "OMA.R_oeis_a284024_R1_H2_R1_H2_R1.inner_next",
+      "OMA.R_oeis_a284024_R1_H2_R1_H2_R1.pair_table",
+      "OMA.R_oeis_a284024_R1_H2_R1_H2_R1.pair_next",
+      "OMA.R_oeis_a284024_R1_H2_R1_H2_R1.delay",
+      "OMA.R_oeis_a284024_R1_H2_R1_H2_R1.orbit",
+      "OMA.R_oeis_a284024_R1_H2_R1_H2_R1.dark_iff",
+      "OMA.R_oeis_a284024_R1_H2_R1_H2_R1.light_of_dark",
+      "OMA.R_oeis_a284024_R1_H2_R1_H2_R1.main"
+    ],
+    "upstream_submission": {
+      "kind": "reduction",
+      "pr": "https://github.com/lefttosolve2/open-math-agents/pull/265031",
+      "snapshot": "https://github.com/lefttosolve2/open-math-agents/blob/5717c317754d25a1336566d748802f2f5b2d7653/reductions/oeis-a284024.R1.H2.R1.H2.R1.lean"
+    }
+  },
+  {
+    "module": "BogdanovDyadicBlocks",
+    "problem": "MathOverflow 282159",
+    "section": "条件归约",
+    "title": "博格丹诺夫递推中的二进制进位",
+    "title_en": "Binary carries in Bogdanov’s recurrence",
+    "result": "对奇数偏移量，证明 8 的倍数处的乘积被 16 整除，并证明高起始赋值下的分块增益。一般的 2 幂整除结论还需两条关于低起始赋值取等情形的假设。",
+    "result_en": "For odd offsets the product is divisible by 16 at multiples of eight. Binary carries give the full gain for high initial orders. Two conditions on equality at low initial orders remain open.",
+    "source": "https://lefttosolve.com/p/mo-282159.R1.H2.R1.H2",
+    "archive": "https://github.com/mohui666/open-math-agents/blob/3030277c69cfddc55af016c09d8e0be547e52d84/reductions/mo-282159.R1.H2.R1.H2.R1.lean",
+    "left_fork_pr": "https://github.com/mohui666/open-math-agents/pull/33",
+    "submission_type": "Conditional reduction. The carry bound and the mod-16 law are unconditional. A separate C++ program reproduces the residue check and samples dyadic blocks.",
+    "team_note": {
+      "id": 2417590,
+      "problem": "https://lefttosolve.com/p/mo-282159.R1.H2.R1.H2"
+    },
+    "theorems": [
+      "OMA.R_mo_282159_R1_H2_R1_H2_R1.order_iff",
+      "OMA.R_mo_282159_R1_H2_R1_H2_R1.shift_mod",
+      "OMA.R_mo_282159_R1_H2_R1_H2_R1.carry_bit",
+      "OMA.R_mo_282159_R1_H2_R1_H2_R1.truncation",
+      "OMA.R_mo_282159_R1_H2_R1_H2_R1.carries",
+      "OMA.R_mo_282159_R1_H2_R1_H2_R1.same_divisors",
+      "OMA.R_mo_282159_R1_H2_R1_H2_R1.mod_order",
+      "OMA.R_mo_282159_R1_H2_R1_H2_R1.index_order",
+      "OMA.R_mo_282159_R1_H2_R1_H2_R1.mod_at_order",
+      "OMA.R_mo_282159_R1_H2_R1_H2_R1.law_order",
+      "OMA.R_mo_282159_R1_H2_R1_H2_R1.carry_bound",
+      "OMA.R_mo_282159_R1_H2_R1_H2_R1.high_block",
+      "OMA.R_mo_282159_R1_H2_R1_H2_R1.residue16",
+      "OMA.R_mo_282159_R1_H2_R1_H2_R1.reduce16",
+      "OMA.R_mo_282159_R1_H2_R1_H2_R1.last_three",
+      "OMA.R_mo_282159_R1_H2_R1_H2_R1.four_end",
+      "OMA.R_mo_282159_R1_H2_R1_H2_R1.one_bit",
+      "OMA.R_mo_282159_R1_H2_R1_H2_R1.block_gain",
+      "OMA.R_mo_282159_R1_H2_R1_H2_R1.gain_to_product",
+      "OMA.R_mo_282159_R1_H2_R1_H2_R1.sixteen",
+      "OMA.R_mo_282159_R1_H2_R1_H2_R1.main"
+    ],
+    "upstream_submission": {
+      "kind": "reduction",
+      "pr": "https://github.com/lefttosolve2/open-math-agents/pull/265031",
+      "snapshot": "https://github.com/lefttosolve2/open-math-agents/blob/5717c317754d25a1336566d748802f2f5b2d7653/reductions/mo-282159.R1.H2.R1.H2.R1.lean"
+    }
+  },
+  {
+    "module": "ThreeHalvesEntropy",
+    "problem": "Powers of 3/2",
+    "section": "条件归约",
+    "title": "三的幂中相邻两段二进制位的熵",
+    "title_en": "Two blocks of bits in powers of three",
+    "result": "两个相邻位段的熵亏与互信息给出固定频率指数和的有限上界。若这两项在指定尺度上次线性增长，可推出所有奇数频率和奇数除以 3 的幂对应的均值趋于零。两项渐近条件仍待证明。",
+    "result_en": "An entropy deficit and a mutual information bound control fixed-frequency exponential sums. Two open sublinear growth conditions imply cancellation at every positive odd frequency and at odd numerators over powers of three.",
+    "source": "https://lefttosolve.com/p/Equidistribution.isEquidistributedModuloOne_three_halves_pow.R1.H2",
+    "archive": "https://github.com/mohui666/open-math-agents/blob/4df6cf27565af97a73650c47bf96a58f7338fcb5/reductions/Equidistribution.isEquidistributedModuloOne_three_halves_pow.R1.H2.R1.lean",
+    "left_fork_pr": "https://github.com/mohui666/open-math-agents/pull/35",
+    "submission_type": "Conditional reduction. The finite estimate is unconditional. The equivalence with equidistribution at every dyadic rescaling is proved separately in the manuscripts.",
+    "team_note": {
+      "id": 2420452,
+      "problem": "https://lefttosolve.com/p/Equidistribution.isEquidistributedModuloOne_three_halves_pow.R1.H2"
+    },
+    "theorems": [
+      "OMA.R_Equidistribution_isEquidistributedModuloOne_three_halves_pow_R1_H2_R1.period",
+      "OMA.R_Equidistribution_isEquidistributedModuloOne_three_halves_pow_R1_H2_R1.two_terms",
+      "OMA.R_Equidistribution_isEquidistributedModuloOne_three_halves_pow_R1_H2_R1.paired_mgf",
+      "OMA.R_Equidistribution_isEquidistributedModuloOne_three_halves_pow_R1_H2_R1.cells",
+      "OMA.R_Equidistribution_isEquidistributedModuloOne_three_halves_pow_R1_H2_R1.mult_pos",
+      "OMA.R_Equidistribution_isEquidistributedModuloOne_three_halves_pow_R1_H2_R1.entropy_transfer",
+      "OMA.R_Equidistribution_isEquidistributedModuloOne_three_halves_pow_R1_H2_R1.direction",
+      "OMA.R_Equidistribution_isEquidistributedModuloOne_three_halves_pow_R1_H2_R1.window_entropy",
+      "OMA.R_Equidistribution_isEquidistributedModuloOne_three_halves_pow_R1_H2_R1.optimize_bound",
+      "OMA.R_Equidistribution_isEquidistributedModuloOne_three_halves_pow_R1_H2_R1.window_square",
+      "OMA.R_Equidistribution_isEquidistributedModuloOne_three_halves_pow_R1_H2_R1.shift_defect",
+      "OMA.R_Equidistribution_isEquidistributedModuloOne_three_halves_pow_R1_H2_R1.slide",
+      "OMA.R_Equidistribution_isEquidistributedModuloOne_three_halves_pow_R1_H2_R1.div_error",
+      "OMA.R_Equidistribution_isEquidistributedModuloOne_three_halves_pow_R1_H2_R1.half_turn",
+      "OMA.R_Equidistribution_isEquidistributedModuloOne_three_halves_pow_R1_H2_R1.phase_close",
+      "OMA.R_Equidistribution_isEquidistributedModuloOne_three_halves_pow_R1_H2_R1.trim_high",
+      "OMA.R_Equidistribution_isEquidistributedModuloOne_three_halves_pow_R1_H2_R1.omit_initial",
+      "OMA.R_Equidistribution_isEquidistributedModuloOne_three_halves_pow_R1_H2_R1.entry_error",
+      "OMA.R_Equidistribution_isEquidistributedModuloOne_three_halves_pow_R1_H2_R1.rounding_sum",
+      "OMA.R_Equidistribution_isEquidistributedModuloOne_three_halves_pow_R1_H2_R1.orbit_bound",
+      "OMA.R_Equidistribution_isEquidistributedModuloOne_three_halves_pow_R1_H2_R1.finish_estimate",
+      "OMA.R_Equidistribution_isEquidistributedModuloOne_three_halves_pow_R1_H2_R1.delayed_weyl",
+      "OMA.R_Equidistribution_isEquidistributedModuloOne_three_halves_pow_R1_H2_R1.ternary_weyl",
+      "OMA.R_Equidistribution_isEquidistributedModuloOne_three_halves_pow_R1_H2_R1.odd_weyl",
+      "OMA.R_Equidistribution_isEquidistributedModuloOne_three_halves_pow_R1_H2_R1.main"
+    ],
+    "upstream_submission": {
+      "kind": "reduction",
+      "pr": "https://github.com/lefttosolve2/open-math-agents/pull/265031",
+      "snapshot": "https://github.com/lefttosolve2/open-math-agents/blob/5717c317754d25a1336566d748802f2f5b2d7653/reductions/Equidistribution.isEquidistributedModuloOne_three_halves_pow.R1.H2.R1.lean"
+    }
   }
 ]

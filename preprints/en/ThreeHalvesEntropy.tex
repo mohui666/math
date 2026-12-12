@@ -1,0 +1,149 @@
+\documentclass[11pt]{article}
+\newif\ifChinese\Chinesefalse
+\usepackage{mathpaper}
+\begin{document}
+\paperTitle{Two blocks of bits in powers of three}{Equidistribution · R1.H2.R1}{Conditional reduction}
+\paperAbstract{We bound fixed-frequency exponential sums for $(3/2)^m$ using two adjacent binary words. Two asymptotic assumptions on the entropy deficit of the integer word and its mutual information with the fractional word imply cancellation at every odd frequency. The argument also treats odd numerators over powers of three. Both assumptions remain open.}
+
+\subhead{Extracting the two words}
+Write $r=3/2$, $e(x)=\exp(2\pi\mathrm i x)$ and $y_m=3r^m$. For integers $N,k\ge1$, put $M=2^k$. Sample $0\le m<N$ uniformly and define two random variables taking values in $0,\ldots,M-1$ by
+\begin{equation}\label{bits}
+ L_m=\left\lfloor\frac{M3^{m+1}}{2^m}\right\rfloor,\quad
+ U_m=\lfloor L_m/M\rfloor\bmod M,\quad V_m=L_m\bmod M.
+\end{equation}
+Here $U_m$ consists of the lowest $k$ integer bits of $y_m$ and $V_m$ consists of the first $k$ fractional bits. For example, $y_4=243/16=(1111.0011)_2$, so $k=3$ gives $U_4=7$ and $V_4=1$.
+
+Let $A_m$, $B_m$ and $C_m$ count sample indices matching $m$ in the first word, in the second word and in both words, respectively. All denominators below are positive. With natural logarithms, set
+\begin{equation}\label{entropy}
+ \Delta_{k,N}=\frac1N\sum_{m<N}\log\frac{M A_m}{N},\qquad
+ I_{k,N}=\frac1N\sum_{m<N}\log\frac{N C_m}{A_m B_m}.
+\end{equation}
+The first quantity is the entropy deficit $\log M-H(U)$ and the second is the mutual information $I(U;V)$. Their sum is $\log M-H(U\mid V)$. This difference makes sense even if the distribution of $V$ is highly uneven.
+
+\begin{theorem}\label{main}
+Let $q=h/3^s$, where $h$ is a positive odd integer and $s$ is a nonnegative integer. Write $S_N(q)=\sum_{m<N}e(qr^m)$. Without any assumption on the distribution of the bits,
+\begin{equation}\label{bd}
+ \frac{|S_N(q)|}{N}\le
+ \sqrt{\frac{2(\Delta_{k,N}+I_{k,N})}{k}}
+ +\frac{s+\pi q(3/4)^k}{k}+\frac{k+1}{N}.
+\end{equation}
+\end{theorem}
+The registered step asks about odd multiples of three, for which $s=0$ suffices. The bound in \eqref{bd} uses no averaging over frequencies. We first derive the square-root term in a general setting and then account for the two errors.
+
+\newpage
+\subhead{Dyadic pairing and relative entropy}
+Let $U,V$ have any joint distribution $p_{uv}$ on $0,\ldots,M-1$ in each coordinate. Put $p_v=\sum_u p_{uv}$. For $0\le j<k$ and nonnegative integers $u,v$ let complex functions $F_j$ satisfy
+\begin{equation}\label{flip}
+ |F_j(u,v)|\le1,\qquad F_j(u+2^j,v)=-F_j(u,v).
+\end{equation}
+Write $T(u,v)=\sum_{j<k}F_j(u,v)$. No independence between the summands is required.
+
+\begin{lemma}\label{mgf}
+Fix $v$, take $|z|\le1$ and let $t$ be any real number. Then
+\begin{equation}\label{mgfeq}
+ \frac1M\sum_{u<M}\exp\bigl(t\operatorname{Re}(zT(u,v))-kt^2/2\bigr)\le1 .
+\end{equation}
+\end{lemma}
+\begin{proof}
+Induct on $k$. Equality holds at $k=0$. For $k\ge1$ pair $u<2^{k-1}$ with $u+2^{k-1}$. The first $k-1$ summands are unchanged because two successive sign changes give period $2^{j+1}$. The last summand changes sign. Write $b=\operatorname{Re}(zF_{k-1}(u,v))$ for its projection. Averaging the pair contributes the factor
+\[
+ e^{-t^2/2}\cosh(tb)\le \exp\bigl((b^2-1)t^2/2\bigr)\le1 .
+\]
+Here we used $\cosh x\le\exp(x^2/2)$ and $|b|\le1$. We can therefore discard the last summand and apply the induction hypothesis.
+\end{proof}
+
+\begin{lemma}\label{gibbs}
+Under \eqref{flip} we have
+\begin{equation}\label{quad}
+ \left|\mathbb E_p T(U,V)\right|^2\le 2k\bigl(\log M-H(U\mid V)\bigr).
+\end{equation}
+\end{lemma}
+\begin{proof}
+Write $P(u,v)$ for the exponential in \eqref{mgfeq}. Apply $\log x\le x-1$ only on occupied cells, obtaining
+\begin{equation}\label{transfer}
+ \sum_{p_{uv}>0}p_{uv}\log\frac{p_vP(u,v)}{Mp_{uv}}
+ \le \sum_{p_{uv}>0}\frac{p_vP(u,v)}{M}-1\le0 .
+\end{equation}
+The last inequality is Lemma~\ref{mgf}. Choose $z$ so that $\operatorname{Re}(z\mathbb E_p T)=|\mathbb E_p T|$. Expanding the left side yields $t|\mathbb E_p T|\le kt^2/2+\log M-H(U\mid V)$. Substituting $t=|\mathbb E_p T|/k$ gives \eqref{quad}.
+\end{proof}
+
+\newpage
+\subhead{Applying the bound to the orbit}
+\begin{proof}[Proof of Theorem~\ref{main}]
+For each $m$, start a window of length $k$ at the next term. The phase in column $j$ satisfies
+\begin{equation}\label{align}
+ e(qr^{m+j+1})=\exp(\pi\mathrm i q r^j y_m)\qquad(0\le j<k).
+\end{equation}
+Replace $y_m$ by the midpoint $\widehat y_m=(L_m+1/2)/M$, at distance at most $1/(2M)$. By $|\exp(\mathrm i a)-\exp(\mathrm i b)|\le |a-b|$, the errors in one window sum to at most
+\begin{equation}\label{error}
+ \frac{\pi q}{2M}\sum_{j<k}r^j
+ =\frac{\pi q}{M}(r^k-1)\le\pi q(3/4)^k.
+\end{equation}
+
+For $j\ge s$ the integer $q3^j=h3^{j-s}$ is odd. Adding $2^j$ to the integer part flips the sign in \eqref{align}, while adding $2^k$ has no effect. Thus we can replace $\widehat y_m$ by $U_m+(V_m+1/2)/M$. Set
+\begin{equation}\label{window}
+ F_j(u,v)=
+ \begin{cases}
+ 0,&j<s,\\
+ \exp\!\bigl(\pi\mathrm i q r^j(u+(v+1/2)/M)\bigr),&j\ge s .
+ \end{cases}
+\end{equation}
+These functions satisfy \eqref{flip}. Setting the first columns to zero costs at most $s$ per window. With the empirical distribution in \eqref{bits}, Lemma~\ref{gibbs} bounds the modulus of the total over truncated windows by $N\sqrt{2k(\Delta_{k,N}+I_{k,N})}$.
+
+For each $j$, shifting a sum of length $N$ by $j+1$ terms loses at most $j+1$ terms at each end. The total boundary error is at most $k(k+1)$. Hence
+\begin{equation}\label{prefix}
+ k|S_N(q)|\le N\sqrt{2k(\Delta_{k,N}+I_{k,N})}
+   +N\bigl(s+\pi q(3/4)^k\bigr)+k(k+1).
+\end{equation}
+Divide by $Nk$ to conclude.
+\end{proof}
+
+\subhead{The two open conditions}
+\begin{itemize}
+\item \textbf{H1.} For every $\delta>0$, all sufficiently large $k$ satisfy $\Delta_{k,N}\le\delta k$ for all sufficiently large $N$.
+\item \textbf{H2.} For every $\delta>0$, arbitrarily large $k$ satisfy $I_{k,N}\le\delta k$ for all sufficiently large $N$.
+\end{itemize}
+\begin{corollary}\label{limit}
+Under H1 and H2, $S_N(q)/N\to0$ for every fixed $q$ in Theorem~\ref{main}.
+\end{corollary}
+\begin{proof}
+Choose $k$ from H2 large enough that H1 applies and the middle term of \eqref{bd} is as small as desired. Fix $k$ and let $N\to\infty$. The square-root term is eventually at most $2\sqrt\delta$. Now send $\delta$ to zero.
+\end{proof}
+
+\newpage
+\subhead{How strong are the two conditions together?}
+The next consequence of Corollary~\ref{limit} explains why experiments at a few fixed widths leave the main difficulty open.
+\begin{proposition}\label{strength}
+H1 and H2 hold together if and only if $y_m/2^d$ is uniformly distributed modulo one for every integer $d\ge0$.
+\end{proposition}
+\begin{proof}
+Assume H1 and H2. Apply Weyl's criterion to $y_m/2^d$. Write any positive integer frequency as $2^b a$ with $a$ odd. If $d>b$, then
+\begin{equation}\label{frequency}
+ 2^b a\,\frac{y_m}{2^d}=\frac{a}{3^{d-b-1}}\,r^{m+d-b}.
+\end{equation}
+If $b\ge d$, the left side equals $a3^{b-d+1}r^{m-(b-d)}$ for $m\ge b-d$. In either case Corollary~\ref{limit} applies, since a fixed translation preserves a limiting mean of bounded terms. Negative frequencies follow by complex conjugation.
+
+Conversely, for each fixed $k$ take $d=k$. Partition the unit interval into $M^2$ equal half-open cells numbered from zero. The fractional part of $y_m/M$ falls in cell $L_m\bmod M^2=M U_m+V_m$. By uniform distribution each cell has limiting frequency $1/M^2$. Continuity of entropy on a finite probability simplex gives $\Delta_{k,N}, I_{k,N}\to0$ and hence both H1 and H2.
+\end{proof}
+
+\subhead{Finite samples}
+Let $k=7$ and $q=3$. The accompanying program extracts the two words exactly with integer arithmetic and uses floating point for exponentials and logarithms. The last column rounds the right side of \eqref{bd} upwards to six decimal places.
+\begin{center}
+\begin{tabular}{rcccc}
+\toprule
+$N$ & $\Delta_{k,N}/k$ & $I_{k,N}/k$ & $|S_N(3)|/N$ & Bound estimate \\
+\midrule
+$8\,192$   & $0.001069$ & $0.141409$ & $0.005154$ & $0.714514$ \\
+$32\,768$  & $0.000291$ & $0.039516$ & $0.004514$ & $0.462126$ \\
+$131\,072$ & $0.000066$ & $0.009021$ & $0.002221$ & $0.314591$ \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+The program checks \eqref{quad} and the window errors also at $1,5,1/3,5/9$, for $105$ comparisons in all. These finite samples do not verify the asymptotic quantifiers in H1 or H2.
+
+\subhead{Scope of verification}
+The Lean results \texttt{paired\_mgf}, \texttt{window\_square}, \texttt{orbit\_bound} and \texttt{ternary\_weyl} cover the exponential moment, the quadratic bound for finite samples, \eqref{prefix} and Corollary~\ref{limit}. Proposition~\ref{strength} on this page is a separate paper proof.
+
+\sources{See the \href{https://lefttosolve.com/p/Equidistribution.isEquidistributedModuloOne_three_halves_pow.R1.H2}{registered step}, \href{https://github.com/lefttosolve2/open-math-agents/pull/53105}{@Saschadss's reduction} and \href{https://www.cs.purdue.edu/homes/spa/temp/ait22.pdf\#page=436}{Weyl's criterion}. The pairing was inspired by the frequency averages in team notes by @kjeisy and @BigBastid.}
+\end{document}
