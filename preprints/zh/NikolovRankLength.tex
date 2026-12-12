@@ -1,0 +1,73 @@
+\documentclass[11pt]{article}
+\newif\ifChinese\Chinesetrue
+\usepackage{mathpaper}
+\newcommand{\PSL}{\mathrm{PSL}_2}
+\newcommand{\SL}{\mathrm{SL}_2}
+\newcommand{\len}[1]{\lvert #1\rvert_{\rm red}}
+\begin{document}
+\paperTitle{满标记下的交换子词长度下界}{arXiv 2309.16252}{有限群 · 等秩情形的障碍}
+\paperAbstract{设 $p\ge5$ 是素数。若自由群导群中的一个词在 $\PSL(\mathbb F_p)$ 的每个生成元组上都给出第一个生成元，则其约化长度至少为 $2(p-1)$。一个单参数多项式就能给出这个估计。它排除了 Nikolov 猜想 A 的有限词长判据中变量数等于生成元数上界的情形。}
+
+\subhead{一族生成元对}
+取 $d\ge2$，记 $F_d$ 的自由生成元为 $x_1,\ldots,x_d$。称满同态 $q:F_d\twoheadrightarrow S$ 为群 $S$ 的一个满标记。记 $S_p=\PSL(\mathbb F_p)$，用上横线表示从 $\SL(\mathbb F_p)$ 到 $S_p$ 的自然投影。
+
+\begin{theorem}\label{thm:bound}
+若 $w\in F_d'$，并且在 $S_p$ 的每个满标记上都有 $q(w)=q(x_1)$，则
+\begin{equation}\label{eq:bound}
+ \len w\ \ge\ 2(p-1).
+\end{equation}
+事实上，只要求这个等式在下面 $p-1$ 个满标记上成立就够了。
+\end{theorem}
+
+\begin{proof}
+在 $\SL(\mathbb F_p)$ 内取
+\begin{equation}\label{eq:pair}
+ A=\begin{pmatrix}1&1\\0&1\end{pmatrix},\qquad
+ B(b)=\begin{pmatrix}1&0\\b&1\end{pmatrix}.
+\end{equation}
+把 $x_1,x_2$ 依次映到 $\overline A,\overline{B(b)}$，其余生成元都映到单位元。若 $b\ne0$，由于底域为素域，$A$ 和 $B(b)$ 的幂能给出所有上、下三角的初等剪切矩阵。它们生成 $\SL(\mathbb F_p)$，故这些映射都是满标记。
+
+在矩阵提升上从左向右读长度为 $m$ 的约化词。读完 $k$ 个字母后，矩阵首行为两个多项式的取值 $(u(b),v(b))$，且
+\begin{equation}\label{eq:degree}
+ 2\deg u\le k,\qquad 2\deg v+1\le k
+ \qquad(\deg 0=-\infty).
+\end{equation}
+初始行是 $(1,0)$。右乘 $A^{\pm1}$ 只会把 $v$ 变为 $v\pm u$。右乘 $B(b)^{\pm1}$ 只会把 $u$ 变为 $u\pm bv$。两种操作都使上述不等式在 $k$ 换为 $k+1$ 后继续成立。
+
+当 $b\ne0$ 时，最后的矩阵代表 $\overline A$，所以首行两项相等。当 $b=0$ 时，矩阵生成的群为循环群。由 $w\in F_d'$，它在这里取单位矩阵，故 $(v-u)(0)=-1$。于是 $v-u$ 非零，且有 $p-1$ 个不同的根。由式 \eqref{eq:degree}，其次数至多为 $\lfloor m/2\rfloor$，得到式 \eqref{eq:bound}。
+\end{proof}
+
+\newpage
+\subhead{等秩时为何所有满标记都出现}
+固定有限群 $S$，设子群 $R\le F_d$ 包含于 $S$ 的每个满标记的核。设自同态 $t:F_d\to F_d$ 满足
+\begin{equation}\label{eq:span}
+ \langle t(F_d),R\rangle=F_d.
+\end{equation}
+
+\begin{lemma}\label{lem:permute}
+映射 $q\mapsto qt$ 给出满标记集合的一个置换。特别地，若 $t(z)\in R$，则每个满标记 $q$ 都满足 $q(z)=1$。
+\end{lemma}
+\begin{proof}
+由式 \eqref{eq:span} 和 $q(R)=1$ 可知 $qt$ 满射。若 $qt=rt$，则 $q,r$ 在 $t(F_d)$ 和 $R$ 上一致，故在 $F_d$ 上一致。每个满标记由 $S$ 的 $d$ 个元素决定，因而此映射是有限集合到自身的单射，必为满射。将任意满标记写成 $rt$，再对 $z$ 求值，即得最后的结论。
+\end{proof}
+
+给定阶数上限 $L$，记 $R_L$ 为所有阶数至多为 $L$ 的完美单群的全部满标记的核交。有限词长判据中要把 $n$ 个变量代入 $F_d$。当 $n=d$ 时，这个代换恰好是自同态。
+
+\begin{corollary}
+设 $t:F_d\to F_d$ 对 $R=R_L$ 满足式 \eqref{eq:span}，且 $w\in F_d'$ 满足
+\begin{equation}\label{eq:shallow}
+ t(x_1w^{-1})\in R_L .
+\end{equation}
+对每个满足 $p\ge5$ 且 $|S_p|\le L$ 的素数 $p$，有 $\len w\ge2(p-1)$。因此给定任意词长上限，等秩情形在所有充分大的规模下都没有符合该上限的解。
+\end{corollary}
+\begin{proof}
+群 $S_p$ 是完美单群。由引理 \ref{lem:permute}，式 \eqref{eq:shallow} 使得每个 $S_p$ 的满标记都满足 $q(w)=q(x_1)$，再用定理 \ref{thm:bound} 即可。对任意词长上限 $M$，取素数 $p\ge M+5$，则所有 $L\ge|S_p|$ 都已足够。
+\end{proof}
+
+有限词长判据中更深的各层都是 $R_L$ 的子群，故同一下界也适用。当 $n>d$ 时，预合成把秩 $d$ 的满标记送到秩 $n$ 的满标记，有限集合上的自映射论证无法照搬。猜想 A 允许源群有任意有限个生成元。
+
+\sources{\href{https://arxiv.org/abs/2309.16252}{Nikolov，猜想 A}\enspace·\enspace
+\href{https://github.com/mohui666/open-math-agents/pull/27}{有限词长判据}\enspace·\enspace
+\href{https://lefttosolve.com/p/arxiv-2309.16252}{协作笔记 2414546}\\
+\href{https://wiki.lefttosolve.com/api/decl/2359907}{较早的生成元个数定性障碍，LTS Wiki 2359907}。本文独立证明上述定量结果。}
+\end{document}

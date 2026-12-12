@@ -1,0 +1,72 @@
+\documentclass[11pt]{article}
+\newif\ifChinese\Chinesefalse
+\usepackage{mathpaper}
+\newcommand{\PSL}{\mathrm{PSL}_2}
+\newcommand{\SL}{\mathrm{SL}_2}
+\newcommand{\len}[1]{\lvert #1\rvert_{\rm red}}
+\begin{document}
+\paperTitle{A lower bound on word length over all generating tuples}{arXiv 2309.16252}{Finite groups · Equal-rank obstruction}
+\paperAbstract{Let $p\ge5$ be prime. A word in the derived subgroup of a free group agreeing with the first generator on every generating tuple of $\PSL(\mathbb F_p)$ has reduced length at least $2(p-1)$. A polynomial in one parameter gives this estimate. It rules out the equal-rank case of a finite test for Nikolov's Conjecture A.}
+
+\subhead{A family of generating pairs}
+Let $F_d$ have free generators $x_1,\ldots,x_d$, with $d\ge2$. A marking of a group $S$ is a surjection $q:F_d\twoheadrightarrow S$. Write $S_p=\PSL(\mathbb F_p)$, and denote passage from $\SL(\mathbb F_p)$ to $S_p$ by a bar.
+
+\begin{theorem}\label{thm:bound}
+Suppose $w\in F_d'$ and $q(w)=q(x_1)$ for every marking of $S_p$. Then
+\begin{equation}\label{eq:bound}
+ \len w\ \ge\ 2(p-1).
+\end{equation}
+It suffices to impose the equality on the $p-1$ markings below.
+\end{theorem}
+
+\begin{proof}
+In $\SL(\mathbb F_p)$ use
+\begin{equation}\label{eq:pair}
+ A=\begin{pmatrix}1&1\\0&1\end{pmatrix},\qquad
+ B(b)=\begin{pmatrix}1&0\\b&1\end{pmatrix}.
+\end{equation}
+Send $x_1,x_2$ to $\overline A,\overline{B(b)}$ and all other letters to the identity. When $b\ne0$, powers of $A$ and $B(b)$ give all upper and lower transvections, since the field is prime. They generate $\SL(\mathbb F_p)$, so these maps are markings.
+
+Read the reduced word of length $m$ from left to right on the matrix lifts. After $k$ letters its top row consists of polynomial values $(u(b),v(b))$, where
+\begin{equation}\label{eq:degree}
+ 2\deg u\le k,\qquad 2\deg v+1\le k
+ \qquad(\deg 0=-\infty).
+\end{equation}
+Indeed, start with $(1,0)$. Right multiplication by $A^{\pm1}$ changes only $v$, to $v\pm u$. Right multiplication by $B(b)^{\pm1}$ changes only $u$, to $u\pm bv$. Each update preserves the bounds with $k$ replaced by $k+1$.
+
+For $b\ne0$ the final matrix represents $\overline A$, so its two top entries agree. At $b=0$ the image is cyclic. Since $w\in F_d'$, its lift is then the identity and $(v-u)(0)=-1$. Thus $v-u$ is a nonzero polynomial having $p-1$ distinct roots. By \eqref{eq:degree}, its degree is at most $\lfloor m/2\rfloor$, giving \eqref{eq:bound}.
+\end{proof}
+
+\newpage
+\subhead{Why every marking matters at rank $d$}
+Fix a finite group $S$ and a subgroup $R\le F_d$ contained in the kernel of every marking of $S$. Suppose $t:F_d\to F_d$ is an endomorphism satisfying
+\begin{equation}\label{eq:span}
+ \langle t(F_d),R\rangle=F_d.
+\end{equation}
+\begin{lemma}\label{lem:permute}
+Precomposition $q\mapsto qt$ permutes the markings of $S$. In particular, if $t(z)\in R$ then $q(z)=1$ for every marking $q$.
+\end{lemma}
+\begin{proof}
+Equation \eqref{eq:span} and $q(R)=1$ make $qt$ surjective. If $qt=rt$ then $q,r$ agree on both $t(F_d)$ and $R$, hence on $F_d$. This is an injection of a finite set into itself, because a marking is determined by $d$ elements of $S$. For the final claim, write any marking as $rt$ and evaluate it on $z$.
+\end{proof}
+
+For a cutoff $L$, let $R_L$ be the intersection of the kernels of all markings of all perfect simple groups of order at most $L$. In the word-length criterion, $n$ variables may be substituted into $F_d$. At $n=d$ this gives an endomorphism.
+
+\begin{corollary}
+Suppose $t:F_d\to F_d$ satisfies \eqref{eq:span} with $R=R_L$, and $w\in F_d'$ satisfies
+\begin{equation}\label{eq:shallow}
+ t(x_1w^{-1})\in R_L .
+\end{equation}
+For every prime $p\ge5$ with $|S_p|\le L$ we have $\len w\ge2(p-1)$. Thus for any fixed length budget, all sufficiently large cutoffs are impossible at rank $d$.
+\end{corollary}
+\begin{proof}
+The group $S_p$ is simple and perfect. By Lemma \ref{lem:permute}, \eqref{eq:shallow} gives $q(w)=q(x_1)$ for all markings of $S_p$. Apply Theorem \ref{thm:bound}. For a budget $M$, take a prime $p\ge M+5$ and then every $L\ge|S_p|$.
+\end{proof}
+
+The deeper layers of the finite criterion are subgroups of $R_L$, so the same obstruction applies. When $n>d$, precomposition maps markings of rank $d$ to markings of rank $n$. The finite self-map argument no longer applies. Conjecture A allows any finite number of source generators.
+
+\sources{\href{https://arxiv.org/abs/2309.16252}{Nikolov, Conjecture A}\enspace·\enspace
+\href{https://github.com/mohui666/open-math-agents/pull/27}{Finite word-length criterion}\enspace·\enspace
+\href{https://lefttosolve.com/p/arxiv-2309.16252}{Team note 2414546}\\
+\href{https://wiki.lefttosolve.com/api/decl/2359907}{Earlier qualitative rank obstruction, LTS Wiki 2359907}. The proof above is independent.}
+\end{document}

@@ -1,0 +1,125 @@
+\documentclass[11pt]{article}
+\newif\ifChinese\Chinesetrue
+\usepackage{mathpaper}
+\newcommand{\Fr}{\Phi}
+\newcommand{\ord}[1]{\lvert #1\rvert}
+\newcommand{\len}[1]{\lvert #1\rvert_{\rm red}}
+\begin{document}
+\paperTitle{Nikolov 猜想 A 的有限词长判据}{arXiv 2309.16252}{有限群 · 条件归约}
+\paperAbstract{对每个生成元数上界，我们构造一列逐渐加强的有限测试，证明每个测试都有解。剩下的问题是，能否选定一个变量数，使最短解的词长始终有界。在下文给出的有界共轭生成假设下，这个长度条件与猜想 A 等价。}
+
+\subhead{每个规模只做一个有限测试}
+群与自身的导群相等时，称它为完美群。Nikolov 猜想，对每个 $d\ge2$，存在一个有限生成的完美群 $\Gamma_d$，使每个至多由 $d$ 个元素生成的有限完美群都是它的商群。这里允许 $\Gamma_d$ 为无限群。
+
+记 $F_j$ 为秩 $j$ 的自由群。固定 $d$ 和阶数上限 $L\ge0$，令
+\begin{equation}\label{eq:base}
+ R_L=\bigcap_{\rho:F_d\twoheadrightarrow S}\ker\rho,\qquad B_L=F_d/R_L .
+\end{equation}
+其中 $S$ 遍历阶数至多为 $L$ 的完美单群，对每个 $S$ 都取遍所有满同态 $\rho$。空交约定为 $F_d$。给定子群 $D$ 和正整数 $m$，用 $D^m$ 表示 $D$ 中所有 $m$ 次幂生成的子群，定义
+\begin{equation}\label{eq:layer}
+ A_m(D)=[D,D]D^m,\qquad D_{L,0}=R_L,\qquad
+ D_{L,j+1}=A_{L!}(D_{L,j}).
+\end{equation}
+
+取 $n\ge d$、$w_1,\ldots,w_n\in F_n'$ 及代换 $t:F_n\to F_d$。设 $x_i$ 是自由生成元，要求
+\begin{equation}\label{eq:test}
+ t(F_n)R_L=F_d,\qquad t(x_iw_i^{-1})\in D_{L,L}\quad(1\le i\le n).
+\end{equation}
+第一个条件要求代换的像生成整个商群 $B_L$。只逐个检查投影是否满射会漏掉对角子群，例如 $S\times S$ 内的 $\{(x,x):x\in S\}$。
+
+\begin{theorem}\label{thm:criterion}
+固定上述 $d,n$，令
+\begin{equation}\label{eq:minimum}
+ \lambda_{d,n}(L)=\min_{(w,t)\text{ 满足 }\eqref{eq:test}}
+       \ \max_{1\le i\le n}\len{w_i}.
+\end{equation}
+每个 $\lambda_{d,n}(L)$ 都是有限整数，且随 $L$ 单调不减。猜想 A 蕴含
+\begin{equation}\label{eq:bound}
+ \forall d\ge2\quad\exists n\ge d\quad\sup_{L\ge0}\lambda_{d,n}(L)<\infty .
+\end{equation}
+在第 4 页的有限群假设下，式 \eqref{eq:bound} 也蕴含猜想 A。
+\end{theorem}
+
+式 \eqref{eq:minimum} 只计 $w_i$ 自由约化后的长度。每次测试可以重新选择 $w$ 和 $t$，代换后各生成元的长度不受限制。
+
+\newpage
+\subhead{有限 Frattini 扩张为何能检验关系式}
+有限群 $E$ 的 Frattini 子群 $\Fr(E)$ 是所有极大真子群的交。若 $V\Fr(E)=E$，则 $V=E$，因为每个真子群都包含在一个极大真子群中。当满同态 $\pi:E\twoheadrightarrow Q$ 的核 $K$ 满足 $K\le\Fr(E)$ 时，称它为 Frattini 扩张。
+
+\begin{lemma}\label{lem:depth}
+设 $\pi$ 是有限 Frattini 扩张，$m=\ord Q$。对任意同态 $g:F_d\to E$，令 $q=\pi g$，则
+\begin{equation}\label{eq:depth}
+ A_m^{\,k}(\ker q)\le\ker g,\qquad k=\lfloor\log_2\ord K\rfloor .
+\end{equation}
+\end{lemma}
+\begin{proof}
+先证 $\ord K$ 的每个素因子 $p$ 都整除 $\ord Q$。否则，由于 $\Fr(E)$ 幂零，它唯一的 Sylow $p$ 子群 $P$ 非平凡，且是 $\Fr(E)$ 的特征子群，因而在 $E$ 中正规。又因 $[E:\Fr(E)]$ 整除 $\ord Q$，$P$ 是 $E$ 的 Hall 子群。由 Schur--Zassenhaus 定理，存在补群 $V$。于是 $V\Fr(E)=E$ 推出 $V=E$，与 $P\ne1$ 矛盾。
+
+若 $1\ne D\le K$，则 $D$ 可解，故 $D/D'$ 非平凡。取 $\ord{D/D'}$ 的一个素因子 $p$，由 Cauchy 定理，$D/D'$ 中存在一个 $p$ 阶元。因 $p\mid m$，这个有限阿贝尔群上的 $m$ 次幂映射有非平凡的核，故不满射。这给出 $A_m(D)<D$。
+
+运算 $A_m$ 与取同态像可交换。从 $K$ 的子群出发，只要像非平凡，每一步都使其阶至少减半。由 $\ord K<2^{k+1}$，第 $k$ 步所得像的阶小于 $2$，故像平凡。这也包括 $K=1$ 的情形。
+\end{proof}
+
+\begin{proposition}\label{prop:mark}
+固定满同态 $q:F_d\twoheadrightarrow Q$ 和词组 $w$，其中 $Q$ 有限。以下两项等价。
+\begin{enumerate}[label=(\roman*)]
+\item 对每个深度 $j$，存在 $t:F_n\to F_d$ 使 $qt$ 满射，且把所有 $x_iw_i^{-1}$ 送入 $A_{\ord Q}^{\,j}(\ker q)$。
+\item 对每个有限 Frattini 扩张 $E\twoheadrightarrow Q$，都存在满同态 $f:F_n\twoheadrightarrow E$ 使所有 $f(x_i)=f(w_i)$ 同时成立。
+\end{enumerate}
+\end{proposition}
+\begin{proof}
+提升 $q$ 给定的自由生成元的像，得到 $g$。在式 \eqref{eq:depth} 的深度取代换，则 $f=gt$ 满足关系式。其像模 $K$ 生成整个商群，故生成 $E$。
+
+反之，对任意正整数 $m$ 和深度 $j$，令 $D=A_m^{\,j}(\ker q)$。这是有限指数正规子群。每一步由 Schreier 引理得到有限生成性，有限生成阿贝尔群模去 $m$ 次幂后为有限群。在 $F_d/D$ 内选一个映满 $Q$ 的极小子群 $U$。其核包含于 $\Fr(U)$，否则某个极大真子群与核的乘积为 $U$，这个真子群仍映满 $Q$。对 $U$ 用 (ii)，再把解的生成元提升到 $F_d$。此时关系词落入 $D$，且生成元的像生成 $Q$。
+\end{proof}
+
+\newpage
+\subhead{合并所有标记并控制词长}
+式 \eqref{eq:base} 中不同的核只有有限多个。由正则置换表示，在必要时补入不动点，可以把每个 $S$ 嵌入 $L$ 个点上的对称群。一个从 $F_d$ 到该对称群的同态由 $d$ 个置换确定。
+
+商群 $B_L$ 是完美群。设已取的核交为 $A$，且 $F_d'A=F_d$。加入一个投影 $\rho$ 时，正规子群 $\rho(A)$ 或平凡，或等于整个 $S$。前一种情形核交不变。后一种情形有 $\rho([A,A])=S$。对 $a\in A$，可选 $b\in[A,A]$ 满足 $\rho(b)=\rho(a)$，于是 $b^{-1}a\in A\cap\ker\rho$，从而 $F_d'(A\cap\ker\rho)=F_d$。从 $A=F_d$ 开始归纳即可。按定义，各单群投影能分离 $B_L$ 的点。
+
+\begin{proof}[定理 \ref{thm:criterion} 中有限性与单调性的证明]
+检验式 \eqref{eq:test} 只用到代换在 $F_d/D_{L,L}$ 中的像及其到 $B_L$ 的投影，故可在有限群中完成。按命题 \ref{prop:mark} 的方法取一个映满 $B_L$ 的极小子群 $U$。提升 $d$ 个生成元即可生成 $U$。又因 $B_L$ 完美，$U'$ 也映满 $B_L$，故 $U'=U$。补入单位元得到满同态 $f:F_n\twoheadrightarrow U$。由 $f(F_n')=U$，可以逐一选取 $w_i\in F_n'$ 使 $f(w_i)=f(x_i)$。再提升到 $F_d$ 即得式 \eqref{eq:test} 的解。
+
+若 $L\ge k$，则 $R_L\le R_k$ 且 $k!\mid L!$。当 $C\le D$ 且 $a\mid b$ 时，$A_b(C)\le A_a(D)$。各层又随深度递减，所以 $D_{L,L}\le D_{k,k}$。同一对 $(w,t)$ 也通过规模 $k$ 的测试，单调性得证。
+\end{proof}
+
+\begin{proposition}\label{prop:diag}
+固定 $d,n,w$。存在任意大的 $L$ 使式 \eqref{eq:test} 有解，当且仅当对所有由 $F_d$ 映满、且能由单群商分离各点的有限完美群 $Q$，命题 \ref{prop:mark} 的 (ii) 都成立。
+\end{proposition}
+\begin{proof}
+给定这样的 $q:F_d\twoheadrightarrow Q$ 及深度 $j$，取通过测试的 $L\ge\max(j,\ord Q)$。每个用来分离点的投影都给出一个阶数至多为 $L$ 的完美单群商，因此 $R_L\le\ker q$。又有 $\ord Q\mid L!$，故 $D_{L,L}\le A_{\ord Q}^{\,j}(\ker q)$。应用命题 \ref{prop:mark} 即可。反向取 $Q=B_L$，在该命题的反向证明中用 $m=L!$ 和 $j=L$。
+\end{proof}
+
+假设式 \eqref{eq:bound} 成立。固定变量数和长度上界，满足要求的约化词组只有有限多个。因此某一组词在任意大的规模上反复出现。命题 \ref{prop:diag} 使这组词适用于上述全部扩张，各个扩张的解之间无需相容。
+
+\newpage
+\subhead{回到原猜想}
+\paragraph{有限群假设 H1}
+对每个 $d\ge2$，存在整数 $b$，使每个至多由 $d$ 个元素生成的有限完美群 $G$ 都有商映射 $\pi:G\twoheadrightarrow Q$，其中 $Q$ 的单群商能分离各点。对任意映满 $Q$ 的子群 $U\le G$，都存在 $c_1,\ldots,c_b\in G$ 使
+\begin{equation}\label{eq:conj}
+ G=\langle c_1Uc_1^{-1},\ldots,c_bUc_b^{-1}\rangle .
+\end{equation}
+
+这个输入可由 Nikolov 与 Segal 的定理 1.1 在纸面上推出。取文中的正规子群 $G_0$ 和 $Q=G/G_0$。按文中的结构描述，$Q$ 有一个非阿贝尔单群直积作为正规子群，对应的商群可解。由于 $Q$ 完美，这个可解商群平凡。选取 $Q$ 的 $d$ 个生成元，允许补入单位元，并在 $U$ 中取提升。它们与 $G_0$ 一起生成 $G$，且 $G'=G$。该定理对每个提升给出 $O(d^3)$ 个共轭元，所以用 $O(d^4)$ 个 $U$ 的共轭子群就足够。允许重复即可统一取 $b$。
+
+\begin{proof}[定理 \ref{thm:criterion} 中两条蕴含的证明]
+先设猜想 A 成立。取 $\Gamma_d$ 的 $n\ge d$ 个生成元，允许补入单位元。完美性保证每个生成元都能表示为这些生成元的普通交换子词 $w_i$。对每个 $L$，第 3 页有限性证明中的 $U$ 是至多由 $d$ 个元素生成的有限完美群。满同态 $\Gamma_d\twoheadrightarrow U$ 把同一组方程送到 $U$ 的一组生成元上。再提升到 $F_d$ 即得式 \eqref{eq:test}，并且词长有统一上界。这一方向无须 H1。
+
+反过来，假设 H1 和式 \eqref{eq:bound} 成立。取第 3 页选出的固定词组 $w$。对 H1 中的 $G$，取映满 $Q$ 的极小子群 $U$。此时 $U\to Q$ 是 Frattini 扩张，且 $Q$ 完美。由命题 \ref{prop:diag}，在 $U$ 内存在满足方程的一组生成元。把它们共轭到式 \eqref{eq:conj} 的 $b$ 个子群，得到 $b$ 组互不重叠的变量，每组 $n$ 个。取群表示
+\begin{equation}\label{eq:pres}
+ \left\langle x_{ji}\ \middle|\
+ x_{ji}=w_i(x_{j1},\ldots,x_{jn}),\quad 1\le j\le b,\quad 1\le i\le n
+ \right\rangle .
+\end{equation}
+每个生成元都在导群中，故这个群完美。由式 \eqref{eq:conj}，它能映满每一个 $G$。该表示只依赖 $d$，因而对登记子题中的任一商群塔，在每一层都适用。
+\end{proof}
+
+\subhead{形式化范围和文献}
+Lean 文件证明了各项有限测试引理、必要性和条件等价。H1 在形式化中保留为假设。式 \eqref{eq:bound} 是 H2，词长能否一致有界仍待证明。
+\sources{\href{https://arxiv.org/abs/2309.16252}{Nikolov，猜想 A} \enspace·\enspace
+\href{https://arxiv.org/pdf/1102.3037\#page=3}{Nikolov--Segal，定理 1.1} \enspace·\enspace
+\href{https://arxiv.org/html/2609.30200v1\#S7}{Pagano--Shusterman，注 7.14}\\
+\href{https://lefttosolve.com/p/arxiv-2309.16252.R1.H1.R2.H2}{Left to Solve，arxiv-2309.16252.R1.H1.R2.H2}}
+\end{document}
