@@ -913,5 +913,50 @@
       "snapshot": "https://github.com/lefttosolve2/open-math-agents/blob/e8769fefa60d10b5c8486b894d771375977c89db/reductions/oeis-a397519.R1.H1.R2.lean"
     },
     "left_fork_pr": "https://github.com/mohui666/open-math-agents/pull/29"
+  },
+  {
+    "module": "Erdos86FaceIncrement",
+    "problem": "Erdős 86",
+    "section": "条件归约",
+    "title": "超立方体的平行面与两种密度增量",
+    "title_en": "Parallel faces of the hypercube and two density increments",
+    "result": "证明两个无条件的选面引理。方向密度差异大时，或归一化度数方差大而单次翻转引起的变化小时，能选出边密度更高的低维面。剩余两项估计只涉及方向密度接近一致的无四圈子图。",
+    "result_en": "An imbalance between coordinate densities, or high degree variance with small one-bit variation, gives a denser face. Two estimates for directionally balanced square-free subgraphs remain open.",
+    "source": "https://lefttosolve.com/p/Erdos86.erdos_86.R2.H2",
+    "archive": "https://github.com/mohui666/open-math-agents/blob/592076b4c042c853b3e80e7ffba93e39ad3480a5/reductions/Erdos86.erdos_86.R2.H2.R1.lean",
+    "left_fork_pr": "https://github.com/mohui666/open-math-agents/pull/28",
+    "submission_type": "Conditional reduction of the high-variance step. The face increments and signed overlap inequality are unconditional. The standalone module includes the exact parent target and required coordinate lemmas.",
+    "team_note": {
+      "id": 2414416,
+      "problem": "https://lefttosolve.com/p/Erdos86.erdos_86.R2.H2"
+    },
+    "theorems": [
+      "OMA.R_Erdos86_erdos_86_R2_H2_R1.cube_size",
+      "OMA.R_Erdos86_erdos_86_R2_H2_R1.mask_invol",
+      "OMA.R_Erdos86_erdos_86_R2_H2_R1.mask_shift",
+      "OMA.R_Erdos86_erdos_86_R2_H2_R1.mask_cost",
+      "OMA.R_Erdos86_erdos_86_R2_H2_R1.face_flip",
+      "OMA.R_Erdos86_erdos_86_R2_H2_R1.shift_test",
+      "OMA.R_Erdos86_erdos_86_R2_H2_R1.all_shifts",
+      "OMA.R_Erdos86_erdos_86_R2_H2_R1.select_base",
+      "OMA.R_Erdos86_erdos_86_R2_H2_R1.pick_directions",
+      "OMA.R_Erdos86_erdos_86_R2_H2_R1.face_selected",
+      "OMA.R_Erdos86_erdos_86_R2_H2_R1.face_transfer",
+      "OMA.R_Erdos86_erdos_86_R2_H2_R1.direction_increment",
+      "OMA.R_Erdos86_erdos_86_R2_H2_R1.degree_increment",
+      "OMA.R_Erdos86_erdos_86_R2_H2_R1.parallel_bound",
+      "OMA.R_Erdos86_erdos_86_R2_H2_R1.signed_bound",
+      "OMA.R_Erdos86_erdos_86_R2_H2_R1.last_level",
+      "OMA.R_Erdos86_erdos_86_R2_H2_R1.large_size",
+      "OMA.R_Erdos86_erdos_86_R2_H2_R1.mass_bound",
+      "OMA.R_Erdos86_erdos_86_R2_H2_R1.density_cutoff",
+      "OMA.R_Erdos86_erdos_86_R2_H2_R1.dense_graph",
+      "OMA.R_Erdos86_erdos_86_R2_H2_R1.main"
+    ],
+    "upstream_submission": {
+      "kind": "reduction",
+      "pr": "https://github.com/lefttosolve2/open-math-agents/pull/263712",
+      "snapshot": "https://github.com/lefttosolve2/open-math-agents/blob/136253e45e6bd66c632dd0bc219a8c01449b56cb/reductions/Erdos86.erdos_86.R2.H2.R1.lean"
+    }
   }
 ]
