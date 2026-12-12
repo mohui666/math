@@ -1,0 +1,76 @@
+\documentclass[11pt]{article}
+\newif\ifChinese\Chinesetrue
+\usepackage{mathpaper}
+\begin{document}
+\paperTitle{二进制骑士序列的出现上界与零位判据}{OEIS A397519}{组合数论 · 贪心序列}
+\paperAbstract{每个形如 $2^L-2$ 的数都在二进制骑士序列中出现。我们用两个相邻的候选行给出首次出现下标的显式上界。对一般问题，我们把任意晚的相容性要求化为每个尺度上一个零位集合的配对条件。}
+
+\subhead{从全为一的行出发}
+用 $Z(v)$ 表示非负整数 $v$ 的二进制写法中所有零位的列号。最右列编号为 $0$，不计前导零，且 $Z(0)=\{0\}$。第 $n$ 行填入最小的未用非负整数 $a_n$，使它的零位不受前两行的零位攻击。骑士攻击对应的行距和列距分别为 $(1,2)$ 或 $(2,1)$。行号从 $0$ 开始。只含一的数 $2^i-1$（$i\ge1$）总与先前各行相容，故每步都有可选值。
+
+\begin{lemma}\label{lem:free}
+若 $Z(a_r)=\varnothing$，则第 $r+1$ 或第 $r+2$ 行的第 $0$ 列不受先前各行攻击。
+\end{lemma}
+\begin{proof}
+第 $r+1$ 行的第 $0$ 列若受到攻击，攻击方只能是第 $r-1$ 行的第 $1$ 列，此时 $r\ge1$。该零位也攻击第 $r+1$ 行的第 $2$ 列，所以这一列不可能是零位。于是第 $r+2$ 行的第 $0$ 列既不受第 $r+1$ 行攻击，也不受第 $r$ 行攻击。
+\end{proof}
+
+\begin{theorem}\label{thm:bound}
+若 $Z(v)\subseteq\{0\}$，则
+\begin{equation}\label{eq:bound}
+ \exists n\le 2^{2v+1}+1,\qquad a_n=v.
+\end{equation}
+特别地，这对一切 $v=2^L-2$（$L\ge1$）成立。
+\end{theorem}
+\begin{proof}
+令 $m=2v+1$。下标 $0$ 至 $2^m$ 的 $2^m+1$ 个值互不相同，所以存在 $t\le2^m$ 使 $a_t\ge2^m$。对每个 $1\le i\le m$，数 $2^i-1$ 必定已在某个 $r_i<t$ 出现。否则第 $t$ 行可以选到比 $a_t$ 更小的值。
+
+由引理 \ref{lem:free}，可取 $s_i\in\{r_i+1,r_i+2\}$，使第 $s_i$ 行的第 $0$ 列安全。此时 $s_i\le 2^m+1$。假设直至这一上界都未见 $v$，则每个 $s_i$ 处都能选 $v$，但实际没有选它，故 $a_{s_i}<v$。考察映射
+\[
+ i\longmapsto (a_{s_i},s_i-r_i-1).
+\]
+第一坐标唯一确定 $s_i$，第二坐标随即确定 $r_i$，进而确定 $i$。这给出从 $2v+1$ 个元素到至多 $2v$ 个元素的单射，矛盾。最后，$2^L-2$ 除最低位外没有零位，$L=1$ 时亦然。
+\end{proof}
+
+\newpage
+\subhead{把相容性化为零位配对}
+只检查攻击而暂不考虑一个数是否已用，称通过检查的数与该行相容。记 $(P)$ 为如下性质
+\begin{equation}\label{eq:late}
+ \forall k,N\ge0\ \exists n\ge N,\qquad 2^k\text{ 与第 } n \text{ 行相容}.
+\end{equation}
+这是登记归约的第一项假设。它足以推出每个非负整数都出现。事实上，任给 $v$，取 $k$ 使 $Z(v)\subseteq\{0,\ldots,k-1\}$。若 $v$ 从未出现，则式 \eqref{eq:late} 给出无穷多个值小于 $v$ 的不同行，与取值互异矛盾。
+
+\begin{lemma}\label{lem:cover}
+令 $Z\subseteq\mathbb N_0$，$d\ge1$。对每个 $j<K$，若 $i\ge0$ 且 $|i-j|=d$，要求存在 $u\in Z$ 使 $|i-u|=d$。此要求等价于同时满足
+\begin{equation}\label{eq:cover}
+\begin{aligned}
+ &j<K,\ d\le j<2d &&\Longrightarrow\quad j\in Z,\\
+ &j<K &&\Longrightarrow\quad j\in Z\ \text{或}\ j+2d\in Z .
+\end{aligned}
+\end{equation}
+\end{lemma}
+\begin{proof}
+取 $i=j+d$，仅有 $j$ 与 $j+2d$ 两个候选位置。若 $d\le j<2d$，还可取 $i=j-d$，此时 $j-2d<0$，故只能选 $j$。反之，右方的 $i$ 由第二条处理。左方的 $i$ 若存在，则在 $j<2d$ 时用第一条，在 $j\ge2d$ 时把第二条用于 $j-2d$。
+\end{proof}
+
+\begin{theorem}\label{thm:criterion}
+性质 $(P)$ 等价于对每个 $K\ge0$，至少有一行 $n$ 的零位集合 $Z=Z(a_n)$ 满足
+\begin{equation}\label{eq:pairs}
+ \{1,2,3\}\subseteq Z,\qquad
+ Z\cap\{j,j+2\}\ne\varnothing,\quad
+ Z\cap\{j,j+4\}\ne\varnothing\quad(0\le j<K).
+\end{equation}
+\end{theorem}
+\begin{proof}
+若 $(P)$ 成立，则 $2^{K+4}$ 已在序列中出现。它的所有低于 $K+4$ 的列都是零位，满足式 \eqref{eq:pairs}。
+
+反之，给定 $k,N$，令 $B$ 为前 $N$ 行的最高列号的最大值，空集时取 $0$。取 $K=\max(k,B)+2$ 并选择式 \eqref{eq:pairs} 的见证行 $n$。对 $j=B+1$ 使用第一对位置，得该行必有超过 $B$ 的零位，故 $n\ge N$。
+
+若前两行某个零位攻击列 $j<K$，则按行距取 $d=2$ 或 $d=1$。式 \eqref{eq:pairs} 给出式 \eqref{eq:cover}，引理 \ref{lem:cover} 表明该零位还会攻击第 $n$ 行的某个实际零位，这违反构造。因此所有 $j<k$ 都安全，得到式 \eqref{eq:late}。
+\end{proof}
+这一判据允许某些低位为一，例如第 $0$ 列。对所有尺度构造满足式 \eqref{eq:pairs} 的行仍是未解步骤。
+
+\sources{\href{https://oeis.org/A397519}{OEIS A397519}\enspace\textperiodcentered\enspace
+\href{https://lefttosolve.com/p/oeis-a397519.R1.H1}{登记命题}\enspace\textperiodcentered\enspace
+\href{https://github.com/mohui666/math/blob/main/lean/Proofs/A397519Knight.lean}{Lean 证明}}
+\end{document}

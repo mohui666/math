@@ -14,6 +14,7 @@
     "reductions/oeis-a217157.R1.H1.R2.lean": "56c415f23cd4f6c921f6094623ca5ee34cc59abf05b55ccaf264434f551f48b1",
     "reductions/oeis-a217157.R1.lean": "fb942818ccdfcabdfd21a0c98e06e2467f7dce56900feff8bf8cdc45632decb6",
     "reductions/oeis-a389368.R1.lean": "59fab95622850dc0639e016007149985928fedcebaf26c8f870154d03a574460",
+    "reductions/oeis-a397519.R1.lean": "cdaf31b3eb3f65cd8d4d12d6d63272f2629bb79bfb3974a28a86694ef6624c14",
     "reductions/wp-vertex-coloring-game.R1.H2.R2.lean": "1dac8a431461df3422885cbc51344817eac029c9592497e030e691b8212e29c1",
     "reductions/wp-vertex-coloring-game.R1.lean": "9260eb8b1a766d067baae9b83285f0ff1f1ceec7ade86f79ebe50423ad65e3ac",
     "statements/mo-236296.lean": "b9343ebf6596d6bfba64f60b17b19d52dcf27552f61449a1eec280ccb61f5808",
@@ -30,6 +31,7 @@
     "statements/oeis-a188484.lean": "0fda6d70e7491610085feaf1a8a94f3ac425976f996b19d89efaee333c87ee5e",
     "statements/oeis-a217157.lean": "183030f7b97d5b9fa1481e6d80bca6d67502363228eac810dadb5b21ff245f01",
     "statements/oeis-a389368.lean": "bc5458efdecc8df7ec926d34c7b8b0669040e7e83e6b38e9bbb455cb3d9ad426",
+    "statements/oeis-a397519.lean": "d5162e88a9362800649a8c370b83d501efd5692178822c80b277bfecfcb29683",
     "statements/opg-seymours-self-minor-conjecture.lean": "7d8e65c0967d96da84107f018565f4727eb651d8d3a0e498f345868ce1fbb1a4",
     "statements/wp-vertex-coloring-game.lean": "4cd5ff236cd81b599e93a6364f1b59e39a67265fa99b51bcdfa6d6345a658517"
   }
