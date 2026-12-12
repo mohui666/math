@@ -1,0 +1,88 @@
+\documentclass[11pt]{article}
+\newif\ifChinese\Chinesetrue
+\usepackage{mathpaper}
+\begin{document}
+\paperTitle{埃尔德什偏差问题中的回返序列与有限轨道}{Erdős 67 · R3.H2}{数论与动力系统 · 条件归约}
+\paperAbstract{若存在偏差有界且与所有指定模板一致分离的符号序列，就存在一个具有相同性质的一致回返序列。若后者的伸缩轨道有限，则还能构造一个取值有限、处处非零、普通部分和有界的完全积性函数。下文证明这一归约，并列出尚待形式化的两个命题。}
+
+令 $X=\{-1,1\}^{\mathbb N_0}$，对正整数 $d,m$ 定义
+\begin{equation}\label{eq:action}
+ (T_df)(k)=f(kd),\qquad S_m(f)=\sum_{k=1}^{m} f(k),\qquad
+ D(f)=\sup_{d,m\ge1}|S_m(T_df)|.
+\end{equation}
+埃尔德什偏差定理断言每个 $f\in X$ 都有 $D(f)=\infty$。Tao 已证明原定理。这里讨论其 Lean 形式化中的一个分支。
+
+\subhead{模板与一致分离}
+称 $y\in X$ 是模板，若存在整数 $p\ge2,r\ge1$，使每个正整数 $n$ 满足
+\[
+ y(pn)=y(p)y(n),\qquad p\nmid n\ \Longrightarrow\ y(n+p^r)=y(n).
+\]
+这里允许合数 $p$。称 $f$ 一致分离，若对每个模板 $y$ 和每个整数 $M\ge0$，总存在 $N$ 使
+\begin{equation}\label{eq:sep}
+ \#\{1\le k\le N:f(kd)\ne\sigma y(k)\}>M
+ \qquad(d\ge1,\ \sigma\in\{-1,1\}).
+\end{equation}
+同一个 $N$ 要同时适用于所有伸缩倍数与两个符号。称 $g$ 一致回返，若对每个 $N\ge0$ 有
+\begin{equation}\label{eq:ret}
+ \exists B\ge1\ \forall a\ge1\ \exists b\in\{1,\ldots,B\}\space{}
+ \forall\,0\le k\le N,\qquad g(kab)=g(k).
+\end{equation}
+
+\begin{lemma}\label{lem:rec}
+任给 $f\in X$，存在满足式 \eqref{eq:ret} 的 $g\in X$，使对每个 $L\ge0$，某个 $t\ge1$ 满足 $f(kt)=g(k)$ 对 $0\le k\le L$ 成立。于是 $D(g)\le D(f)$，且 $f$ 一致分离时 $g$ 也一致分离。
+\end{lemma}
+\begin{proof}
+赋予 $X$ 乘积拓扑。它是紧空间，且所有 $T_d$ 连续。轨道闭包 $\overline{\{T_df:d\ge1\}}$ 是非空闭不变集。它的非空闭不变子集中，每条非空包含链的交仍是非空闭不变集，故由佐恩引理可取极小者 $K$。任取 $g\in K$。对每个 $x\in K$，其轨道闭包都等于 $K$。
+
+令 $U$ 为与 $g$ 在 $0,\ldots,N$ 一致的开集。于是 $T_b^{-1}U$（$b\ge1$）覆盖 $K$。取有限子覆盖，以其中最大的 $b$ 为 $B$，对 $T_ag\in K$ 应用此覆盖就得到式 \eqref{eq:ret}。又因 $g$ 在 $f$ 的轨道闭包中，每个前缀均能精确实现。
+
+对式 \eqref{eq:action} 中固定的 $m,d$，取 $L=md$，得 $S_m(T_dg)=S_m(T_{dt}f)$。对式 \eqref{eq:sep}，先固定 $y,M$ 并选出 $f$ 的见证 $N$，再对给定的 $d$ 取 $L=Nd$。两边的失配位置逐一相同，故 $N$ 对 $g$ 也有效。
+\end{proof}
+
+\newpage
+\subhead{有限轨道上的共同特征向量}
+\begin{lemma}\label{lem:spec}
+若 $g$ 满足式 \eqref{eq:ret}，轨道 $\mathcal O_g=\{T_dg:d\ge1\}$ 有限，且 $D(g)<\infty$，则存在 $u:\mathbb N_{>0}\to\mathbb C$，使
+\begin{equation}\label{eq:cm}
+ u(1)=1,\quad u(nm)=u(n)u(m),\quad u(n)\ne0,\quad
+ |\operatorname{im}u|<\infty,\quad \sup_m |S_m(u)|<\infty .
+\end{equation}
+\end{lemma}
+\begin{proof}
+对轨道中每个满足 $h\ne g$ 的点 $h$，选一个与 $g$ 不同的坐标。取 $N$ 覆盖这些坐标，若没有这样的 $h$ 则取 $N=0$。由式 \eqref{eq:ret}，对每个 $a\ge1$ 都存在 $b\ge1$ 使 $T_{ab}g=g$。各伸缩算子两两交换，故 $T_{ab}$ 在整个轨道上都是恒等映射。
+
+把轨道各点在坐标 $0$ 处的值改为 $0$，其余值视为复数。在这些函数张成的有限维复向量空间 $V$ 上，$T_a$ 仍有逆 $T_b$。每个生成元的值域有限，普通部分和以 $D(g)$ 为界。这两条性质对每个有限线性组合仍成立，具体地，
+\[
+ v=\sum_{j=1}^s c_j h_j
+ \quad\Longrightarrow\quad
+ |S_m(v)|\le D(g)\sum_{j=1}^s|c_j|,\qquad
+ v(\mathbb N_0)\subseteq\sum_{j=1}^s c_j h_j(\mathbb N_0).
+\]
+右侧的集合和只有有限多个元素。
+
+取 $V$ 中维数最小的非零公共不变子空间 $W$。对每个 $d\ge1$，$T_d|_W$ 在复数域上有非零特征向量。相应特征子空间因交换性而对所有伸缩算子不变，故等于 $W$。因此任取非零 $v\in W$，就有 $T_dv=\lambda_d v$ 对所有 $d\ge1$ 成立。各 $\lambda_d$ 因可逆性而非零。
+
+代入坐标 $1$ 得 $v(d)=\lambda_d v(1)$。若 $v(1)=0$，则正整数处的值全为零，加上预先置零的 $v(0)$，与 $v\ne0$ 矛盾。令 $u(n)=v(n)/v(1)$。于是
+\[
+ u(nm)=\lambda_m u(n)=u(m)u(n).
+\]
+非零性、有限值域与部分和有界同时成立。
+\end{proof}
+
+\subhead{尚需证明的命题}
+\begin{theorem}\label{thm:main}
+若以下两项成立，则每个满足式 \eqref{eq:sep} 的符号序列都有无界偏差。
+\begin{enumerate}
+\item 不存在满足式 \eqref{eq:cm} 的函数。
+\item 每个同时满足式 \eqref{eq:sep} 和 \eqref{eq:ret}，且伸缩轨道无限的符号序列都有无界偏差。
+\end{enumerate}
+\end{theorem}
+\begin{proof}
+若有反例，则引理 \ref{lem:rec} 给出一致回返的反例 $g$。轨道无限时与第二项矛盾，轨道有限时由引理 \ref{lem:spec} 与第一项矛盾。
+\end{proof}
+Lean 文件以自然数为定义域，完全积性和非零性只约束正整数。主定理验证了上述蕴含，两项仍是独立列出的假设。
+
+\sources{\href{https://arxiv.org/abs/1509.05363}{T. Tao, The Erdős discrepancy problem}\enspace\textperiodcentered\enspace
+\href{https://lefttosolve.com/p/Erdos67.erdos_67.R3.H2}{登记命题}\enspace\textperiodcentered\enspace
+\href{https://github.com/mohui666/math/blob/main/lean/Proofs/Erdos67Recurrent.lean}{Lean 证明}}
+\end{document}
