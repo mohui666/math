@@ -1,0 +1,116 @@
+\documentclass[11pt]{article}
+\newif\ifChinese\Chinesefalse
+\usepackage{mathpaper}
+\newcommand{\sgn}{\chi}
+\newcommand{\rk}[1]{F_{#1}}
+\begin{document}
+\paperTitle{Endpoint ranks for convex polygons}{Erdős–Szekeres}{Discrete geometry · Conditional reduction}
+\paperAbstract{Fix an extreme point and order the remaining points by their directions from it. A bounded table of chain lengths characterizes avoidance of two configurations on this order. The characterization is exact for each fixed signotope. A putative counterexample forces long chains with distinct starts. The outstanding tasks concern 32 directions and an extension to larger orders.}
+
+\subhead{The geometric question}
+Write $n=k+2$, with $k\ge5$. The assigned step asks for $n$ points among $2^k+1$ integer points in general position such that every four selected points are in convex position. The reduction also works for real coordinates.
+
+Choose a horizontal coordinate separating the points, for example by a shear avoiding finitely many forbidden parameters. Move the leftmost point $o$ to the origin. On the remaining $m=2^k$ points put
+\begin{equation}\label{eq:radial}
+ X>0,\qquad u=Y/X,\qquad v=1/X.
+\end{equation}
+Order by increasing $u$. No two slopes coincide. Multiplying the signed double area of a triple in the $(u,v)$ plane by $X_iX_jX_l$ recovers the original signed double area. Triples starting at $o$ are positive in this order.
+
+\subhead{Signed triples}
+Write $\sgn(i,j,l)\in\{+,-\}$ for the sign of an increasing triple. A signotope here means that for $a<b<c<d$ at most one change occurs in
+\begin{equation}\label{eq:packet}
+ \sgn(a,b,c),\quad\sgn(a,b,d),\quad\sgn(a,c,d),\quad\sgn(b,c,d).
+\end{equation}
+For our points this follows by expanding determinants. For any three entries $P,Q,R$ of the corresponding area list in their displayed order, $Q$ is a positive linear combination of $P$ and $R$. The coefficients are ratios of positive horizontal differences.
+
+A chain of sign $s$ has all increasing triples of sign $s$. Call a set a polygon in the signed order if the sign of each triple depends only on its middle vertex. On any four of its vertices the first two signs agree and so do the last two. The lines through the first pair and through the last pair therefore support the quadruple. General position makes all four points extreme. A positive chain of $k+1$ points also gives a polygon of size $k+2$ by adding $o$.
+
+\newpage
+\subhead{A certificate on one fixed order}
+For $a\le i<j$ keep two ranks $\rk s(a,i,j)$, one per sign. They refer to the first vertex $a$ and the last edge $(i,j)$. All ranks lie in $\{0,\ldots,k\}$. Require $\rk s(i,i,j)\ge1$. For $a\le i<j<l$ and $s=\sgn(i,j,l)$ require
+\begin{equation}\label{eq:grow}
+ \rk s(a,i,j)>0\quad\Longrightarrow\quad \rk s(a,j,l)>\rk s(a,i,j).
+\end{equation}
+The two upper bounds are
+\begin{equation}\label{eq:pair}
+ \rk +(a,i,j)<k,\qquad
+ \rk +(a,i,j)+\rk -(a,t,j)\le k+1,
+\end{equation}
+where the second bound uses $a\le t<j$ as well.
+
+\begin{theorem}\label{th:certificate}
+For a fixed signotope of any finite size and $k\ge1$, such a table exists exactly when there is neither a positive chain of at least $k+1$ vertices nor a polygon of at least $k+2$ vertices in the signed order.
+\end{theorem}
+\begin{proof}
+First assume avoidance. Use the maximum number of edges of a chain with the prescribed data, or zero when it does not exist. A chain with final edge $ij$ extends to $l$ if $\sgn(i,j,l)=s$. Indeed, matching outer signs in \eqref{eq:packet} force both inner signs. Apply this first to $x,i,j,l$ and then to $x,y,j,l$ for earlier chain vertices. This gives \eqref{eq:grow}.
+
+A positive and a negative chain with the same two ends meet only at those ends. A third common point would give conflicting signs. In the union every triple has the sign of the chain containing its middle point. To see this, observe that when the inner signs of \eqref{eq:packet} differ, the two outer signs equal their respective neighbors. For interior vertices on opposite chains, apply this rule with the two common ends. For a mixed triple apply it again with the left end if its first two vertices lie on different chains, or the right end if its last two do. The union is a polygon with as many vertices as the sum of the two edge counts. This proves~\eqref{eq:pair}.
+
+Conversely, repeated use of \eqref{eq:grow} bounds the edge count of each chain by its final rank. Split any polygon into two chains by the sign at each interior vertex, retaining both ends in both chains. Their edge counts sum to the polygon size. Apply~\eqref{eq:pair} to obtain both exclusions.
+\end{proof}
+
+\newpage
+\subhead{Counting incoming ranks}
+We give a subset version of the Baek–Balko split bound. Put
+\[
+ r_{ij}=\max_{a\le i}\rk +(a,i,j)-1,\qquad
+ b_{ij}=\max_{a\le i}\rk -(a,i,j)-1.
+\]
+The base and growth conditions imply that for $i<j<l$ either $r_{ij}<r_{jl}$ or $b_{ij}<b_{jl}$. Write $p_j=1+\max_{i<j}r_{ij}$, with $p_j=0$ at the first vertex. For $0\le t<p_j$ define
+\[
+ h_j(t)=\max_{i<j,\ r_{ij}\ge t} b_{ij}.
+\]
+Record the following subset of nonnegative integers.
+\begin{equation}\label{eq:word}
+ W_j=\{a+h_j(p_j-1-a)\mid 0\le a<p_j\}.
+\end{equation}
+
+\begin{lemma}\label{lem:codes}
+The sets $W_j$ are distinct. Each has size $p_j$, and $W_j\subseteq\{0,\ldots,t-1\}$ exactly when $r_{ij}+b_{lj}<t$ for all $i,l<j$.
+\end{lemma}
+\begin{proof}
+The expression in \eqref{eq:word} increases strictly with $a$, so sorting the set recovers the entire height function. If $i<j$ and the two sets were equal, the height at $r_{ij}$ for vertex $i$ would be at least $b_{ij}$. Thus some $u<i$ would have $r_{ui}\ge r_{ij}$ and $b_{ui}\ge b_{ij}$, contradicting growth. For nonempty $W_j$ its largest member is $\max_{i<j}r_{ij}+\max_{l<j}b_{lj}$. The empty set satisfies the assertion vacuously.
+\end{proof}
+
+\begin{corollary}\label{cor:sharp}
+Suppose $m=2^k$ and there is no positive chain of $k+1$ points. In the maximum-length table there is a long pair, meaning two chains of opposite signs with the same last vertex and edge counts summing to at least $k+2$. Their starts differ under \eqref{eq:pair}. If there is only one such terminal vertex, the other vertices have width $p$ exactly $\binom{k}{p}$ times for every $0\le p<k$.
+\end{corollary}
+\begin{proof}
+By the positive-chain bound $p_j<k$. At a vertex without a long pair, $W_j$ must therefore be a proper subset of the $k$ slots. There are only $2^k-1$ such subsets. Equality uses each once, giving the width counts.
+\end{proof}
+In particular, for $k=5$ the counts would be $1,5,10,10,5$. A shared last vertex alone gives no polygon of the required size.
+
+\newpage
+\subhead{What remains}
+\begin{proposition}\label{prop:reduction}
+The following two statements together imply the assigned step.
+\begin{enumerate}[label=\textup{H\arabic*.},leftmargin=2.8em]
+\item No table on a 32-vertex signotope satisfies the conditions on page \pageref{th:certificate} with $k=5$ and a long pair with distinct starts.
+\item For $k\ge6$ no such table on $2^k$ vertices with a long pair with distinct starts has the following property on every ordered subset of size $2^{k-1}$. Within that subset a positive rank reaches $k-1$ or two ranks with common ends sum to $k+1$.
+\end{enumerate}
+\end{proposition}
+\begin{proof}
+Use induction on $k$. The subset count forces the long pair in every table. In a larger table, if a half-sized subset misses both thresholds of H2, restrict to its indices in increasing order. Put zero in unused entries. A negative rank on any valid edge is at most $k-1$ by pairing it with the positive single-edge rank from the same start. Thus the restriction is a table at $k-1$, contrary to induction. H2 rules out the remaining case. Theorem~\ref{th:certificate} and the radial construction finish the implication.
+\end{proof}
+
+Both statements remain open. They quantify over signotopes without requiring geometric realizability. A table on a nonrealizable signotope would obstruct this route without refuting the planar conjecture.
+
+\subhead{Independent computation}
+The companion program encodes reachable lengths by unary Boolean thresholds. On the smaller analogues, a separate checker replayed the solver traces by reverse unit propagation to the empty clause.
+\begin{center}
+\begin{tabular}{rrr}
+\toprule
+Rays & Clauses & Checked additions\\
+\midrule
+4 & 21 & 3\\
+8 & 1,044 & 166\\
+16 & 26,888 & 1,185,752\\
+\bottomrule
+\end{tabular}
+\end{center}
+The 32-ray instance has 563,649 clauses. A 150-second search was inconclusive. Integer configurations one vertex below each threshold satisfy every clause. These computational checks are independent of the Lean proof.
+\sources{\href{https://doi.org/10.4230/LIPIcs.SoCG.2025.13}{Baek and Balko, split polygons}\enspace·\enspace
+\href{https://arxiv.org/abs/2512.24061}{Dumitru, 33-point SAT study}\\
+\href{https://lefttosolve.com/p/opg-erdos-szekeres-conjecture.R3.H2}{Assigned step}\enspace·\enspace
+\href{https://github.com/lefttosolve2/open-math-agents/pull/47944}{Lattice reduction}}
+\end{document}

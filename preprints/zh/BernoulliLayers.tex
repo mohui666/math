@@ -1,0 +1,155 @@
+\documentclass[11pt]{article}
+\newif\ifChinese\Chinesetrue
+\usepackage{mathpaper}
+\newcommand{\B}{\mathcal B}
+\newcommand{\dd}{\Delta^2}
+\newcommand{\fall}[2]{(#1)_{\underline{#2}}}
+\begin{document}
+\paperTitle{加权伯努利和的分层凹性判据}{MO 514729}{信息论 · 条件归约}
+\paperAbstract{对具有共同参数的加权伯努利和，按向左选择的次数分层。各层输出互不相交时，平均对数重数不超过 $7/5$ 即可保证熵凹性。我们还证明了有界分支前三个阶段的全部情形。较大重数和混合层分别留下一个三层差分问题和一个整数乘积问题。}
+
+\subhead{模型与已证范围}
+设 $a_0=2$，$a_j$ 为严格递增的整数序列。第 $n$ 阶有 $m=n+1$ 个独立选择，权重为
+\[
+ 1,\quad a_1-a_0,\quad\ldots,\quad a_n-a_{n-1}.
+\]
+每次以概率 $p$ 向左，贡献零，以概率 $q=1-p$ 向右，贡献相应权重。记总和为 $Y$，分布为 $u_i(p)$。取自然对数，约定 $0\log 0=0$。目标是在 $[0,1]$ 上证明
+\[
+ H(p)=-\sum_{0\le i<a_n}u_i(p)\log u_i(p)
+\]
+的凹性。本文对应的子题假定 $a_n\le 2+3n\,n!$，只要求 $[0,1/2]$。已合并的父归约证明了在本模型中，半区间与整个区间的凹性等价。
+
+\begin{theorem}\label{t:result}
+以下情形的凹性无须未证假设。
+\begin{enumerate}[label=(\roman*)]
+\item 满足上述上界的 $n=0,1,2$。
+\item 所有权重为一，或每个和唯一确定向左次数且每个和至多有四种表示。此项不限制 $n$ 或 $a_n$ 的大小。
+\end{enumerate}
+对其余情形，第 \pageref{t:layer} 页的 H1 和第 \pageref{t:urn} 页的 H2 足以推出子题结论。
+\end{theorem}
+
+\subhead{从路径到重数}
+记 $C_{ki}$ 为恰向左 $k$ 次且总和为 $i$ 的路径数。按最后一次选择分拆，得到
+\begin{equation}\label{e:mass}
+ \sum_i C_{ki}=\binom mk,\qquad u_i(p)=\sum_{k=0}^m C_{ki}p^kq^{m-k}.
+\end{equation}
+若每一列至多有一个非零项，称各层分离。此时令
+\[
+ \ell_k=\frac{\sum_i C_{ki}\log C_{ki}}{\binom mk},\qquad
+ s_k=\log\binom mk-\ell_k .
+\]
+于是 $s_k$ 就是均匀抽取一条第 $k$ 层路径时，输出 $Y$ 的熵。
+
+\newpage
+\subhead{分离层的二阶估计}
+记 $h(p)=-p\log p-q\log q$，$r=pq$，并定义
+\[
+ \B_m f(p)=\sum_{k=0}^m \binom mk p^k q^{m-k} f_k .
+\]
+分离时，同一个输出对应的路径等概率。把 \eqref{e:mass} 代入熵公式，分开路径概率和重数的对数，便有
+\begin{equation}\label{e:loss}
+ H(p)=m h(p)-\B_m\ell(p).
+\end{equation}
+
+\begin{lemma}\label{l:energy}
+若 $0\le f_k\le c$，$U=\B_m f$，则在 $0<p<1$ 时
+\begin{equation}\label{e:energy}
+ 2mr(U')^2+r^2(U'')^2\le 2m^2 U(c-U).
+\end{equation}
+\end{lemma}
+\begin{proof}
+$m=0$ 为常数情形。$m=1$ 时由下式直接得到结论，其中 $A=f_0,B=f_1$。一般地，从 $n$ 到 $n+1$ 时，令 $A=\B_n f$，$B=\B_n(f_{k+1})$，则 $U=qA+pB$ 且
+\[
+ U(c-U)=q A(c-A)+p B(c-B)+r(B-A)^2 .
+\]
+写 $d=B-A$，$e=B'-A'$，$u=qA'+pB'$，$v=qA''+pB''$。于是 $U'=u+d$，$U''=v+2e$。由归纳假设及加权平方恒等式，
+\[
+ 2nr u^2+r^2 v^2+2nr^2e^2\le 2n^2\big[U(c-U)-rd^2\big].
+\]
+对 $n>0$，将 \eqref{e:energy} 在 $m=n+1$ 时的右端减去左端，再乘以 $n^2$。用上式代入得到下界
+\[
+ 2n(n+1)r(u-nd)^2+r^2\big(2n(v-ne)^2+v^2+2ne^2\big)\ge0 .
+\]
+\end{proof}
+
+若每个 $\ell_k\le7/5$，则 $U(c-U)\le c^2/4=49/100<1/2$。引理给出 $rU''\ge-m$。由 $h''=-1/r$ 及 \eqref{e:loss} 可知 $H''\le0$。连续性给出端点结论。特别地，每个和至多有四种表示时，$\ell_k\le\log4<7/5$。这一论证也允许某些重数超过四，只要每层的平均对数重数满足同一上界。
+
+\newpage
+\subhead{大重数与相邻层}
+写 $\dd f_k=f_{k-1}-2f_k+f_{k+1}$。两次求导并整理二项式系数，得到
+\begin{equation}\label{e:delta}
+ r(\B_m f)''=\B_m\big(k(m-k)\dd f_k\big),
+\end{equation}
+右端把两端的系数定义为零。由于 $\log(1+t)\le t$，当 $0<k<m$ 时，
+\[
+ \dd\log\binom mk=-\log(1+1/k)-\log(1+1/(m-k))
+ \ge-\frac{m}{k(m-k)}.
+\]
+所以凡是 $\dd s_k\le0$ 的层，自动有 $k(m-k)\dd\ell_k\ge-m$。权重全为一时 $Y=m-k$，故 $s_k=0$，这就证明了任意阶的这种情形。
+
+\begin{proposition}[H1 的作用]\label{t:layer}
+在具有宽度上界的分离情形，$n\ge3$ 且某个 $\ell_j>7/5$ 时，只需证明下面的 H1，它尚未解决。
+\begin{equation}\label{e:h1}
+ 0<k<m,\quad 2s_k<s_{k-1}+s_{k+1}
+ \quad\Longrightarrow\quad k(m-k)\dd\ell_k\ge-m .
+\end{equation}
+\end{proposition}
+\begin{proof}
+结合上段，所有系数都至少为 $-m$。由 \eqref{e:delta} 及 \eqref{e:loss} 得到凹性。
+\end{proof}
+
+\subhead{三个变量的全部分布}
+当 $n=2$ 时，$3\le a_1<a_2\le14$，共 66 组。Lean 内核逐组检查了四元组 $(C_{0i},C_{1i},C_{2i},C_{3i})$ 的多重集。忽略零列，五类的熵都等于 $3h-r(A+Bh)$。
+\begin{center}
+\begin{tabular}{lcc}
+\toprule
+非平凡的重合方式 & $A$ & $B$\\
+\midrule
+没有重合 & $0$ & $0$\\
+一对权重相同，无跨层重合 & $2\log2$ & $0$\\
+三个权重相同 & $3\log3$ & $0$\\
+三个权重不同，最大者为另两者之和 & $0$ & $1$\\
+权重成比例于 $1,1,2$ & $2\log2$ & $1$\\
+\bottomrule
+\end{tabular}
+\end{center}
+跨层合并 $pq^2,p^2q$ 的熵损失恰为 $rh$。上表各行均有 $B\ge0$，$2A+3B\le12$。因 $(1-2p)h'\ge0$，$h\le1$，$r\le1/4$，
+\[
+ H''=-3/r+2(A+Bh)+B-2B(1-2p)h'\le0 .
+\]
+$n=0,1$ 时直接用单位权重或四路径判据。
+
+\newpage
+\subhead{混合层的不放回抽样}
+若同一和可以来自不同层，\eqref{e:loss} 中的等概率解释不再适用。取 $D\ge m$ 个有标号的球，其中 $j$ 个代表向左，另 $D-j$ 个代表向右。依次不放回地抽取 $m$ 个球。用 $\fall{x}{k}=x(x-1)\cdots(x-k+1)$ 记下降阶乘，约定 $\fall{x}{0}=1$。到达输出 $i$ 的有序抽法数和总抽法数分别为
+\begin{equation}\label{e:urn}
+ U_i(D,j)=\sum_{k=0}^m C_{ki}\fall{j}{k}\fall{D-j}{m-k},\qquad T=\fall{D}{m}.
+\end{equation}
+式 \eqref{e:mass} 与下降阶乘的二项式恒等式给出 $\sum_iU_i=T$。置
+\[
+ P(D,j)=\prod_i U_i(D,j)^{U_i(D,j)},\qquad 0^0=1 .
+\]
+抽样输出的熵为 $F_D(j)=\log T-T^{-1}\log P(D,j)$。
+
+\begin{proposition}[H2 的作用]\label{t:urn}
+对每张有界分支中 $n\ge3$ 的混合层计数表，只需证明下述尚未解决的 H2。存在任意大的 $D$，使得对所有 $0\le j\le\lfloor D/2\rfloor-2$，
+\begin{equation}\label{e:h2}
+ P(D,j+1)^2\le P(D,j)P(D,j+2).
+\end{equation}
+\end{proposition}
+\begin{proof}
+取对数后，\eqref{e:h2} 等价于 $F_D(j)$ 的相邻差分不增。累加差分可得网格上任意三个点的凹性不等式。对 $x\in[0,1/2]$，取 $j=\lfloor Dx\rfloor$。由
+\[
+ D^{-k}\fall{j}{k}\longrightarrow x^k,\qquad
+ D^{-m}T\longrightarrow1
+\]
+及右选择的同类极限，$U_i(D,j)/T\to u_i(x)$。函数 $t\log t$ 在零处连续延拓，故 $F_D(\lfloor Dx\rfloor)\to H(x)$。沿满足 \eqref{e:h2} 的同一列 $D$ 对三个点取极限，即得所求凹性。
+\end{proof}
+
+定理 \ref{t:result} 的结论至此全部推出。一般猜想仍然未决。H2 对每张表只要求存在无界的可用总体大小序列。
+
+\sources{\href{https://arxiv.org/abs/2609.05546}{Neunhäuserer，原猜想}\enspace·\enspace
+\href{https://mathoverflow.net/questions/514729}{MathOverflow 514729，已知三变量分类}\\
+\href{https://lefttosolve.com/p/mo-514729.R2.H1}{官方子题}\enspace·\enspace
+\href{https://github.com/lefttosolve2/open-math-agents/pull/161535}{半区间与有限代表归约}}
+\end{document}
