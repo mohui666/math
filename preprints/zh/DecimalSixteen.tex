@@ -1,0 +1,133 @@
+\documentclass[11pt]{article}
+\newif\ifChinese\Chinesetrue
+\usepackage{mathpaper}
+\begin{document}
+\paperTitle{数位和为九的平方数不以十六结尾}{MO 461569 · R1.H2}{初等数论 · 二次互反律}
+\paperAbstract{末两位 $16$ 已用去七个单位的数位和，余下两个单位只能贡献两个十的幂。固定的有限同余筛无法排除这些数中的平方。我们先把指数对限制在两个邻域，再按指数偏移量的公因子选取模数，用雅可比符号排除全部剩余情形。}
+\begin{theorem}
+对所有整数 $A,B\ge 2$ 和 $n$，都有
+\[ n^2\ne 10^A+10^B+16. \]
+因此，十进制数位和为 $9$ 的平方数不可能以 $16$ 结尾。
+\end{theorem}
+两个指数可以相等，这对应于高位恰有一个数字 $2$。本定理解决了原题中末两位为 $16$ 的分支，且不需要 $n>375501$ 的限制。
+\subhead{第一步\quad 压缩指数对}
+反设等式成立。令初始周期 $m=1$，初始集合为 $\{(0,0)\}$。每一行把每个幸存的有序对 $(a,b)$ 提升为模 $D$ 的全部代表 $(a+mi,b+mj)$，其中 $0\le i,j<D/m$。对新代表 $(u,v)$，仅当该行每个素数 $p$ 都满足
+\[ (10^u+10^v+16)^{(p-1)/2}\bmod p\in\{0,1\}. \]
+时才保留。因 $p\mid 10^D-1$，欧拉判别准则保证真正的解必保留。每行结束后令 $m=D$。
+\begin{center}\small
+\begin{tabular}{r@{\qquad}l@{\qquad}r}
+\toprule
+$D$ & 素数 $p$ & 余下对数 \\ \midrule
+6 & 37, 7, 11 & 5\\
+30 & 41, 9091, 2161, 31 & 5\\
+60 & 61, 3541, 9901 & 6\\
+420 & 239, 43, 127, 71, 29, 421 & 8\\
+1260 & 2521, 631, 19, 1009 & 6\\
+2520 & 137, 73 & 10\\
+5040 & 337, 113, 3361, 8929 & 8\\
+10080 & 2017, 641, 353 & 8\\
+20160 & 4481, 193, 577, 769 & 9\\ \bottomrule
+\end{tabular}
+\end{center}
+最后九对中有七对的两个坐标均模 $5040$ 余 $1$。另外两对是 $(1,20158)$ 及其转置。故交换指数后只需处理
+\begin{equation}\label{eq:sieve}
+ (A,B)\equiv(1,1)\pmod{5040}\quad\text{\ifChinese 或\else or\fi}\quad
+ (A,B)\equiv(1,-2)\pmod{20160}.
+\end{equation}
+\newpage
+\subhead{第二步\quad 让模数随指数变化}
+式 \eqref{eq:sieve} 的两个中心都给出有理平方，分别为 $36$ 和 $2601/100$。给定任意有限组模数，取它们的最小公倍数 $2^\alpha 5^\beta h$，其中 $(h,10)=1$。可使 $A,B$ 任意大，在模 $h$ 下仍复现中心的幂值，因为 $10$ 的幂在模 $h$ 下具有周期性。另一方面，模 $2^\alpha 5^\beta$ 的值最终为 $16$。由中国剩余定理，两处平方根可以同时实现。因而必须在固定筛以外再加一步。
+在两种情形中分别取 $(a,b)=(1,1)$ 或 $(1,-2)$。两个偏移量都为正。除去 $5040$ 后再除去最大的公共二次幂，得到
+\begin{equation}\label{eq:shift}
+(A-a,B-b)=5040\cdot 2^k(i,j),\qquad X=10^{2^{k+4}}.
+\end{equation}
+这里 $i,j$ 至少有一个奇数。因为 $5040=16\cdot315$，两个幂的偏移部分恰为 $X^{315i}$ 和 $X^{315j}$。记 $J(a,m)$ 为雅可比符号，$m$ 为正奇数。若 $a$ 模 $m$ 为平方，则 $J(a,m)\ge0$，即使平方根与 $m$ 不互素也成立。
+\subhead{中心 $(1,-2)$}
+将原式乘以 $100$ 清除负指数，得到
+\[ (10n)^2=1000X^{315i}+X^{315j}+1600. \]
+任取正因子 $v\mid315$。模 $N=X^v+1$ 时，$X^{315}\equiv-1$，故右边化为下表的 $c$。由 $N\equiv1\pmod4$，有 $J(c,N)=J(N,c)$。
+\begin{center}\small
+\begin{tabular}{ccrrr}
+\toprule
+$i\bmod2$ & $j\bmod2$ & $c$ & 轨道大小 & 未排除数\\ \midrule
+1 & 0 & 601 & 22 & 0\\
+0 & 1 & 2599 & 34 & 0\\
+1 & 1 & 599 & 132 & 0\\ \bottomrule
+\end{tabular}
+\end{center}
+最后两栏可按以下算法逐行复算。令 $r=10$，每次记录 $r$ 并用 $r^2\bmod c$ 代替它，到首次重复时停止。这给出的轨道包含所有 $X\bmod c$。对于记录的每个 $r$，依次尝试
+\[ v\in\{1,3,5,7,9,15,21,35,45,63,105,315\}. \]
+若这些 $v$ 都不能使 $J((r^v+1)\bmod c,c)=-1$，才计入末栏。三行末栏均为零，故总有一个模数给出矛盾。
+\newpage
+\subhead{第三步\quad 中心 $(1,1)$ 与四次单位根}
+令 $I=35i,\ K=35j$。由 \eqref{eq:shift} 得
+\begin{equation}\label{eq:same}
+ n^2=16+10(X^{9I}+X^{9K}).
+\end{equation}
+至少一个指数为奇数。取 $x=X$ 或 $X^9$ 和 $M=x^2+1$。因 $x^2\equiv-1\pmod M$ 且 $9\equiv1\pmod4$，两种选择下都有
+\[ n^2\equiv16+10(x^{I\bmod4}+x^{K\bmod4})\pmod M. \]
+此时 $M\equiv1\pmod8$，且 $x$ 是与 $M$ 互素的平方，故 $-1,2,x$ 的雅可比符号均为 $1$。
+\begin{lemma}\label{lem:lin}
+若 $(a,b)=1$ 且 $L=ax+b$ 为正奇数，则
+\[ J(L,x^2+1)=J(a^2+b^2,L). \]
+\end{lemma}
+\begin{proof}
+由二次互反律可交换两个参数。因 $(a,L)=1$，将分子乘以 $a^2$ 不改变符号。再用 $ax\equiv-b\pmod L$ 即得。
+\end{proof}
+\subhead{恰有一个奇数}
+取 $x=X$。两项幂分别给出 $\pm x$ 和 $\pm1$，于是右端为 $\pm2(5x+b)$，其中 $b\in\{13,-13,3,-3\}$。引理 \ref{lem:lin} 中的分子为 $194$ 或 $34$。从 $X_0=10^{16}$ 开始反复平方，模 $13192=\operatorname{lcm}(4\cdot194,4\cdot34)$ 仅出现下表三种值。表项为 $J(25+b^2,5X+b)$，全部为负。
+\begin{center}\small
+\begin{tabular}{rcccc}
+\toprule
+$X\bmod13192$ & $b=13$ & $b=-13$ & $b=3$ & $b=-3$ \\ \midrule
+256 & $-1$ & $-1$ & $-1$ & $-1$ \\
+12768 & $-1$ & $-1$ & $-1$ & $-1$ \\
+8280 & $-1$ & $-1$ & $-1$ & $-1$ \\ \bottomrule
+\end{tabular}
+\end{center}
+\subhead{两个奇数模四相等}
+这时 $n^2\equiv16\pm20x$。乘以 $x$ 后得到 $4(4x+b)$，其中 $b=\pm5$。按 $X$ 模 $164=4\cdot41$ 的值选择下表中的 $x$，每次都有 $J(41,4x+b)=-1$。
+\begin{center}\small
+\begin{tabular}{rcccc}
+\toprule
+$X\bmod164$ & 92 & 100 & 160 & 16 \\ \midrule
+$b=5$ & $X^9$ & $X^9$ & $X$ & $X$ \\
+$b=-5$ & $X$ & $X$ & $X^9$ & $X^9$ \\ \bottomrule
+\end{tabular}
+\end{center}
+两张表的分母均可模分子绝对值的四倍取余。由引理 \ref{lem:lin}，两种情形都与平方性矛盾。
+\newpage
+\subhead{第四步\quad 两个奇数模四相反}
+令 $x=X^9$ 且 $M=x^4+1$。因 $I,K$ 一个模四余 $1$、另一个余 $3$，将它们模八化简，有
+\[ n^2\equiv 16+10wt\pmod M,\qquad t=x^3+sx,\qquad s,w\in\{1,-1\}. \]
+因 $x$ 为平方且 $(x,M)=1$，有 $J(x,M)=1$。再由互反律得 $J(x^2+s,M)=J(2,x^2+s)=1$，故 $J(t,M)=1$。利用
+\[ t^2+2s=(x^2+2s)M,\qquad tn^2\equiv4(4t-5sw)\pmod M. \]
+可知 $J(4t-5sw,M)$ 必须非负。以下计算表明它恒为 $-1$。
+由 $10^{144}\equiv6784\equiv6784^2\pmod{51072}$，得 $x\equiv6784\pmod{51072}$。仅当 $s=w=1$ 时取 $d=3$，其余取 $d=1$。定义
+\[ du=4t-5sw,\quad dv=4x+5w,\quad 2dq=x^2+2s,\quad dR=25+32s. \]
+所给余数保证 $u,v,q$ 都是正奇数。直接展开得
+\begin{align*}
+u+sv&=8xq,\\
+32qM&=u(4t+5sw)+R,\qquad 32q=v(4x-5w)+R.
+\end{align*}
+对正奇数 $z$，写 $C(z,q)=J(32,z)(-1)^{(z-1)(q-1)/4}$。互反律给出 $J(32q,z)=C(z,q)J(z,q)$。因为 $u\equiv-sv\pmod{8q}$，有 $C(u,q)J(-s,q)=C(v,q)$。因此 $J(32q,u)=J(32q,v)$。结合上面两个乘积恒等式，得到
+\[
+J(R,u)=J(R,v)J(M,u),\qquad
+J(4t-5sw,M)=J(d,M)J(M,u).
+\]
+下表令 $h=4|R|$。最后三栏可用表内余数直接计算。
+\begin{center}\footnotesize\setlength{\tabcolsep}{4pt}
+\begin{tabular}{ccrrrrrrrr}
+\toprule
+$s$&$w$&$d$&$R$&$u\bmod h$&$v\bmod h$&$M\bmod4d$&$J(R,u)$&$J(R,v)$&$J(d,M)$\\ \midrule
+$+$&$+$&3&19&1&3&5&$1$&$1$&$-1$\\
+$+$&$-$&1&57&13&227&1&$-1$&$1$&$1$\\
+$-$&$+$&1&$-7$&5&9&1&$-1$&$1$&$1$\\
+$-$&$-$&1&$-7$&23&27&1&$1$&$-1$&$1$\\ \bottomrule
+\end{tabular}
+\end{center}
+每行都有 $J(R,v)\ne0$，且末三栏的乘积为 $-1$。矛盾至此排除了最后一种情形，定理得证。\hfill\qedsymbol
+\sources{\href{https://mathoverflow.net/questions/461569}{MathOverflow 461569}\enspace\textperiodcentered\enspace
+\href{https://lefttosolve.com/p/mo-461569.R1.H2}{Left to Solve R1.H2}\enspace\textperiodcentered\enspace
+\href{https://github.com/mohui666/math/blob/main/lean/Proofs/DecimalSixteen.lean}{Lean 4\enspace DecimalSixteen.no\_square}}
+\end{document}

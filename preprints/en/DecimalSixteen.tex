@@ -1,0 +1,133 @@
+\documentclass[11pt]{article}
+\newif\ifChinese\Chinesefalse
+\usepackage{mathpaper}
+\begin{document}
+\paperTitle{Squares with digit sum nine cannot end in sixteen}{MO 461569 · R1.H2}{Number theory · Quadratic reciprocity}
+\paperAbstract{The suffix $16$ leaves just two units of digit sum, hence two powers of ten. A fixed finite sieve cannot exclude squares of this form. We use a sieve to locate two families of exponent pairs, then choose moduli from the common divisors of the exponent shifts and rule out both families by Jacobi symbols.}
+\begin{theorem}
+For all integers $A,B\ge 2$ and $n$ we have
+\[ n^2\ne 10^A+10^B+16. \]
+Consequently no square of decimal digit sum $9$ ends in $16$.
+\end{theorem}
+The exponents may coincide, accounting for a single digit $2$ above the suffix. This settles the suffix $16$ branch of the original question with no restriction $n>375501$.
+\subhead{Step 1\quad A sieve on exponent pairs}
+Suppose equality holds. Start at period $m=1$ with $\{(0,0)\}$. In each row lift each surviving ordered pair $(a,b)$ to all pairs $(a+mi,b+mj)$ with $0\le i,j<D/m$. Retain a lift $(u,v)$ precisely when every prime $p$ in that row satisfies
+\[ (10^u+10^v+16)^{(p-1)/2}\bmod p\in\{0,1\}. \]
+Each $p$ divides $10^D-1$, so Euler's criterion preserves every solution. Set $m=D$ after each row.
+\begin{center}\small
+\begin{tabular}{r@{\qquad}l@{\qquad}r}
+\toprule
+$D$ & Primes $p$ & Pairs left \\ \midrule
+6 & 37, 7, 11 & 5\\
+30 & 41, 9091, 2161, 31 & 5\\
+60 & 61, 3541, 9901 & 6\\
+420 & 239, 43, 127, 71, 29, 421 & 8\\
+1260 & 2521, 631, 19, 1009 & 6\\
+2520 & 137, 73 & 10\\
+5040 & 337, 113, 3361, 8929 & 8\\
+10080 & 2017, 641, 353 & 8\\
+20160 & 4481, 193, 577, 769 & 9\\ \bottomrule
+\end{tabular}
+\end{center}
+Seven of the final nine pairs have both coordinates $1$ modulo $5040$. The other two are $(1,20158)$ and its transpose. Up to exchange it remains to consider
+\begin{equation}\label{eq:sieve}
+ (A,B)\equiv(1,1)\pmod{5040}\quad\text{\ifChinese 或\else or\fi}\quad
+ (A,B)\equiv(1,-2)\pmod{20160}.
+\end{equation}
+\newpage
+\subhead{Step 2\quad Let the modulus depend on the exponents}
+Both centres of \eqref{eq:sieve} yield rational squares, namely $36$ and $2601/100$. Given finitely many moduli, write their least common multiple as $2^\alpha5^\beta h$ with $(h,10)=1$. Arbitrarily large $A,B$ reproduce the powers at either centre modulo $h$ by periodicity. Modulo $2^\alpha5^\beta$ the sum eventually equals $16$. The Chinese remainder theorem combines the two square roots. Thus no fixed finite collection of square tests can finish the proof.
+Take $(a,b)=(1,1)$ or $(1,-2)$ as appropriate. The shifts are positive. After removing $5040$, extract the largest common power of two to write
+\begin{equation}\label{eq:shift}
+(A-a,B-b)=5040\cdot 2^k(i,j),\qquad X=10^{2^{k+4}}.
+\end{equation}
+At least one of $i,j$ is odd. Since $5040=16\cdot315$, the two power shifts contribute $X^{315i}$ and $X^{315j}$. Write $J(a,m)$ for the Jacobi symbol with positive odd denominator $m$. A square modulo $m$ has $J(a,m)\ge0$, even when the root shares a factor with $m$.
+\subhead{The centre $(1,-2)$}
+Multiplication by $100$ clears the negative exponent and gives
+\[ (10n)^2=1000X^{315i}+X^{315j}+1600. \]
+For any positive $v\mid315$, let $N=X^v+1$. Then $X^{315}\equiv-1\pmod N$, giving the residue $c$ below. As $N\equiv1\pmod4$, reciprocity gives $J(c,N)=J(N,c)$.
+\begin{center}\small
+\begin{tabular}{ccrrr}
+\toprule
+$i\bmod2$ & $j\bmod2$ & $c$ & Orbit size & Uncovered\\ \midrule
+1 & 0 & 601 & 22 & 0\\
+0 & 1 & 2599 & 34 & 0\\
+1 & 1 & 599 & 132 & 0\\ \bottomrule
+\end{tabular}
+\end{center}
+To reproduce the last two columns, start at $r=10$, record $r$ and replace it by $r^2\bmod c$ until the first repetition. This orbit contains every $X\bmod c$. For each recorded $r$ try
+\[ v\in\{1,3,5,7,9,15,21,35,45,63,105,315\}. \]
+Count $r$ as uncovered only if none gives $J((r^v+1)\bmod c,c)=-1$. All three counts vanish. A suitable modulus therefore contradicts squareness in every case.
+\newpage
+\subhead{Step 3\quad The centre $(1,1)$ and fourth roots of unity}
+Put $I=35i,\ K=35j$. From \eqref{eq:shift} we obtain
+\begin{equation}\label{eq:same}
+ n^2=16+10(X^{9I}+X^{9K}).
+\end{equation}
+At least one index is odd. Take $x=X$ or $X^9$ and put $M=x^2+1$. Since $x^2\equiv-1\pmod M$ and $9\equiv1\pmod4$, either choice gives
+\[ n^2\equiv16+10(x^{I\bmod4}+x^{K\bmod4})\pmod M. \]
+Here $M\equiv1\pmod8$ and $x$ is a square coprime to $M$. Thus $-1,2,x$ all have Jacobi symbol $1$ modulo $M$.
+\begin{lemma}\label{lem:lin}
+If $(a,b)=1$ and $L=ax+b$ is positive and odd, then
+\[ J(L,x^2+1)=J(a^2+b^2,L). \]
+\end{lemma}
+\begin{proof}
+Reciprocity interchanges the arguments. Multiplying the numerator by $a^2$ preserves the symbol since $(a,L)=1$. Now use $ax\equiv-b\pmod L$.
+\end{proof}
+\subhead{Exactly one odd index}
+Take $x=X$. The two powers yield $\pm x$ and $\pm1$, giving $\pm2(5x+b)$ with $b\in\{13,-13,3,-3\}$. In Lemma \ref{lem:lin} the numerator is $194$ or $34$. Repeated squaring from $X_0=10^{16}$ modulo $13192=\operatorname{lcm}(4\cdot194,4\cdot34)$ gives only the three residues below. Entries are $J(25+b^2,5X+b)$.
+\begin{center}\small
+\begin{tabular}{rcccc}
+\toprule
+$X\bmod13192$ & $b=13$ & $b=-13$ & $b=3$ & $b=-3$ \\ \midrule
+256 & $-1$ & $-1$ & $-1$ & $-1$ \\
+12768 & $-1$ & $-1$ & $-1$ & $-1$ \\
+8280 & $-1$ & $-1$ & $-1$ & $-1$ \\ \bottomrule
+\end{tabular}
+\end{center}
+\subhead{Odd indices equal modulo four}
+Now $n^2\equiv16\pm20x$. Multiplying by $x$ gives $4(4x+b)$ for $b=\pm5$. For each possible $X$ modulo $164=4\cdot41$, the indicated choice of $x$ gives $J(41,4x+b)=-1$.
+\begin{center}\small
+\begin{tabular}{rcccc}
+\toprule
+$X\bmod164$ & 92 & 100 & 160 & 16 \\ \midrule
+$b=5$ & $X^9$ & $X^9$ & $X$ & $X$ \\
+$b=-5$ & $X$ & $X$ & $X^9$ & $X^9$ \\ \bottomrule
+\end{tabular}
+\end{center}
+Both tables can be checked by reducing each denominator modulo four times the absolute numerator. Lemma \ref{lem:lin} excludes both cases.
+\newpage
+\subhead{Step 4\quad Opposite odd indices modulo four}
+Put $x=X^9$ and $M=x^4+1$. One index is $1$ and the other $3$ modulo four, so reducing both modulo eight yields
+\[ n^2\equiv 16+10wt\pmod M,\qquad t=x^3+sx,\qquad s,w\in\{1,-1\}. \]
+As $x$ is a square coprime to $M$, we have $J(x,M)=1$. Reciprocity gives $J(x^2+s,M)=J(2,x^2+s)=1$, hence $J(t,M)=1$. Now
+\[ t^2+2s=(x^2+2s)M,\qquad tn^2\equiv4(4t-5sw)\pmod M. \]
+It follows that $J(4t-5sw,M)$ must be nonnegative. We show it is always $-1$.
+Since $10^{144}\equiv6784\equiv6784^2\pmod{51072}$, we have $x\equiv6784\pmod{51072}$. Set $d=3$ when $s=w=1$ and $d=1$ otherwise. Define
+\[ du=4t-5sw,\quad dv=4x+5w,\quad 2dq=x^2+2s,\quad dR=25+32s. \]
+The residue of $x$ ensures that $u,v,q$ are positive odd integers. Expansion gives
+\begin{align*}
+u+sv&=8xq,\\
+32qM&=u(4t+5sw)+R,\qquad 32q=v(4x-5w)+R.
+\end{align*}
+For positive odd $z$ put $C(z,q)=J(32,z)(-1)^{(z-1)(q-1)/4}$. Reciprocity yields $J(32q,z)=C(z,q)J(z,q)$. Since $u\equiv-sv\pmod{8q}$, we have $C(u,q)J(-s,q)=C(v,q)$. Thus $J(32q,u)=J(32q,v)$. Using the two product identities gives
+\[
+J(R,u)=J(R,v)J(M,u),\qquad
+J(4t-5sw,M)=J(d,M)J(M,u).
+\]
+In the table $h=4|R|$. The three final columns follow directly from the displayed residues.
+\begin{center}\footnotesize\setlength{\tabcolsep}{4pt}
+\begin{tabular}{ccrrrrrrrr}
+\toprule
+$s$&$w$&$d$&$R$&$u\bmod h$&$v\bmod h$&$M\bmod4d$&$J(R,u)$&$J(R,v)$&$J(d,M)$\\ \midrule
+$+$&$+$&3&19&1&3&5&$1$&$1$&$-1$\\
+$+$&$-$&1&57&13&227&1&$-1$&$1$&$1$\\
+$-$&$+$&1&$-7$&5&9&1&$-1$&$1$&$1$\\
+$-$&$-$&1&$-7$&23&27&1&$1$&$-1$&$1$\\ \bottomrule
+\end{tabular}
+\end{center}
+In every row $J(R,v)\ne0$, and the last three entries multiply to $-1$. This contradiction eliminates the final case and proves the theorem.\hfill\qedsymbol
+\sources{\href{https://mathoverflow.net/questions/461569}{MathOverflow 461569}\enspace\textperiodcentered\enspace
+\href{https://lefttosolve.com/p/mo-461569.R1.H2}{Left to Solve R1.H2}\enspace\textperiodcentered\enspace
+\href{https://github.com/mohui666/math/blob/main/lean/Proofs/DecimalSixteen.lean}{Lean 4\enspace DecimalSixteen.no\_square}}
+\end{document}
