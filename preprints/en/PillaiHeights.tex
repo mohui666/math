@@ -1,0 +1,164 @@
+\documentclass[11pt]{article}
+\newif\ifChinese\Chinesefalse
+\usepackage{mathpaper}
+\newcommand{\rad}{\operatorname{rad}}
+\begin{document}
+\paperTitle{A sharp radical bound for Pillai’s equation}{Pillai R3.H2}{Number theory · Uniform estimate}
+\paperAbstract{We prove a strict form of the radical estimate in the third reduction of Pillai's conjecture. When the positive gap may vary, both the exponent $5/6$ and the leading coefficient one are optimal. A sieve for four simultaneous squarefree values gives the examples, with both weights equal to one. Finiteness at each fixed gap remains open.}
+
+\subhead{Keeping the two heights separate}
+Let $a,b,c$ be positive integers. Let $x,y,m,n$ be integers greater than one, with $(m,n)\ne(2,2)$. Write
+\begin{equation}\label{eq:heights}
+ A=ax^n,\qquad B=by^m,\qquad A=B+c.
+\end{equation}
+For positive $z$, let $\rad(z)$ denote the product of its distinct prime divisors. Normalize the equation by setting
+\[
+ g=\gcd(B,c),\qquad u=B/g,\qquad v=c/g,\qquad
+ R=g\,\rad\bigl(uv(u+v)\bigr).
+\]
+Then $u,v$ are coprime, $gu=B$, $gv=c$ and $g(u+v)=A$.
+
+\begin{theorem}\label{th:height}
+For nonnegative integers $d,r,s$ with $d\le nr$ and $d\le ms$,
+\begin{equation}\label{eq:two}
+ R^d a^r b^s \le \bigl(g\,\rad(abv)\bigr)^d A^r B^s.
+\end{equation}
+In particular,
+\begin{equation}\label{eq:six}
+ R^6 < \bigl(g\,\rad(abv)\bigr)^6 A^5 \le (abc)^6 A^5 .
+\end{equation}
+\end{theorem}
+
+\begin{proof}
+Since $u\mid B$ and $u+v\mid A$, we have $uv(u+v)\mid abv\,x^ny^m$. Taking radicals gives
+\[
+ \rad\bigl(uv(u+v)\bigr)\mid \rad(abv)\,xy .
+\]
+Primes shared by the weights and the reduced gap enter $\rad(abv)$ only once. Now $(xy)^d a^r b^s\le a^r x^{nr}b^s y^{ms}=A^rB^s$, proving \eqref{eq:two}.
+
+Take $d=6$. If $n\ge3$ use $(r,s)=(2,3)$, and otherwise use $(3,2)$ since then $m\ge3$. In either case $A^r B^s<A^5$ because $B<A$ and $s>0$. Drop $a^r b^s\ge1$ and use $g\rad(abv)\le gabv=abc$.
+\end{proof}
+
+\subhead{The missing fixed-gap step}
+Hypothesis H1 asks that for every fixed $v,D\ge1$ only finitely many positive $u$ coprime to $v$ satisfy
+\[
+  \rad\bigl(uv(u+v)\bigr)^6\le D^6(u+v)^5.
+\]
+Dividing \eqref{eq:six} by $g^6$ gives this inequality with $D=abc$. For fixed $a,b,c$ there are only finitely many possible $v\mid c$. Thus H1 would bound $u$, hence $A$ and $B$, leaving finitely many powers with bases greater than one.
+
+\newpage
+\subhead{A square and a cube}
+The polynomial pair in Stanley Yao Xiao's question on Hall's conjecture gives a small positive gap with a convenient factorization. For $i\ge0$ set
+\begin{equation}\label{eq:family}
+ \begin{aligned}
+ t&=6i+7,& q&=t^2-3,& x&=t^2-2,\\
+ y&=tq,& c&=3t^2-8,& x^3&=y^2+c .
+ \end{aligned}
+\end{equation}
+Indeed, $(q+1)^3-(q+3)q^2=3q+1$. The sign in \eqref{eq:family} takes the cube as the larger endpoint. For the first parameter, $47^3=322^2+139$.
+
+\begin{lemma}\label{lem:coprime}
+In the family \eqref{eq:family}, the four factors $t,q,x,c$ are pairwise coprime. Whenever $xyc$ is squarefree, we have $\gcd(y^2,c)=1$ and
+\begin{equation}\label{eq:exact}
+ g=1,\qquad R=\rad(y^2cx^3)=xyc .
+\end{equation}
+\end{lemma}
+\begin{proof}
+Since $t$ is prime to six, it is coprime to $q$ and $x$. The latter two are consecutive, so $\gcd(x,y)=1$. Any prime common to $c$ and one of $x,y$ divides the other by \eqref{eq:family}. This proves the pairwise assertion. The only possible common divisor in the normalization is one. Finally
+$xyc\mid y^2cx^3\mid (xyc)^3$, so the three products have the same prime divisors. Squarefreeness gives \eqref{eq:exact}.
+\end{proof}
+
+\subhead{The excluded residue classes}
+For a prime $p$ call an index bad at $p$ if $p^2$ divides one of the four factors. For $p=2$ or $3$ there are no bad indices. Indeed $t$ is odd, $q\equiv2\bmod 4$, and $x,c$ are odd. Modulo three, $t^2\equiv1$ makes all four factors nonzero.
+
+\begin{lemma}\label{lem:classes}
+For $p\ge5$ at most seven classes of $i$ modulo $p^2$ are bad at $p$.
+\end{lemma}
+\begin{proof}
+The map $i\mapsto t$ permutes the residue classes. In addition to $t=0$ we must exclude roots of
+\[
+ t^2=2,\qquad t^2=3,\qquad 3t^2=8
+ \quad\text{in }\mathbb Z/p^2\mathbb Z.
+\]
+For any two roots $w,z$ of the same equation, $(w+z)(w-z)=0$. Both roots are units. The sum of the factors is $2w$, a unit, so at least one factor is a unit. The other must vanish. Thus $z=\pm w$, giving at most $1+2+2+2$ classes.
+\end{proof}
+
+\newpage
+\subhead{An explicit sieve bound}
+Write $\pi(z)$ for the number of primes at most $z$. Among the $N$ indices $0\le i<N$, let $E(N)$ count those for which $xyc$ is divisible by the square of a prime.
+
+\begin{theorem}\label{th:sieve}
+For every integer $N\ge1$,
+\begin{equation}\label{eq:exception}
+ E(N)\le \frac{7N}{8}+7\pi(14N).
+\end{equation}
+In particular the parameters in \eqref{eq:family} with $xyc$ squarefree are unbounded.
+\end{theorem}
+\begin{proof}
+By Lemma~\ref{lem:coprime}, any offending square $p^2$ divides a single factor. As $t\le6N+1\le7N$, every factor is at most $3t^2\le (14N)^2$. Therefore $p\le14N$. Each bad class contains at most $\lfloor N/p^2\rfloor+1$ of the indices. Equivalently, an index is determined by the pair
+\[
+  \bigl(t\bmod p^2,\ \lfloor i/p^2\rfloor\bigr)
+\]
+since $6$ is invertible modulo $p^2$. Lemma~\ref{lem:classes} and the union bound now give
+\[
+ E(N)\le
+ \sum_{\substack{5\le p\le14N\\ p\ \mathrm{prime}}}
+ 7\bigl(\lfloor N/p^2\rfloor+1\bigr)
+ \le 7N\sum_{\substack{j\ge5\\j\ \mathrm{odd}}}\frac1{j^2}+7\pi(14N).
+\]
+The sum over odd integers telescopes after a slight enlargement,
+\begin{equation}\label{eq:tail}
+ \sum_{\substack{j\ge5\\j\ \mathrm{odd}}}\frac1{j^2}
+ \le\frac12\sum_{k=0}^{\infty}
+ \left(\frac1{2k+4}-\frac1{2k+6}\right)=\frac18 .
+\end{equation}
+The Lean proof uses the same estimate on finite sets, removing the least element each time.
+
+By Chebyshev's estimate $\pi(z)=O(z/\log z)$, eventually $112\pi(14N)\le N$. Then \eqref{eq:exception} leaves at least $N/16$ good indices. Given $M$, choose such an $N>16M$. Even after excluding $0,\ldots,M-1$ some good index remains. Its parameter $t$ exceeds $M$.
+\end{proof}
+
+\subhead{A finite check}
+The accompanying program independently factors the four integers at each of the first $1{,}000$ indices and checks the forbidden classes. It finds $731$ squarefree products, from $t=7$ through $t=6001$. The unboundedness assertion follows from Theorem~\ref{th:sieve}.
+
+\newpage
+\subhead{Sharpness at unit weights}
+The quantifiers matter. We now fix $a=b=1$, $m=2$, $n=3$ and allow the positive gap $c$ to vary. In each example $A=x^3$ and $B=y^2$.
+
+\begin{theorem}\label{th:optimal}
+For every cutoff $M$ each of the following assertions holds with some $x>M$ in the family \eqref{eq:family}.
+\begin{enumerate}[label=(\roman*)]
+\item For integers $0\le k<l$, one can obtain $k c^6 A^5<l R^6$.
+\item For nonnegative integers $K,d,e$ with $6e<5d$, one can obtain $K c^d A^e<R^d$.
+\end{enumerate}
+Every allowed normalization of the chosen example gives the same $R$.
+\end{theorem}
+\begin{proof}
+For the squarefree examples of Theorem~\ref{th:sieve}, Lemma~\ref{lem:coprime} gives
+\begin{equation}\label{eq:ratio}
+ \frac{R^6}{c^6 A^5}
+ =\frac{x^6y^6}{A^5}
+ =\left(\frac{B}{A}\right)^3
+ =\left(1-\frac{c}{A}\right)^3 .
+\end{equation}
+For any integer $L\ge0$, take a good $t>M+9(L+1)$. Since $x\ge t$ and $c<3t^2$, we have $3(L+1)c<A$. Hence
+\[
+ (L+1)(A^3-B^3)=(L+1)c(A^2+AB+B^2)<A^3 .
+\]
+Thus $LA^3<(L+1)B^3$. By \eqref{eq:ratio}, $Lc^6A^5<(L+1)R^6$. Taking $L=k$ proves (i).
+
+For (ii) take $L=1$ and increase the cutoff so $A>2^d K^6$. If $R^d\le Kc^d A^e$, then
+\[
+ c^{6d}A^{5d}<(2R^6)^d\le 2^d K^6 c^{6d} A^{6e}
+ < c^{6d} A^{6e+1}\le c^{6d} A^{5d},
+\]
+a contradiction. For any real $\alpha<5/6$, choose $0\le e/d<5/6$ with $e/d>\alpha$. Raising $R\le D c A^\alpha$ to the $d$th power and using $K=\lceil D^d\rceil$ contradicts (ii).
+\end{proof}
+
+\subhead{Scope and sources}
+The estimate is strict at every point, yet its uniform coefficient cannot decrease. Here $c=3x-2$ grows. The separate fixed-gap lower estimate H1, needed for the finiteness argument, remains open.
+\sources{\href{https://github.com/lefttosolve2/open-math-agents/pull/259862}{Weighted reduction R3}\enspace·\enspace
+\href{https://github.com/lefttosolve2/open-math-agents/pull/265101}{R3.H2 baseline}\enspace·\enspace
+\href{https://lefttosolve.com/p/Catalan.pillais_conjecture.R3.H2}{Team notes \#2421163, \#2422297}\\
+\href{https://mathoverflow.net/questions/448360}{Xiao, MathOverflow 448360}\enspace·\enspace
+\href{https://www.math.tau.ac.il/~rudnick/courses/sieves2015/squarefrees.pdf}{Rudnick, Squarefree values of quadratic polynomials}}
+\end{document}

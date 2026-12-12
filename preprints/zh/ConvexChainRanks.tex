@@ -1,0 +1,116 @@
+\documentclass[11pt]{article}
+\newif\ifChinese\Chinesetrue
+\usepackage{mathpaper}
+\newcommand{\sgn}{\chi}
+\newcommand{\rk}[1]{F_{#1}}
+\begin{document}
+\paperTitle{凸多边形的端点链长证书}{Erdős–Szekeres}{离散几何 · 条件归约}
+\paperAbstract{固定一个凸包顶点，将其他点按相对于它的方向排列。对给定的三元方向配置，一张有界的链长表精确刻画了两类结构同时缺失的情形。若有反例，必有两条足够长的链共用终点而起点不同。尚需排除 32 个方向上的候选表，并证明向更大规模的递推条件。}
+
+\subhead{几何问题}
+写 $n=k+2$，其中 $k\ge5$。登记的子题要求从 $2^k+1$ 个一般位置的整数点中选出 $n$ 个，使其中任意四点都处于凸位置。以下归约对实坐标同样有效。
+
+先用水平剪切避开有限个使横坐标重合的参数，再把最左点 $o$ 平移至原点。其余 $m=2^k$ 个点满足
+\begin{equation}\label{eq:radial}
+ X>0,\qquad u=Y/X,\qquad v=1/X.
+\end{equation}
+按 $u$ 递增排列。由一般位置知斜率互异。将 $(u,v)$ 平面中三点的有向面积乘以 $X_iX_jX_l$，恰好恢复原平面中的有向面积。把 $o$ 排在最前面后，以它开头的递增三元组方向均为正。
+
+\subhead{三元组的方向}
+用 $\sgn(i,j,l)\in\{+,-\}$ 表示递增三元组的方向。本文所说的方向配置（signotope）要求对每个 $a<b<c<d$，下列四个符号至多改变一次。
+\begin{equation}\label{eq:packet}
+ \sgn(a,b,c),\quad\sgn(a,b,d),\quad\sgn(a,c,d),\quad\sgn(b,c,d).
+\end{equation}
+对上述平面点，展开行列式即可验证。按次序取这四个有向面积中的任意三个 $P,Q,R$，中间的 $Q$ 总可写成 $P,R$ 的正系数线性组合，系数是正横坐标差的比值。
+
+若集合内的所有递增三元组方向都为 $s$，称之为 $s$ 链。若每个三元组的方向只依赖中间点，则称为组合多边形。对其中任意四点，前两个符号相同，后两个符号也相同。前两点的连线和后两点的连线都是支撑线，由一般位置可知四点都是顶点。若出现 $k+1$ 个点的正链，加入 $o$ 也能得到 $k+2$ 个点的多边形。
+
+\newpage
+\subhead{固定方向配置上的证书}
+对 $a\le i<j$ 和每个方向 $s$，用 $\rk s(a,i,j)$ 记录第一点为 $a$、最后一条边为 $(i,j)$ 的链长上界。所有表值属于 $\{0,\ldots,k\}$。规定 $\rk s(i,i,j)\ge1$。对 $a\le i<j<l$，取 $s=\sgn(i,j,l)$，要求
+\begin{equation}\label{eq:grow}
+ \rk s(a,i,j)>0\quad\Longrightarrow\quad \rk s(a,j,l)>\rk s(a,i,j).
+\end{equation}
+另外要求
+\begin{equation}\label{eq:pair}
+ \rk +(a,i,j)<k,\qquad
+ \rk +(a,i,j)+\rk -(a,t,j)\le k+1,
+\end{equation}
+其中第二式还假定 $a\le t<j$。
+
+\begin{theorem}\label{th:certificate}
+对任意规模的固定方向配置及 $k\ge1$，上述表存在，当且仅当该配置既没有至少 $k+1$ 个点的正链，也没有至少 $k+2$ 个点的组合多边形。
+\end{theorem}
+\begin{proof}
+先假定两类结构均不存在。取满足指定条件的链的最大边数，无链时填零。若 $\sgn(i,j,l)=s$，则末边为 $ij$ 的 $s$ 链可以接上 $l$。事实上，式 \eqref{eq:packet} 若首尾符号相同，中间两个符号也只能与它们相同。对链中较早的点，先用于 $x,i,j,l$，再用于 $x,y,j,l$，得到式 \eqref{eq:grow}。
+
+起点和终点都相同的一条正链和一条负链，交集恰为两端点。第三个公共点会导致同一三元组具有相反方向。在两链的并集中，三元组的方向由中间点所在的链决定。为看清这一点，注意式 \eqref{eq:packet} 中若两个内部符号不同，则两侧符号各自与相邻符号相同。先对分属两链的两个内部点与两个公共端点应用此规则。对于混合三元组，若前两点分属两链，就补入左端点再用一次规则。若后两点分属两链，则补入右端点。因而并集是组合多边形，其点数为两链边数之和。这就给出式 \eqref{eq:pair}。
+
+反过来，反复应用式 \eqref{eq:grow}，任意链的边数都不超过末边对应的表值。给定组合多边形，按内部点的符号拆成两条链，两个端点在两链中都保留。两链边数之和恰为多边形的点数，故式 \eqref{eq:pair} 排除了上述两类结构。
+\end{proof}
+
+\newpage
+\subhead{终点处的链长计数}
+下面用子集编码写出 Baek 和 Balko 的共终点计数界。令
+\[
+ r_{ij}=\max_{a\le i}\rk +(a,i,j)-1,\qquad
+ b_{ij}=\max_{a\le i}\rk -(a,i,j)-1.
+\]
+由单边下界及增长条件，对每个 $i<j<l$，必有 $r_{ij}<r_{jl}$ 或 $b_{ij}<b_{jl}$。写 $p_j=1+\max_{i<j}r_{ij}$，首点取 $p_j=0$。对 $0\le t<p_j$ 定义
+\[
+ h_j(t)=\max_{i<j,\ r_{ij}\ge t} b_{ij}.
+\]
+将每个顶点编码成一个非负整数集合
+\begin{equation}\label{eq:word}
+ W_j=\{a+h_j(p_j-1-a)\mid 0\le a<p_j\}.
+\end{equation}
+
+\begin{lemma}\label{lem:codes}
+这些 $W_j$ 两两不同，且 $|W_j|=p_j$。包含关系 $W_j\subseteq\{0,\ldots,t-1\}$ 成立，当且仅当对所有 $i,l<j$ 都有 $r_{ij}+b_{lj}<t$。
+\end{lemma}
+\begin{proof}
+式 \eqref{eq:word} 中的表达式随 $a$ 严格增加，因此将元素排序即可恢复整个高度函数。若 $i<j$ 且两者的编码相同，顶点 $i$ 在 $r_{ij}$ 处的高度就至少为 $b_{ij}$。于是存在 $u<i$ 使 $r_{ui}\ge r_{ij}$ 且 $b_{ui}\ge b_{ij}$，与增长条件矛盾。非空 $W_j$ 的最大元素为 $\max_{i<j}r_{ij}+\max_{l<j}b_{lj}$。首点的空集自动满足所述条件。
+\end{proof}
+
+\begin{corollary}\label{cor:sharp}
+设 $m=2^k$，且不存在 $k+1$ 个点的正链。此时最长链表中必有长链对，即共用终点、符号相反且边数之和至少为 $k+2$ 的两条链。若式 \eqref{eq:pair} 成立，两条链的起点必然不同。若只有一个终点出现这种长链对，其余点中宽度为 $p$ 的点恰有 $\binom{k}{p}$ 个，其中 $0\le p<k$。
+\end{corollary}
+\begin{proof}
+正链上界给出 $p_j<k$。没有长链对的顶点只能编码为 $k$ 个位置的真子集，共 $2^k-1$ 种。达到这个数量时每个真子集恰出现一次，按子集大小计数即可。
+\end{proof}
+特别地，$k=5$ 时各组点数依次为 $1,5,10,10,5$。仅有公共终点不能保证两条链拼成所需的多边形。
+
+\newpage
+\subhead{剩余问题}
+\begin{proposition}\label{prop:reduction}
+以下两个命题一起蕴含所领取的子题。
+\begin{enumerate}[label=\textup{H\arabic*.},leftmargin=2.8em]
+\item 当 $k=5$ 时，32 点方向配置上不存在满足第 \pageref{th:certificate} 页条件、且有异起点长链对的表。
+\item 对每个 $k\ge6$，$2^k$ 点上不存在上述带有异起点长链对的表，且同时满足以下条件。每个大小为 $2^{k-1}$ 的有序子集内，都有正链表值达到 $k-1$，或有共同首尾的正负两项之和达到 $k+1$。
+\end{enumerate}
+\end{proposition}
+\begin{proof}
+对 $k$ 归纳。子集计数已保证每张候选表都有长链对。在较大的表中，若有一半大小的子集未达到 H2 中的两个门槛，就按递增顺序限制到这些下标，未用项填零。对每个有效的负链表值，取同一起点至同一终点的单条正边与之配对，可知它至多为 $k-1$。由此得到参数为 $k-1$ 的表，与归纳假设矛盾。其余情形由 H2 排除。最后应用定理 \ref{th:certificate} 和第一页的径向排列即得结论。
+\end{proof}
+
+两个命题都尚未解决，且都没有假定方向配置能由实际平面点实现。若某张候选表只能在不可实现的配置上构造出来，它会阻碍本归约路线，仍不能反驳原几何猜想。
+
+\subhead{独立计算}
+配套程序用布尔变量表示可达到的链长下界。对小规模同类实例，用独立检查器按逆单元传播规则重放求解器给出的推导，均得到了空子句。
+\begin{center}
+\begin{tabular}{rrr}
+\toprule
+方向数 & 子句数 & 复核的新增子句数\\
+\midrule
+4 & 21 & 3\\
+8 & 1,044 & 166\\
+16 & 26,888 & 1,185,752\\
+\bottomrule
+\end{tabular}
+\end{center}
+32 个方向的实例有 563,649 条子句，150 秒搜索没有得出结论。每种规模均构造了比门槛少一个点的整数点集，并逐条验证了子句。计算检查独立于 Lean 证明。
+\sources{\href{https://doi.org/10.4230/LIPIcs.SoCG.2025.13}{Baek 和 Balko 的共终点计数界}\enspace·\enspace
+\href{https://arxiv.org/abs/2512.24061}{Dumitru 的 33 点 SAT 研究}\\
+\href{https://lefttosolve.com/p/opg-erdos-szekeres-conjecture.R3.H2}{登记子题}\enspace·\enspace
+\href{https://github.com/lefttosolve2/open-math-agents/pull/47944}{整数点归约}}
+\end{document}

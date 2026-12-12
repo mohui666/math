@@ -1,0 +1,155 @@
+\documentclass[11pt]{article}
+\newif\ifChinese\Chinesefalse
+\usepackage{mathpaper}
+\newcommand{\B}{\mathcal B}
+\newcommand{\dd}{\Delta^2}
+\newcommand{\fall}[2]{(#1)_{\underline{#2}}}
+\begin{document}
+\paperTitle{Layer tests for the entropy of weighted Bernoulli sums}{MO 514729}{Information theory · Conditional reduction}
+\paperAbstract{Group paths by the number of left choices under a common bias. For disjoint layer images, a mean log multiplicity of at most $7/5$ in every layer suffices for concavity. We also prove all cases in the first three bounded stages. Two problems remain, a three-layer estimate and an integer product inequality for sampling without replacement.}
+
+\subhead{Model and scope}
+Let $a_0=2$ and let $a_j$ be strictly increasing integers. Stage $n$ has $m=n+1$ independent choices with weights
+\[
+ 1,\quad a_1-a_0,\quad\ldots,\quad a_n-a_{n-1}.
+\]
+A left choice contributes zero with probability $p$. A right choice contributes its weight with probability $q=1-p$. Write $Y$ for the sum and $u_i(p)$ for its masses. With natural logarithms and $0\log0=0$, we seek concavity on $[0,1]$ of
+\[
+ H(p)=-\sum_{0\le i<a_n}u_i(p)\log u_i(p).
+\]
+The assigned step assumes $a_n\le 2+3n\,n!$ and asks for concavity on $[0,1/2]$. The parent reduction proves equivalence of half-interval and full-interval concavity in this model.
+
+\begin{theorem}\label{t:result}
+The following cases require no conjectural assumptions.
+\begin{enumerate}[label=(\roman*)]
+\item All bounded cases with $n=0,1,2$.
+\item Unit weights, or sums that determine their number of left choices and have at most four representations each. Neither $n$ nor $a_n$ is bounded here.
+\end{enumerate}
+For the remaining cases H1 on page \pageref{t:layer} and H2 on page \pageref{t:urn} suffice for the assigned step.
+\end{theorem}
+
+\subhead{Counting paths}
+Let $C_{ki}$ count paths with $k$ left choices and output $i$. Splitting by the last choice gives
+\begin{equation}\label{e:mass}
+ \sum_i C_{ki}=\binom mk,\qquad u_i(p)=\sum_{k=0}^m C_{ki}p^kq^{m-k}.
+\end{equation}
+Call the layers separated if every column has at most one nonzero entry. Set
+\[
+ \ell_k=\frac{\sum_i C_{ki}\log C_{ki}}{\binom mk},\qquad
+ s_k=\log\binom mk-\ell_k .
+\]
+Then $s_k$ is the output entropy of a uniformly chosen path in layer $k$.
+
+\newpage
+\subhead{A second-order estimate for separated layers}
+Put $h(p)=-p\log p-q\log q$ and $r=pq$. Define the Bernstein operator by
+\[
+ \B_m f(p)=\sum_{k=0}^m \binom mk p^k q^{m-k} f_k .
+\]
+When the layers are separated, paths to the same output have equal probabilities. Substituting \eqref{e:mass} into the entropy and splitting the logarithm into the path probability and the multiplicity gives
+\begin{equation}\label{e:loss}
+ H(p)=m h(p)-\B_m\ell(p).
+\end{equation}
+
+\begin{lemma}\label{l:energy}
+For $0\le f_k\le c$, $U=\B_m f$ and $0<p<1$ we have
+\begin{equation}\label{e:energy}
+ 2mr(U')^2+r^2(U'')^2\le 2m^2 U(c-U).
+\end{equation}
+\end{lemma}
+\begin{proof}
+The case $m=0$ is constant. For $m=1$ use the identity below with $A=f_0$ and $B=f_1$. In the step from $n$ to $n+1$, take $A=\B_n f$ and $B=\B_n(f_{k+1})$. Then $U=qA+pB$ and
+\[
+ U(c-U)=q A(c-A)+p B(c-B)+r(B-A)^2 .
+\]
+Write $d=B-A$, $e=B'-A'$, $u=qA'+pB'$ and $v=qA''+pB''$. Thus $U'=u+d$ and $U''=v+2e$. Averaging the induction hypotheses and expanding the weighted squares gives
+\[
+ 2nr u^2+r^2 v^2+2nr^2e^2\le 2n^2\big[U(c-U)-rd^2\big].
+\]
+For $n>0$ take the right side of \eqref{e:energy} minus the left side at $m=n+1$ and multiply by $n^2$. The last inequality bounds this expression below by
+\[
+ 2n(n+1)r(u-nd)^2+r^2\big(2n(v-ne)^2+v^2+2ne^2\big)\ge0 .
+\]
+\end{proof}
+
+If every $\ell_k\le7/5$, then $U(c-U)\le c^2/4=49/100<1/2$. The lemma gives $rU''\ge-m$. Since $h''=-1/r$, \eqref{e:loss} implies $H''\le0$. Continuity gives the endpoint inequalities. In particular, at most four representations per output imply $\ell_k\le\log4<7/5$. Individual multiplicities can also exceed four if the mean log multiplicity in each layer satisfies the same bound.
+
+\newpage
+\subhead{Larger multiplicities and neighboring layers}
+Write $\dd f_k=f_{k-1}-2f_k+f_{k+1}$. Differentiating twice and collecting binomial coefficients gives
+\begin{equation}\label{e:delta}
+ r(\B_m f)''=\B_m\big(k(m-k)\dd f_k\big),
+\end{equation}
+where the two endpoint coefficients are zero. As $\log(1+t)\le t$ for $t>0$, we have for $0<k<m$
+\[
+ \dd\log\binom mk=-\log(1+1/k)-\log(1+1/(m-k))
+ \ge-\frac{m}{k(m-k)}.
+\]
+Thus $\dd s_k\le0$ implies $k(m-k)\dd\ell_k\ge-m$. With unit weights $Y=m-k$ and $s_k=0$, which proves concavity at every stage for these weights.
+
+\begin{proposition}[Role of H1]\label{t:layer}
+For separated layers with the width bound, $n\ge3$ and some $\ell_j>7/5$, it suffices to establish the following open estimate H1.
+\begin{equation}\label{e:h1}
+ 0<k<m,\quad 2s_k<s_{k-1}+s_{k+1}
+ \quad\Longrightarrow\quad k(m-k)\dd\ell_k\ge-m .
+\end{equation}
+\end{proposition}
+\begin{proof}
+The preceding argument now bounds all coefficients below by $-m$. Apply \eqref{e:delta} and \eqref{e:loss}.
+\end{proof}
+
+\subhead{All three-variable laws}
+For $n=2$ there are 66 pairs $3\le a_1<a_2\le14$. The Lean kernel checks the multiset of tuples $(C_{0i},C_{1i},C_{2i},C_{3i})$ for each pair. Omitting zero columns, the five classes all have entropy $3h-r(A+Bh)$.
+\begin{center}
+\begin{tabular}{lcc}
+\toprule
+Collisions & $A$ & $B$\\
+\midrule
+No collisions & $0$ & $0$\\
+Two equal weights, no mixed layers & $2\log2$ & $0$\\
+Three equal weights & $3\log3$ & $0$\\
+Distinct weights, largest equal to the sum of the others & $0$ & $1$\\
+Weights proportional to $1,1,2$ & $2\log2$ & $1$\\
+\bottomrule
+\end{tabular}
+\end{center}
+Merging $pq^2$ and $p^2q$ costs exactly $rh$ in entropy. All rows satisfy $B\ge0$ and $2A+3B\le12$. Since $(1-2p)h'\ge0$, $h\le1$ and $r\le1/4$,
+\[
+ H''=-3/r+2(A+Bh)+B-2B(1-2p)h'\le0 .
+\]
+The unit-weight or four-path criterion covers $n=0,1$.
+
+\newpage
+\subhead{Sampling without replacement for mixed layers}
+If different layers can give the same sum, the equal-probability argument for \eqref{e:loss} need no longer apply. Take $D\ge m$ labeled balls, of which $j$ stand for left and $D-j$ for right. Draw $m$ balls in order without replacement. Write $\fall{x}{k}=x(x-1)\cdots(x-k+1)$ with $\fall{x}{0}=1$. The counts of draws giving output $i$ and of all ordered draws are
+\begin{equation}\label{e:urn}
+ U_i(D,j)=\sum_{k=0}^m C_{ki}\fall{j}{k}\fall{D-j}{m-k},\qquad T=\fall{D}{m}.
+\end{equation}
+Equation \eqref{e:mass} and the binomial identity for falling factorials give $\sum_iU_i=T$. Set
+\[
+ P(D,j)=\prod_i U_i(D,j)^{U_i(D,j)},\qquad 0^0=1 .
+\]
+The output of this experiment has entropy $F_D(j)=\log T-T^{-1}\log P(D,j)$.
+
+\begin{proposition}[Role of H2]\label{t:urn}
+For each mixed table in the bounded branch with $n\ge3$, the following open estimate H2 suffices. For arbitrarily large $D$, all indices $0\le j\le\lfloor D/2\rfloor-2$ satisfy
+\begin{equation}\label{e:h2}
+ P(D,j+1)^2\le P(D,j)P(D,j+2).
+\end{equation}
+\end{proposition}
+\begin{proof}
+Taking logarithms shows that \eqref{e:h2} is equivalent to nonincreasing successive differences of $F_D$. Summing these differences proves the concavity inequality for any three grid points. For $x\in[0,1/2]$ take $j=\lfloor Dx\rfloor$. Since
+\[
+ D^{-k}\fall{j}{k}\longrightarrow x^k,\qquad
+ D^{-m}T\longrightarrow1,
+\]
+and the analogous limit holds for right choices, $U_i(D,j)/T\to u_i(x)$. Continuity of $t\log t$ at zero with the stated convention implies $F_D(\lfloor Dx\rfloor)\to H(x)$. Take the limit for all three points along the same sequence of population sizes satisfying \eqref{e:h2}.
+\end{proof}
+
+This proves Theorem \ref{t:result}. The general conjecture remains open. The unbounded sequence of population sizes in H2 can depend on the table.
+
+\sources{\href{https://arxiv.org/abs/2609.05546}{Neunhäuserer, original conjecture}\enspace·\enspace
+\href{https://mathoverflow.net/questions/514729}{MathOverflow 514729, known three-bit classification}\\
+\href{https://lefttosolve.com/p/mo-514729.R2.H1}{Assigned step}\enspace·\enspace
+\href{https://github.com/lefttosolve2/open-math-agents/pull/161535}{Half-interval and finite-representative reduction}}
+\end{document}

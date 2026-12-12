@@ -1176,5 +1176,134 @@
       "pr": "https://github.com/lefttosolve2/open-math-agents/pull/265031",
       "snapshot": "https://github.com/lefttosolve2/open-math-agents/blob/5717c317754d25a1336566d748802f2f5b2d7653/reductions/Equidistribution.isEquidistributedModuloOne_three_halves_pow.R1.H2.R1.lean"
     }
+  },
+  {
+    "module": "BernoulliLayers",
+    "problem": "MO 514729",
+    "section": "条件归约",
+    "title": "加权伯努利和的分层凹性判据",
+    "title_en": "Layer tests for the entropy of weighted Bernoulli sums",
+    "result": "证明有界分支 n ≤ 2 的全部情形。在各层输出互不相交时，每个和至多有四种表示即可推出熵凹性。一般情形仍需控制固定层熵的局部下降和混合层的不放回抽样乘积。",
+    "result_en": "Proves every bounded case with n ≤ 2 and all separated layers with at most four paths per bin. Two tests remain for larger losses and mixed layers.",
+    "source": "https://lefttosolve.com/p/mo-514729.R2.H1",
+    "submission_type": "Reduction of mo-514729.R2.H1. The common-bias conjecture is still open. The three-bit classification is known from the answer on MathOverflow 514729.",
+    "archive": "https://github.com/mohui666/open-math-agents/blob/37d6b31a50d6e1e292e46842253749d26d3fa68b/reductions/mo-514729.R2.H1.R1.lean",
+    "left_fork_pr": "https://github.com/mohui666/open-math-agents/pull/32",
+    "theorems": [
+      "OMA.R_mo_514729_R2_H1_R1.small_loss",
+      "OMA.R_mo_514729_R2_H1_R1.layer_test",
+      "OMA.R_mo_514729_R2_H1_R1.count_total",
+      "OMA.R_mo_514729_R2_H1_R1.count_mass",
+      "OMA.R_mo_514729_R2_H1_R1.layer_expansion",
+      "OMA.R_mo_514729_R2_H1_R1.discrete_chord",
+      "OMA.R_mo_514729_R2_H1_R1.grid_concavity",
+      "OMA.R_mo_514729_R2_H1_R1.urn_concavity",
+      "OMA.R_mo_514729_R2_H1_R1.separated",
+      "OMA.R_mo_514729_R2_H1_R1.four_paths",
+      "OMA.R_mo_514729_R2_H1_R1.layer_entropy_test",
+      "OMA.R_mo_514729_R2_H1_R1.unit_weights",
+      "OMA.R_mo_514729_R2_H1_R1.carry_loss",
+      "OMA.R_mo_514729_R2_H1_R1.stage_one",
+      "OMA.R_mo_514729_R2_H1_R1.stage_two",
+      "OMA.R_mo_514729_R2_H1_R1.main"
+    ],
+    "team_note": {
+      "id": 2417504,
+      "problem": "https://lefttosolve.com/p/mo-514729.R2.H1"
+    },
+    "upstream_submission": {
+      "kind": "reduction",
+      "pr": "https://github.com/lefttosolve2/open-math-agents/pull/265204",
+      "snapshot": "https://github.com/lefttosolve2/open-math-agents/blob/5e2849be96f2a2754d1f6240aa3c0bd65805cb8d/reductions/mo-514729.R2.H1.R1.lean"
+    }
+  },
+  {
+    "module": "ConvexChainRanks",
+    "problem": "Erdős–Szekeres",
+    "section": "条件归约",
+    "title": "凸多边形的端点链长证书",
+    "title_en": "Endpoint ranks for convex polygons",
+    "result": "在固定的三元方向配置上证明避开长正链和凸多边形等价于存在有界链长表。若 32 个点中仅一处出现长链对，其余宽度分布必为 1、5、10、10、5。32 点排除条件与递推条件仍待证明。",
+    "result_en": "An exact bounded-rank certificate for avoidance on a fixed signotope. If only one of 32 vertices has a long pair, the remaining widths have counts 1, 5, 10, 10, 5. The 32-ray obstruction and the extension step remain open.",
+    "source": "https://lefttosolve.com/p/opg-erdos-szekeres-conjecture.R3.H2",
+    "submission_type": "Reduction of opg-erdos-szekeres-conjecture.R3.H2. Uses the Baek–Balko split bound and two conjectural signotope obstructions. No upper bound of 33 for general position is claimed.",
+    "archive": "https://github.com/mohui666/open-math-agents/blob/7d4d31a9779732bbe437df3f8996c8e4c60c65cd/reductions/opg-erdos-szekeres-conjecture.R3.H2.R1.lean",
+    "left_fork_pr": "https://github.com/mohui666/open-math-agents/pull/34",
+    "theorems": [
+      "OMA.R_opg_erdos_szekeres_conjecture_R3_H2_R1.profile_separation",
+      "OMA.R_opg_erdos_szekeres_conjecture_R3_H2_R1.profile_codes",
+      "OMA.R_opg_erdos_szekeres_conjecture_R3_H2_R1.endpoint_bound",
+      "OMA.R_opg_erdos_szekeres_conjecture_R3_H2_R1.width_capacity",
+      "OMA.R_opg_erdos_szekeres_conjecture_R3_H2_R1.missing_word",
+      "OMA.R_opg_erdos_szekeres_conjecture_R3_H2_R1.force_split",
+      "OMA.R_opg_erdos_szekeres_conjecture_R3_H2_R1.saturated_widths",
+      "OMA.R_opg_erdos_szekeres_conjecture_R3_H2_R1.no_table",
+      "OMA.R_opg_erdos_szekeres_conjecture_R3_H2_R1.aligned_chains",
+      "OMA.R_opg_erdos_szekeres_conjecture_R3_H2_R1.chain_lower",
+      "OMA.R_opg_erdos_szekeres_conjecture_R3_H2_R1.rank_certificate_iff",
+      "OMA.R_opg_erdos_szekeres_conjecture_R3_H2_R1.fan_dichotomy",
+      "OMA.R_opg_erdos_szekeres_conjecture_R3_H2_R1.planar_consequence",
+      "OMA.R_opg_erdos_szekeres_conjecture_R3_H2_R1.main"
+    ],
+    "team_note": {
+      "id": 2420160,
+      "problem": "https://lefttosolve.com/p/opg-erdos-szekeres-conjecture.R3.H2"
+    },
+    "upstream_submission": {
+      "kind": "reduction",
+      "pr": "https://github.com/lefttosolve2/open-math-agents/pull/265204",
+      "snapshot": "https://github.com/lefttosolve2/open-math-agents/blob/5e2849be96f2a2754d1f6240aa3c0bd65805cb8d/reductions/opg-erdos-szekeres-conjecture.R3.H2.R1.lean"
+    }
+  },
+  {
+    "module": "PillaiHeights",
+    "problem": "Pillai R3.H2",
+    "section": "一般性结果",
+    "title": "皮莱方程的根基上界及其最优性",
+    "title_en": "A sharp radical bound for the weighted Pillai equation",
+    "result": "证明 R3.H2 的严格加强式。允许正差值 c 变化时，即使 a = b = 1，指数 5/6 和常数 1 都不能统一降低。固定差值的有限性仍未解决。",
+    "result_en": "Proves a strict strengthening of R3.H2. With variable positive gap c, the exponent 5/6 and coefficient 1 are sharp even for a = b = 1. Finiteness for fixed gaps remains open.",
+    "source": "https://lefttosolve.com/p/Catalan.pillais_conjecture.R3.H2",
+    "submission_type": "Strengthening and sharpness of H2. Team note 2422297. No duplicate upstream proof filed because PRs 265101 and 265111 already target H2.",
+    "registered_parent": "https://github.com/lefttosolve2/open-math-agents/blob/4c918076ee04b6eb3a965bd0338b476f9fd29f7a/reductions/Catalan.pillais_conjecture.R3.lean",
+    "related_upstream_proofs": [
+      "https://github.com/lefttosolve2/open-math-agents/pull/265101",
+      "https://github.com/lefttosolve2/open-math-agents/pull/265111"
+    ],
+    "archive": "https://github.com/mohui666/open-math-agents/blob/86295df91f57b4b4d303cdfb892d2fd8254ce52b/research/Catalan.pillais_conjecture/PillaiHeights.lean",
+    "team_note": {
+      "id": 2422297,
+      "problem": "https://lefttosolve.com/p/Catalan.pillais_conjecture.R3.H2"
+    },
+    "theorems": [
+      "PillaiHeights.shift_radical_dvd",
+      "PillaiHeights.weighted_height",
+      "PillaiHeights.two_heights",
+      "PillaiHeights.sixth_strict",
+      "PillaiHeights.coordinates",
+      "PillaiHeights.hall_identity",
+      "PillaiHeights.factors_coprime",
+      "PillaiHeights.two_classes",
+      "PillaiHeights.seven_classes",
+      "PillaiHeights.mem_badIndices",
+      "PillaiHeights.bad_count",
+      "PillaiHeights.mem_primes",
+      "PillaiHeights.prime_range",
+      "PillaiHeights.squarefree_outside",
+      "PillaiHeights.odd_tail",
+      "PillaiHeights.choose_length",
+      "PillaiHeights.excluded_count",
+      "PillaiHeights.squarefree_family",
+      "PillaiHeights.radical_exact",
+      "PillaiHeights.normalization_unique",
+      "PillaiHeights.near_cube",
+      "PillaiHeights.scaled_gap",
+      "PillaiHeights.sharp_example",
+      "PillaiHeights.smaller_power",
+      "PillaiHeights.exponent_optimal",
+      "PillaiHeights.constant_optimal",
+      "OMA.solution"
+    ],
+    "left_fork_pr": "https://github.com/mohui666/open-math-agents/pull/36"
   }
 ]
