@@ -1,0 +1,74 @@
+\documentclass[11pt]{article}
+\newif\ifChinese\Chinesetrue
+\usepackage{mathpaper}
+\begin{document}
+\paperTitle{规则 782 的双格判据与四代延迟}{A284024 · R1.H2.R1.H2.R1}{条件归约}
+\paperAbstract{用两个格点中至少一个点亮的条件，代替要求其中一个始终点亮的条件。证明两种局部图案的首次出现会在四代后点亮 $(3,2)$。若这两种图案始终不出现，便能推出登记子题要求的点亮时刻。}
+
+\subhead{演化规则与结论}
+在整数格点上，第 $0$ 代只有原点点亮。记 $c_{ij}(t)$ 为第 $t$ 代格点 $(i,j)$ 的状态，亮为 $1$，灭为 $0$。设 $s$ 是上下左右四个邻点的亮点数。当前状态 $b$ 的更新规则为
+\begin{equation}\label{update}
+  U(b,s)=\begin{cases} b,&s=0,\\ 1,&s=1\text{ 或 }4,\\ 0,&s=2\text{ 或 }3.\end{cases}
+\end{equation}
+以下只考察奇数代 $t\ge25$。为便于比较，把六格按其作用分组，并保留一个偶数坐标和的格点。
+\begin{equation}\label{names}
+ (D,E)=(c_{43},c_{52}),\qquad (F,H,G,J)=(c_{54},c_{63},c_{61},c_{72}),\qquad M=c_{44}.
+\end{equation}
+同一行各量均取第 $t$ 代的值。星号表示任意值。
+\begin{center}
+\begin{tabular}{c@{\quad}cc@{\qquad}cccc@{\qquad}c}
+\hline
+图案 & $D$ & $E$ & $F$ & $H$ & $G$ & $J$ & $M$\\
+\hline
+$\mathcal A$ & 1&1 &1&1&1&1 & $*$\\
+$\mathcal B$ & 0&1 &0&0&0&0 & 1\\
+\hline
+\end{tabular}
+\end{center}
+\begin{theorem}\label{criterion}
+两种图案均不在奇数代 $t\ge25$ 出现，当且仅当每个这样的 $t$ 都满足 $c_{32}(t)=0$。任一条件成立时，这些时刻也都满足 $c_{41}(t)=1$。若有图案首次出现于 $t$，则 $c_{32}$ 从第 $25$ 代起首次在奇数代点亮的时刻是 $t+4$。
+\end{theorem}
+
+\subhead{已知事实与起点}
+上游归约给出了三个可复用的事实。格点关于坐标交换对称。若 $t-i-j$ 为偶数，则 $c_{ij}(t+1)=c_{ij}(t)$。这个关系由两次更新中四邻点的状态不变及 $U(U(b,s),s)=U(b,s)$ 归纳得到。最后，第 $22$ 代起，横轴上的 $(i,0)$ 对 $2\le i\le5$ 均熄灭。上游的有限网格证书给出第 $22$ 代的精确状态，再展开三次式~\eqref{update}，得到
+\begin{equation}\label{start}
+ (c_{21},c_{32},c_{41},D)(25)=(1,0,1,1).
+\end{equation}
+
+\newpage
+\subhead{从邻点到四代后的状态}
+把下列条件分别记为 $I(t)$ 与 $P(t)$。
+\begin{equation}\label{inv}
+\begin{aligned}
+ I(t)&\colon (c_{21},c_{32},c_{41})=(1,0,1),\qquad D=1\ \text{或}\ c_{33}=0,\\
+ P(t)&\colon D=1\ \text{或}\ E=1.
+\end{aligned}
+\end{equation}
+式~\eqref{start} 给出两者的初值。下文单撇表示第 $t+1$ 代，双撇表示第 $t+2$ 代。
+
+\begin{lemma}\label{step}
+若 $I(t)$ 成立，则 $c''_{32}=0$ 当且仅当 $P(t)$ 成立。若 $I(t)$ 和 $P(t)$ 同时成立，则 $I(t+2)$ 成立。
+\end{lemma}
+\begin{proof}
+由对称性和横轴状态，$(2,2)$ 和 $(3,1)$ 都恰有两个亮邻点。$(3,3)$ 有 $2D$ 个亮邻点，若 $D=0$，该格本已熄灭。因此 $c'_{22}=c'_{31}=c'_{33}=0$。$(4,2)$ 有 $1+D+E$ 个亮邻点，故 $c'_{42}=0$ 恰好等价于 $P(t)$。又因 $c'_{32}=c_{32}=0$，得到 $c''_{32}=c'_{42}$。在 $P(t)$ 下，第 $t+1$ 代的 $(2,1)$ 与 $(4,1)$ 原已点亮，且各自至多有一个亮邻点，故保持点亮。又有 $c''_{33}=c'_{33}=0$。
+\end{proof}
+
+\begin{lemma}\label{pair}
+若 $I(t)$ 和 $P(t)$ 成立，则 $P(t+2)$ 不成立，当且仅当第 $t$ 代出现了 $\mathcal A$ 或 $\mathcal B$。
+\end{lemma}
+\begin{proof}
+令 $a=c'_{44}$、$b=c'_{53}$、$c=c'_{62}$、$\ell=c'_{51}$。按式~\eqref{update}，
+\begin{equation}\label{table}
+\begin{aligned}
+ a&=U(M,2D+2F),& b&=U(c_{53},H+D+F+E),& c&=U(c_{62},J+E+H+G),\\
+ D''&=U(D,a+b),& E''&=U(E,b+c+\ell).
+\end{aligned}
+\end{equation}
+若 $E=0$，必有 $D=1$。此时 $a$ 与 $b$ 不能同时为 $1$，所以 $D''=1$。若 $E=1$，则 $\ell=0$，且 $E''=0$ 要求 $b=c=1$。此时 $D''=0$ 又要求 $a=1$。当 $D=1$ 时三者全亮恰对应 $\mathcal A$。当 $D=0$ 时恰对应 $\mathcal B$。Lean 引理 \texttt{pair\_table} 核验了全部布尔输入。
+\end{proof}
+
+\subhead{证明定理~\ref{criterion}}
+若两种图案均未出现，两条引理可把 $I$ 和 $P$ 从第 $25$ 代逐次推进两代。若第 $t$ 代首次出现其中一种，仍可推出 $I(t+2)$，但 $P(t+2)$ 失效。由引理~\ref{step}，第 $t+4$ 代的 $(3,2)$ 点亮。登记子题只要求 $t\ge22$ 且 $t\equiv1\pmod4$ 的时刻，它们都在上述奇数代内。两种图案的全程排除仍待证明。
+
+\sources{参见 \href{https://oeis.org/A284024}{OEIS A284024}、\href{https://lefttosolve.com/p/oeis-a284024.R1.H2.R1.H2}{登记子题} 及 \href{https://github.com/lefttosolve2/open-math-agents/pull/260176}{相邻分支的四格方法}。}
+\end{document}

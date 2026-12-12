@@ -1,0 +1,149 @@
+\documentclass[11pt]{article}
+\newif\ifChinese\Chinesetrue
+\usepackage{mathpaper}
+\begin{document}
+\paperTitle{三的幂中相邻两段二进制位的熵}{Equidistribution · R1.H2.R1}{条件归约}
+\paperAbstract{对 $(3/2)^m$ 的固定频率指数和，给出只依赖两段二进制位的有限上界。整数部分的熵亏和两段之间的互信息若满足下述两个渐近条件，就能推出所有奇数频率的均值趋于零。证明也适用于分母为 $3$ 的幂、分子为正奇数的频率。两个渐近条件仍待证明。}
+
+\subhead{从整数取出两段二进制位}
+记 $r=3/2$，$e(x)=\exp(2\pi\mathrm i x)$，$y_m=3r^m$。取整数 $N,k\ge1$，令 $M=2^k$。在 $0\le m<N$ 中等概率取一个下标，按下式定义两个取值在 $0,\ldots,M-1$ 中的随机变量。
+\begin{equation}\label{bits}
+ L_m=\left\lfloor\frac{M3^{m+1}}{2^m}\right\rfloor,\quad
+ U_m=\lfloor L_m/M\rfloor\bmod M,\quad V_m=L_m\bmod M.
+\end{equation}
+$U_m$ 是 $y_m$ 整数部分的最低 $k$ 位，$V_m$ 是小数部分的前 $k$ 位。例如 $m=4$ 时 $y_4=243/16=(1111.0011)_2$，取 $k=3$ 得 $U_4=7$，$V_4=1$。
+
+用 $A_m,B_m,C_m$ 分别表示样本中与 $m$ 的 $U$ 值、$V$ 值以及二者同时相同的下标数。下列两个量都用自然对数，且每个分母都为正。
+\begin{equation}\label{entropy}
+ \Delta_{k,N}=\frac1N\sum_{m<N}\log\frac{M A_m}{N},\qquad
+ I_{k,N}=\frac1N\sum_{m<N}\log\frac{N C_m}{A_m B_m}.
+\end{equation}
+前者是 $\log M-H(U)$，后者是互信息 $I(U;V)$。相加得到 $\log M-H(U\mid V)$。即使 $V$ 的分布很不均匀，这个差仍有意义。
+
+\begin{theorem}\label{main}
+令 $q=h/3^s$，其中 $h$ 是正奇数，$s\ge0$ 是整数。记 $S_N(q)=\sum_{m<N} e(qr^m)$。无须对位分布作任何假设，就有
+\begin{equation}\label{bd}
+ \frac{|S_N(q)|}{N}\le
+ \sqrt{\frac{2(\Delta_{k,N}+I_{k,N})}{k}}
+ +\frac{s+\pi q(3/4)^k}{k}+\frac{k+1}{N}.
+\end{equation}
+\end{theorem}
+登记子题要求处理 $3$ 的奇倍数，可直接取 $s=0$。式~\eqref{bd} 中没有对频率取平均。下文先证明控制根号项的一般不等式，再说明另外两项的来源。
+
+\newpage
+\subhead{二进制配对与相对熵}
+以下先允许 $U,V$ 有任意联合分布 $p_{uv}$，取值仍为 $0,\ldots,M-1$，记 $p_v=\sum_u p_{uv}$。设复数 $F_j(u,v)$ 对 $0\le j<k$ 和非负整数 $u,v$ 满足
+\begin{equation}\label{flip}
+ |F_j(u,v)|\le1,\qquad F_j(u+2^j,v)=-F_j(u,v).
+\end{equation}
+记 $T(u,v)=\sum_{j<k}F_j(u,v)$。这里不要求不同 $j$ 对应的随机变量相互独立。
+
+\begin{lemma}\label{mgf}
+固定 $v$，令 $|z|\le1$，并取任意实数 $t$。则
+\begin{equation}\label{mgfeq}
+ \frac1M\sum_{u<M}\exp\bigl(t\operatorname{Re}(zT(u,v))-kt^2/2\bigr)\le1 .
+\end{equation}
+\end{lemma}
+\begin{proof}
+对 $k$ 归纳。$k=0$ 时等号成立。对 $k\ge1$，把 $u<2^{k-1}$ 与 $u+2^{k-1}$ 配对。前 $k-1$ 项不变，因为连续两次变号给出周期 $2^{j+1}$。最后一项变号，记其投影为 $b=\operatorname{Re}(zF_{k-1}(u,v))$。取两项平均后，最后一项带来的因子为
+\[
+ e^{-t^2/2}\cosh(tb)\le \exp\bigl((b^2-1)t^2/2\bigr)\le1 .
+\]
+用到 $\cosh x\le\exp(x^2/2)$ 及 $|b|\le1$。于是可删去最后一项，应用归纳假设。
+\end{proof}
+
+\begin{lemma}\label{gibbs}
+若式~\eqref{flip} 成立，则
+\begin{equation}\label{quad}
+ \left|\mathbb E_p T(U,V)\right|^2\le 2k\bigl(\log M-H(U\mid V)\bigr).
+\end{equation}
+\end{lemma}
+\begin{proof}
+记式~\eqref{mgfeq} 中的指数函数为 $P(u,v)$。只对 $p_{uv}>0$ 的格子使用 $\log x\le x-1$，得到
+\begin{equation}\label{transfer}
+ \sum_{p_{uv}>0}p_{uv}\log\frac{p_vP(u,v)}{Mp_{uv}}
+ \le \sum_{p_{uv}>0}\frac{p_vP(u,v)}{M}-1\le0 .
+\end{equation}
+最后一步使用引理~\ref{mgf}。选取 $z$ 使 $\operatorname{Re}(z\mathbb E_p T)=|\mathbb E_p T|$，展开左边即可得 $t|\mathbb E_p T|\le kt^2/2+\log M-H(U\mid V)$。取 $t=|\mathbb E_p T|/k$ 即得式~\eqref{quad}。
+\end{proof}
+
+\newpage
+\subhead{应用到原数列}
+\begin{proof}[定理~\ref{main} 的证明]
+对每个起点 $m$，从下一项起考察 $k$ 项。第 $j$ 列的相位满足
+\begin{equation}\label{align}
+ e(qr^{m+j+1})=\exp(\pi\mathrm i q r^j y_m)\qquad(0\le j<k).
+\end{equation}
+用网格中点 $\widehat y_m=(L_m+1/2)/M$ 代替 $y_m$，两者相差至多 $1/(2M)$。由 $|\exp(\mathrm i a)-\exp(\mathrm i b)|\le |a-b|$，每个窗口的误差之和至多为
+\begin{equation}\label{error}
+ \frac{\pi q}{2M}\sum_{j<k}r^j
+ =\frac{\pi q}{M}(r^k-1)\le\pi q(3/4)^k.
+\end{equation}
+
+当 $j\ge s$ 时，$q3^j=h3^{j-s}$ 为奇数。整数部分增加 $2^j$ 会使式~\eqref{align} 变号，增加 $2^k$ 则没有影响。因此可用 $U_m+(V_m+1/2)/M$ 代替 $\widehat y_m$。定义
+\begin{equation}\label{window}
+ F_j(u,v)=
+ \begin{cases}
+ 0,&j<s,\\
+ \exp\!\bigl(\pi\mathrm i q r^j(u+(v+1/2)/M)\bigr),&j\ge s .
+ \end{cases}
+\end{equation}
+这组函数满足式~\eqref{flip}。置零的列在每个窗口内至多损失 $s$。以式~\eqref{bits} 的经验分布应用引理~\ref{gibbs}，所有窗口截断后的总和模长至多为 $N\sqrt{2k(\Delta_{k,N}+I_{k,N})}$。
+
+对固定的 $j$，将长度为 $N$ 的和式向后平移 $j+1$ 项，首尾至多各损失 $j+1$ 项。对所有列求和，误差至多为 $k(k+1)$。故
+\begin{equation}\label{prefix}
+ k|S_N(q)|\le N\sqrt{2k(\Delta_{k,N}+I_{k,N})}
+   +N\bigl(s+\pi q(3/4)^k\bigr)+k(k+1).
+\end{equation}
+两边除以 $Nk$ 即得结论。
+\end{proof}
+
+\subhead{仍待证明的两个条件}
+\begin{itemize}
+\item \textbf{H1.} 对每个 $\delta>0$，所有充分大的 $k$ 都满足，当 $N$ 充分大时 $\Delta_{k,N}\le\delta k$。
+\item \textbf{H2.} 对每个 $\delta>0$，存在任意大的 $k$，使得当 $N$ 充分大时 $I_{k,N}\le\delta k$。
+\end{itemize}
+\begin{corollary}\label{limit}
+若 H1 与 H2 成立，则对定理~\ref{main} 中每个固定的 $q$ 都有 $S_N(q)/N\to0$。
+\end{corollary}
+\begin{proof}
+取 H2 提供的足够大的 $k$，使 H1 也适用且式~\eqref{bd} 的第二项任意小。固定 $k$ 再令 $N\to\infty$，根号项最终不超过 $2\sqrt\delta$。最后令 $\delta$ 趋于零。
+\end{proof}
+
+\newpage
+\subhead{两个条件合在一起有多强}
+以下是推论~\ref{limit} 的进一步推导。它也说明为什么仅检查几个固定位宽很难解决原题。
+\begin{proposition}\label{strength}
+H1 与 H2 同时成立，当且仅当对每个整数 $d\ge0$，数列 $y_m/2^d$ 都模 $1$ 均匀分布。
+\end{proposition}
+\begin{proof}
+先假设 H1 与 H2。对数列 $y_m/2^d$ 使用外尔判据。把任意正整数频率写成 $2^b a$，其中 $a$ 为奇数。若 $d>b$，则
+\begin{equation}\label{frequency}
+ 2^b a\,\frac{y_m}{2^d}=\frac{a}{3^{d-b-1}}\,r^{m+d-b}.
+\end{equation}
+若 $b\ge d$，则当 $m\ge b-d$ 时，左边等于 $a3^{b-d+1}r^{m-(b-d)}$。两种情况下都可应用推论~\ref{limit}，因为固定平移不改变有界数列的极限均值。负频率由复共轭得到。
+
+反过来，对任意固定的 $k$，取 $d=k$。将 $y_m/M$ 的小数部分放入 $M^2$ 个等长半开区间，编号从 $0$ 开始。其区间编号为 $L_m\bmod M^2=M U_m+V_m$。由均匀分布，各格频率趋于 $1/M^2$。有限分布的熵是连续函数，故 $\Delta_{k,N}$ 与 $I_{k,N}$ 都趋于零，得到 H1 与 H2。
+\end{proof}
+
+\subhead{有限样本}
+取 $k=7$、$q=3$。附带程序用整数精确提取两段二进制位，指数和与对数使用浮点数计算。下表末列将式~\eqref{bd} 的右端向上取整至小数点后六位。
+\begin{center}
+\begin{tabular}{rcccc}
+\toprule
+$N$ & $\Delta_{k,N}/k$ & $I_{k,N}/k$ & $|S_N(3)|/N$ & 上界估计 \\
+\midrule
+$8\,192$   & $0.001069$ & $0.141409$ & $0.005154$ & $0.714514$ \\
+$32\,768$  & $0.000291$ & $0.039516$ & $0.004514$ & $0.462126$ \\
+$131\,072$ & $0.000066$ & $0.009021$ & $0.002221$ & $0.314591$ \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+程序还对 $1,5,1/3,5/9$ 四个频率检查了式~\eqref{quad} 及窗口误差。共比较了 $105$ 组参数。它们只检验有限样本，不能验证 H1 或 H2 中的量词。
+
+\subhead{证明范围}
+Lean 中的 \texttt{paired\_mgf}、\texttt{window\_square}、\texttt{orbit\_bound} 与 \texttt{ternary\_weyl} 覆盖指数矩、有限样本的二次界、式~\eqref{prefix} 与推论~\ref{limit}。本页的命题~\ref{strength} 给出纸笔证明。
+
+\sources{参见 \href{https://lefttosolve.com/p/Equidistribution.isEquidistributedModuloOne_three_halves_pow.R1.H2}{登记子题}、\href{https://github.com/lefttosolve2/open-math-agents/pull/53105}{@Saschadss 的上游归约} 及 \href{https://www.cs.purdue.edu/homes/spa/temp/ait22.pdf\#page=436}{外尔判据}。配对方法受到 @kjeisy 和 @BigBastid 关于频率平均的团队笔记启发。}
+\end{document}

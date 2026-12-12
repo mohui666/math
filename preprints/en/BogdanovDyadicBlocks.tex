@@ -1,0 +1,104 @@
+\documentclass[11pt]{article}
+\newif\ifChinese\Chinesefalse
+\usepackage{mathpaper}
+\begin{document}
+\paperTitle{Binary carries in Bogdanov's recurrence}{MO 282159 · R1.H2.R1.H2.R1}{Conditional reduction}
+\paperAbstract{For an odd offset we prove a mod-$16$ law at all multiples of eight. On an aligned block of length $2^q$, a positive initial $2$-adic order of at least $q-1$ guarantees a gain of at least $q$. For lower initial orders we give two open hypotheses and show that they suffice for the registered step.}
+
+\subhead{The recurrence and its two factors}
+Let $d$ be a positive odd integer and let $c_1,\ldots,c_n$ be nonnegative integers with
+\begin{equation}\label{law}
+ i c_{i+1}=c_i(c_i+i+d)\qquad(1\le i<n).
+\end{equation}
+The registered step asks whether $2^e\mid n$ implies $2^e\mid c_n(c_n+d)$ given $c_1>0$ and additional restrictions on the prefix. We dispense with the extra restrictions. Write $x_i,y_i$ for $c_i,c_i+d$ in either fixed order. Then
+\begin{equation}\label{sym}
+ y_i-x_i=\delta\in\{d,-d\},\qquad i x_{i+1}=x_i(i+y_i).
+\end{equation}
+Adding $id$ to both sides of \eqref{law} gives the reversed order. We can thus choose the first factor to be even at any specified starting index.
+
+\begin{theorem}\label{mod}
+If $8\mid n$, then $16\mid c_n(c_n+d)$. This holds even if $c_1=0$.
+\end{theorem}
+\begin{proof}
+Put $i=n-3\equiv5\pmod8$ and choose $a=x_i$ even. Write $b=x_{i+1}$, $u=x_{i+2}$ and $D=\delta\bmod16$. Since $i$ is odd and $i+y_i$ is even, we have $4\mid b$. In the next step $b^2$ vanishes modulo $16$. Substituting for $ib$ gives
+\begin{equation}\label{tab}
+ i(i+1)u\equiv a(i+a+D)(i+1+D)\pmod {16}.
+\end{equation}
+As $i(i+1)/2$ is odd, this determines $u$ modulo $8$. Reducing \eqref{tab} gives the table below. Each row implies $u(i+2+u+D)\equiv0\pmod{16}$.
+\begin{center}
+\begin{tabular}{ccc}
+\hline
+Condition on $a$ & Condition on $D$ & Residue of $u$\\
+\hline
+$2\mid a$ & $D\equiv1\pmod4$ & $u\equiv0\pmod4$\\
+$4\mid a$ & $D\equiv3\pmod4$ & $u\equiv0\pmod8$\\
+$a\equiv2\pmod4$ & $D\equiv3\pmod4$ & $u\equiv1-D\pmod8$\\
+\hline
+\end{tabular}
+\end{center}
+The Lean lemma \texttt{residue16} checks the implication from the congruence to product divisibility directly. The last denominator $i+2$ is odd, so \eqref{sym} yields $16\mid x_n$.
+\end{proof}
+
+\newpage
+\subhead{A lower bound from binary carries}
+Let $\nu$ denote the $2$-adic order of a positive integer. We now require only $x_i>0$, $y_i\ge0$ and \eqref{sym} on the block in question, allowing any fixed odd integer $\delta$. Call $[s+1,s+2^q]$ aligned if $s\ge0$ and $2^q\mid s$.
+\begin{theorem}\label{high}
+On an aligned block, if $h\ge1$ and $h\ge q-1$, then
+\begin{equation}\label{gain}
+ \nu(x_{s+1})\ge h\quad\Longrightarrow\quad \nu(x_{s+2^q})\ge h+q .
+\end{equation}
+\end{theorem}
+\begin{proof}
+The case $q=0$ is immediate. For $q=1$ the first index and the second factor there are both odd, so \eqref{sym} gains at least one bit. Let $q=k+1$ with $k\ge1$. Put $M=2^{k+1}$ and take $D$ to be the least nonnegative residue of $\delta$ modulo $M$. For $1\le j\le M$ write
+\begin{equation}\label{carries}
+ X_j=x_{s+j},\quad V_j=s+j+y_{s+j},\quad
+ C_j=\sum_{\ell=1}^{k}\mathbf 1\!\left\{(j-1+D)\bmod2^\ell < D\bmod2^\ell\right\}.
+\end{equation}
+Here $C_j$ counts carries into positions $1$ through $k$ in $(j-1)+D$, numbering the units bit zero. With $v(a)=\min(k,\nu(a))$ we have
+\begin{equation}\label{balance}
+ C_1=0,\qquad C_M=k,\qquad C_{j+1}-C_j=v(j+D)-v(j)\quad(j<M).
+\end{equation}
+Indeed, summand $\ell$ turns on at $2^\ell\mid j+D$ and turns off at $2^\ell\mid j$. These events are disjoint since $D$ is odd. Also, if $2^k\mid j+D$ then $C_j=0$, since $j-1+D$ has maximal residue for every modulus in the sum.
+
+We have $V_j\equiv j+D+X_j\pmod M$. As long as $\nu(X_j)\ge h\ge k$ this gives $v(V_j)=v(j+D)$. For $j<M$ we have $\nu(s+j)=v(j)$. Combining \eqref{sym} and \eqref{balance} gives
+\begin{equation}\label{surplus}
+ \nu(X_{j+1})-h-C_{j+1}
+ =\nu(X_j)-h-C_j+\nu(V_j)-v(V_j).
+\end{equation}
+Induction from $j=1$ keeps this surplus nonnegative and nondecreasing. If $\nu(X_M)<h+k+1$, the surplus must vanish throughout and $\nu(V_j)=v(V_j)$ at every step.
+
+Choose $1\le r<2^k$ with $r+D\equiv0\pmod{2^k}$. At $r$ and $r+2^k$ we have $C_j=0$, so both $X_j$ have order $h$. They agree modulo $M$. Both $V_j$ have order $k$, so they too agree modulo $M$. But subtraction gives $V_{r+2^k}-V_r\equiv2^k\pmod M$, a contradiction.
+\end{proof}
+
+\newpage
+\subhead{Two open conditions at low initial orders}
+Write the endpoint of an aligned block $[s+1,s+2^k]$ as $m2^k$. Call the block tight at $h$ if the initial and final orders are exactly $h$ and $h+k$. Define
+\begin{equation}\label{bits}
+ E(k,h,\delta)\quad\Longleftrightarrow\quad
+ k=h+3\quad\text{and}\quad\delta\bmod 2^{h+2}\ \ge\ 7\cdot2^{h-1}.
+\end{equation}
+Use the least nonnegative residue. For arbitrary local sequences as in \eqref{sym}, consider the following hypotheses.
+\begin{itemize}
+\item \textbf{H1.} If $k\ge3$, $1\le h<k$, $m$ is even and the block is tight at $h$, then $E(k,h,\delta)$ holds.
+\item \textbf{H2.} If $h\ge1$, $m$ is odd and $E(k,h,\delta)$ holds, the block cannot be tight at $h$.
+\end{itemize}
+\begin{theorem}\label{reduction}
+Under H1 and H2, \eqref{gain} holds for every $h\ge1$. Consequently, in \eqref{law}, if $c_1>0$ and $2^e\mid n$, then $2^e\mid c_n(c_n+d)$.
+\end{theorem}
+\begin{proof}
+Induct on $q$ for all $h$ at once. By Theorem~\ref{high} only $q=k+1$ with $1\le h<k$ remains. Bisect the block. The last index $t=s+2^k$ of the first half has order $k$. Induction gives $\nu(x_t)\ge h+k$, so by \eqref{sym}
+\begin{equation}\label{middle}
+ \nu(x_{t+1})=\nu(x_t)-k+\nu(t+y_t)\ge h .
+\end{equation}
+Apply induction again on the right. If the final order is below $h+k+1$, both halves must be tight at $h$. Indeed, an extra bit at either start permits induction with $h+1$, and an extra bit at the end of the first half survives by \eqref{middle}.
+
+If $k=2$, then $h=1$. The right half ends at a multiple of eight, so the local calculation in Theorem~\ref{mod} gives final order at least four, ruling out tightness. If $k\ge3$, the right half has even $m$, so H1 gives \eqref{bits}. The left half has odd $m$, so H2 rules out tightness.
+
+Finally $e=0$ is immediate. For $e=q+1$ take the last $2^q$ indices ending at $n$ and choose the factor even at the start. Both factors stay positive since $c_1>0$. Apply \eqref{gain} with $h=1$.
+\end{proof}
+
+\subhead{Independent computation}
+The accompanying C++ code checked all $256$ residue quadruples satisfying \eqref{tab} and sampled $262\,304$ dyadic blocks up to length $2^{19}$. Of these, $1\,033$ were tight with $h<k$ and even $m$. No exception appeared. The samples do not establish H1 or H2.
+
+\sources{See \href{https://mathoverflow.net/questions/282159}{Ilya Bogdanov, MathOverflow 282159}. The \href{https://lefttosolve.com/p/mo-282159.R1.H2.R1.H2}{registered step} comes from @parton69's reduction. The block analysis builds on numerical observations by @sashaMSU.}
+\end{document}

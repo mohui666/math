@@ -1,0 +1,104 @@
+\documentclass[11pt]{article}
+\newif\ifChinese\Chinesetrue
+\usepackage{mathpaper}
+\begin{document}
+\paperTitle{博格丹诺夫递推中的二进制进位}{MO 282159 · R1.H2.R1.H2.R1}{条件归约}
+\paperAbstract{对奇数偏移量，证明下标被 $8$ 整除时的模 $16$ 定律。对于长度为 $2^q$ 的对齐区间，若起点的 $2$ 进赋值至少为 $q-1$ 且为正，则终点的赋值至少增加 $q$。对较低的起点，给出两条尚待证明的条件，并证明它们足以推出登记子题。}
+
+\subhead{递推与两个因子}
+设 $d$ 为正奇数，非负整数列 $c_1,\ldots,c_n$ 满足
+\begin{equation}\label{law}
+ i c_{i+1}=c_i(c_i+i+d)\qquad(1\le i<n).
+\end{equation}
+登记子题在 $c_1>0$ 及若干前缀限制下，要求由 $2^e\mid n$ 推出 $2^e\mid c_n(c_n+d)$。下文不需要那些额外的前缀限制。将 $c_i$ 与 $c_i+d$ 按固定顺序记为 $x_i,y_i$，则
+\begin{equation}\label{sym}
+ y_i-x_i=\delta\in\{d,-d\},\qquad i x_{i+1}=x_i(i+y_i).
+\end{equation}
+第二种顺序可在式~\eqref{law} 两边加 $id$ 得到。因此在任意起点都能选择偶数作为第一个因子。
+
+\begin{theorem}\label{mod}
+若 $8\mid n$，则 $16\mid c_n(c_n+d)$。这一结论允许 $c_1=0$。
+\end{theorem}
+\begin{proof}
+置 $i=n-3\equiv5\pmod8$，选择偶数 $a=x_i$。记 $b=x_{i+1}$、$u=x_{i+2}$ 及 $D=\delta\bmod16$。因 $i$ 为奇数且 $i+y_i$ 为偶数，$4\mid b$。接下来的等式中 $b^2$ 被 $16$ 整除，代入 $ib$ 得
+\begin{equation}\label{tab}
+ i(i+1)u\equiv a(i+a+D)(i+1+D)\pmod {16}.
+\end{equation}
+只需计算 $u\bmod8$，因为 $i(i+1)/2$ 为奇数。由式~\eqref{tab} 得到下表，各行均有 $u(i+2+u+D)\equiv0\pmod{16}$。
+\begin{center}
+\begin{tabular}{ccc}
+\hline
+$a$ 的条件 & $D$ 的条件 & $u$ 的余数\\
+\hline
+$2\mid a$ & $D\equiv1\pmod4$ & $u\equiv0\pmod4$\\
+$4\mid a$ & $D\equiv3\pmod4$ & $u\equiv0\pmod8$\\
+$a\equiv2\pmod4$ & $D\equiv3\pmod4$ & $u\equiv1-D\pmod8$\\
+\hline
+\end{tabular}
+\end{center}
+Lean 引理 \texttt{residue16} 直接核验了同余式到乘积整除的推论。最后一步的分母 $i+2$ 为奇数，由式~\eqref{sym} 得 $16\mid x_n$。
+\end{proof}
+
+\newpage
+\subhead{进位给出的赋值下界}
+令 $\nu$ 表示正整数的 $2$ 进赋值。现在只要求 $x_i>0$、$y_i\ge0$，且式~\eqref{sym} 在所讨论的区间中成立，$\delta$ 可以是任意固定奇整数。称 $[s+1,s+2^q]$ 对齐，是指 $s\ge0$ 且 $2^q\mid s$。
+\begin{theorem}\label{high}
+在对齐区间上，若 $h\ge1$ 且 $h\ge q-1$，则
+\begin{equation}\label{gain}
+ \nu(x_{s+1})\ge h\quad\Longrightarrow\quad \nu(x_{s+2^q})\ge h+q .
+\end{equation}
+\end{theorem}
+\begin{proof}
+$q=0$ 直接成立。$q=1$ 时首个下标与第二个因子均为奇数，式~\eqref{sym} 至少增加一次赋值。现设 $q=k+1$、$k\ge1$。取 $M=2^{k+1}$，令 $D$ 为 $\delta$ 模 $M$ 的非负余数。对 $1\le j\le M$，记
+\begin{equation}\label{carries}
+ X_j=x_{s+j},\quad V_j=s+j+y_{s+j},\quad
+ C_j=\sum_{\ell=1}^{k}\mathbf 1\!\left\{(j-1+D)\bmod2^\ell < D\bmod2^\ell\right\}.
+\end{equation}
+$C_j$ 统计 $(j-1)+D$ 进入第 $1$ 至第 $k$ 位的进位，最低位编号为 $0$。设 $v(a)=\min(k,\nu(a))$，则
+\begin{equation}\label{balance}
+ C_1=0,\qquad C_M=k,\qquad C_{j+1}-C_j=v(j+D)-v(j)\quad(j<M).
+\end{equation}
+确实，第 $\ell$ 项在 $2^\ell\mid j+D$ 时由 $0$ 变 $1$，在 $2^\ell\mid j$ 时由 $1$ 变 $0$。由于 $D$ 为奇数，两种情况不会重合。还有一个关键事实，$2^k\mid j+D$ 时 $C_j=0$，因为各模数下 $j-1+D$ 的余数均最大。
+
+由 $V_j\equiv j+D+X_j\pmod M$，只要 $\nu(X_j)\ge h\ge k$，便有 $v(V_j)=v(j+D)$。在 $j<M$ 时，$\nu(s+j)=v(j)$。把式~\eqref{sym} 与式~\eqref{balance} 相减，得到
+\begin{equation}\label{surplus}
+ \nu(X_{j+1})-h-C_{j+1}
+ =\nu(X_j)-h-C_j+\nu(V_j)-v(V_j).
+\end{equation}
+从 $j=1$ 归纳，左端始终非负且不减。若 $\nu(X_M)<h+k+1$，则全程差额为零，每步均有 $\nu(V_j)=v(V_j)$。
+
+取 $1\le r<2^k$ 使 $r+D\equiv0\pmod{2^k}$。在 $r$ 与 $r+2^k$ 两处，$C_j=0$，故 $X_j$ 的赋值均为 $h$。两者模 $M$ 相同，而两个 $V_j$ 的赋值均为 $k$，其余数也相同。可是相减又给出 $V_{r+2^k}-V_r\equiv2^k\pmod M$，矛盾。
+\end{proof}
+
+\newpage
+\subhead{低起点时的两个待证条件}
+对齐区间 $[s+1,s+2^k]$ 的终点写成 $m2^k$。若起点与终点的赋值分别恰为 $h$ 与 $h+k$，称该区间取等。以下用一个条件同时指定长度和偏移量的三个位。
+\begin{equation}\label{bits}
+ E(k,h,\delta)\quad\Longleftrightarrow\quad
+ k=h+3\quad\text{且}\quad\delta\bmod 2^{h+2}\ \ge\ 7\cdot2^{h-1}.
+\end{equation}
+余数取非负值。对任意满足式~\eqref{sym} 的局部序列，提出以下两个假设。
+\begin{itemize}
+\item \textbf{H1.} 若 $k\ge3$、$1\le h<k$、$m$ 为偶数且区间取等，则 $E(k,h,\delta)$ 成立。
+\item \textbf{H2.} 若 $h\ge1$、$m$ 为奇数且 $E(k,h,\delta)$ 成立，则区间不能取等。
+\end{itemize}
+\begin{theorem}\label{reduction}
+在 H1 与 H2 下，式~\eqref{gain} 对所有 $h\ge1$ 成立。因而在式~\eqref{law} 中，若 $c_1>0$ 且 $2^e\mid n$，则 $2^e\mid c_n(c_n+d)$。
+\end{theorem}
+\begin{proof}
+对 $q$ 归纳，同时考虑所有 $h$。由定理~\ref{high}，只需处理 $q=k+1$ 且 $1\le h<k$ 的情形。把区间平分，左半终点 $t=s+2^k$ 的赋值为 $k$。归纳假设给出 $\nu(x_t)\ge h+k$，式~\eqref{sym} 给出
+\begin{equation}\label{middle}
+ \nu(x_{t+1})=\nu(x_t)-k+\nu(t+y_t)\ge h .
+\end{equation}
+再对右半使用归纳假设。若整个区间的终点赋值小于 $h+k+1$，则两半必定都取等。事实上，任一起点多一位时，可用参数 $h+1$ 归纳，而左半终点多出的一位也会由式~\eqref{middle} 保留。
+
+若 $k=2$，则 $h=1$。右半终点是 $8$ 的倍数，定理~\ref{mod} 的局部计算保证终点赋值至少为 $4$，与取等矛盾。若 $k\ge3$，右半的 $m$ 为偶数，H1 推出式~\eqref{bits}。左半的 $m$ 为奇数，H2 排除取等。
+
+最后，$e=0$ 时显然。若 $e=q+1$，取以 $n$ 结尾的最后 $2^q$ 项，选择起点为偶数的因子。由 $c_1>0$ 知两因子全程为正。用 $h=1$ 代入式~\eqref{gain} 即得结论。
+\end{proof}
+
+\subhead{独立计算}
+附带的 C++ 程序核对了满足式~\eqref{tab} 的全部 $256$ 组模 $16$ 余数，并抽查了 $262\,304$ 个 $2$ 进区间，长度最大为 $2^{19}$。在 $h<k$ 且 $m$ 为偶数时观察到 $1\,033$ 次取等。样本中未见反例。抽样没有证明 H1 或 H2。
+
+\sources{原题见 \href{https://mathoverflow.net/questions/282159}{Ilya Bogdanov，MathOverflow 282159}。\href{https://lefttosolve.com/p/mo-282159.R1.H2.R1.H2}{登记子题} 来自 @parton69 的归约。分块计算参考了 @sashaMSU 的观察。}
+\end{document}

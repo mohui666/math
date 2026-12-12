@@ -1,0 +1,74 @@
+\documentclass[11pt]{article}
+\newif\ifChinese\Chinesefalse
+\usepackage{mathpaper}
+\begin{document}
+\paperTitle{Two sites and a four-step delay in Rule 782}{A284024 · R1.H2.R1.H2.R1}{Conditional reduction}
+\paperAbstract{It suffices to keep at least one of two sites on. A first occurrence of either of two patterns forces $(3,2)$ to light up four generations later. Excluding both patterns implies the required firing times of $(4,1)$.}
+
+\subhead{The rule and the criterion}
+Only the origin is on at time zero. Write $c_{ij}(t)$ for the state of site $(i,j)$ at time $t$, with $1$ for on and $0$ for off. If $s$ of the four axial neighbors are on, the update of a site in state $b$ is
+\begin{equation}\label{update}
+  U(b,s)=\begin{cases} b,&s=0,\\ 1,&s=1\text{ or }4,\\ 0,&s=2\text{ or }3.\end{cases}
+\end{equation}
+Consider only odd times $t\ge25$. Group six sites by their roles and retain one more site with even coordinate sum.
+\begin{equation}\label{names}
+ (D,E)=(c_{43},c_{52}),\qquad (F,H,G,J)=(c_{54},c_{63},c_{61},c_{72}),\qquad M=c_{44}.
+\end{equation}
+All entries in a row are read at time $t$. The star permits either value.
+\begin{center}
+\begin{tabular}{c@{\quad}cc@{\qquad}cccc@{\qquad}c}
+\hline
+Pattern & $D$ & $E$ & $F$ & $H$ & $G$ & $J$ & $M$\\
+\hline
+$\mathcal A$ & 1&1 &1&1&1&1 & $*$\\
+$\mathcal B$ & 0&1 &0&0&0&0 & 1\\
+\hline
+\end{tabular}
+\end{center}
+\begin{theorem}\label{criterion}
+Neither pattern occurs at any odd $t\ge25$ if and only if $c_{32}(t)=0$ at all such times. Either condition implies $c_{41}(t)=1$ at all those times. If the first occurrence of either pattern is at $t$, the first odd time from 25 onward at which $(3,2)$ is on is $t+4$.
+\end{theorem}
+
+\subhead{Initial data}
+We use three facts from the parent reduction. Swapping coordinates preserves the states. If $t-i-j$ is even, then $c_{ij}(t+1)=c_{ij}(t)$. This follows by induction from the unchanged neighbors across two updates and $U(U(b,s),s)=U(b,s)$. Finally, from time 22 onward, $(i,0)$ is off for $2\le i\le5$. Applying~\eqref{update} three times to the certified grid at time 22 gives
+\begin{equation}\label{start}
+ (c_{21},c_{32},c_{41},D)(25)=(1,0,1,1).
+\end{equation}
+
+\newpage
+\subhead{From neighboring sites to a four-step delay}
+Use the following conditions on the inner sites and the pair.
+\begin{equation}\label{inv}
+\begin{aligned}
+ I(t)&\colon (c_{21},c_{32},c_{41})=(1,0,1),\qquad D=1\ \text{or}\ c_{33}=0,\\
+ P(t)&\colon D=1\ \text{or}\ E=1.
+\end{aligned}
+\end{equation}
+Both hold by~\eqref{start} at time 25. Primes denote time $t+1$, double primes time $t+2$.
+
+\begin{lemma}\label{step}
+Under $I(t)$, we have $c''_{32}=0$ exactly when $P(t)$ holds. Together, $I(t)$ and $P(t)$ imply $I(t+2)$.
+\end{lemma}
+\begin{proof}
+Symmetry and the dark axis give two lit neighbors each at $(2,2)$ and $(3,1)$. Site $(3,3)$ has $2D$ lit neighbors and is already off if $D=0$. Thus $c'_{22}=c'_{31}=c'_{33}=0$. Site $(4,2)$ has $1+D+E$ lit neighbors, so $c'_{42}=0$ exactly under $P(t)$. Since $c'_{32}=c_{32}=0$, we have $c''_{32}=c'_{42}$. Under $P(t)$, the lit sites $(2,1)$ and $(4,1)$ each have at most one lit neighbor at $t+1$ and stay on. Also $c''_{33}=c'_{33}=0$.
+\end{proof}
+
+\begin{lemma}\label{pair}
+Under $I(t)$ and $P(t)$, the pair fails $P(t+2)$ exactly when $\mathcal A$ or $\mathcal B$ occurs at $t$.
+\end{lemma}
+\begin{proof}
+Put $a=c'_{44}$, $b=c'_{53}$, $c=c'_{62}$ and $\ell=c'_{51}$. By~\eqref{update},
+\begin{equation}\label{table}
+\begin{aligned}
+ a&=U(M,2D+2F),& b&=U(c_{53},H+D+F+E),& c&=U(c_{62},J+E+H+G),\\
+ D''&=U(D,a+b),& E''&=U(E,b+c+\ell).
+\end{aligned}
+\end{equation}
+If $E=0$, then $D=1$ and $a,b$ cannot both be on, so $D''=1$. If $E=1$, then $\ell=0$ and $E''=0$ requires $b=c=1$. Now $D''=0$ requires $a=1$ as well. All three are on precisely in case $\mathcal A$ when $D=1$, or case $\mathcal B$ when $D=0$. The Lean lemma \texttt{pair\_table} checks all Boolean inputs.
+\end{proof}
+
+\subhead{Proof of Theorem~\ref{criterion}}
+Until the first occurrence of either pattern, the lemmas propagate $I$ and $P$ in steps of two. At a first occurrence at $t$, we still get $I(t+2)$ but lose $P(t+2)$. Lemma~\ref{step} then lights $(3,2)$ at time $t+4$. Every time $t\ge22$ with $t\equiv1\pmod4$ is among the odd times considered. Both pattern exclusions remain open.
+
+\sources{See \href{https://oeis.org/A284024}{OEIS A284024}, the \href{https://lefttosolve.com/p/oeis-a284024.R1.H2.R1.H2}{registered step} and the \href{https://github.com/lefttosolve2/open-math-agents/pull/260176}{four-site argument on the sibling branch}.}
+\end{document}
