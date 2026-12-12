@@ -1,0 +1,131 @@
+\documentclass[11pt]{article}
+\newif\ifChinese\Chinesetrue
+\usepackage{mathpaper}
+\begin{document}
+\paperTitle{指定最小元的立方体与混合差分}{MO 293622}{组合数学 · 二染色}
+\paperAbstract{原帖的两个四区块问题有不同答案。我们给出一个多项式构造和一个七位的归结证明。对无限问题，我们给出等价的有限矩阵判据，并证明即使允许各坐标的次数上界任意增长，预先给出的任何一列有限上界都不足以构造所有长度的见证。}
+\subhead{问题与记号}
+取非空有限整数集 $A_0<\cdots<A_{m-1}$，即前一块的每个元素都小于后一块的每个元素。记 $U=\bigcup_i A_i$。在第 $k$ 块，任选 $U$ 中两两不交的 $b$ 和 $B_i$，其中 $i\in A_k$ 且 $\min B_i=i$。于是 $B_i\cap A_k=\{i\}$。这给出立方体
+\begin{equation}\label{eq:cube}
+X_t=b\cup\bigcup_{i\in t}B_i,\qquad t\subseteq A_k .
+\end{equation}
+若对每种指定大小的区块都存在二染色 $f$，使每个这样的立方体上 $f$ 都非常数，就记 $\mathrm{Prop}(|A_0|,\ldots,|A_{m-1}|)$ 成立。原题问是否存在一个正整数序列，使每个有限前缀都满足此性质。不同前缀允许采用不同染色。
+\begin{theorem}
+若 $a\ge3,\ b'\ge2,\ c\ge2,\ d\ge1$，则 $\mathrm{Prop}(a,b',c,d)$ 成立。特别地，$\mathrm{Prop}(3,3,3,3)$ 成立。
+\end{theorem}
+\begin{proof}
+在 $\mathbb F_2$ 中写 $m_E(x)=[E\subseteq x]$。对于非空 $S\subseteq A_k$，有
+\begin{equation}\label{eq:row}
+\sum_{t\subseteq S}m_E(X_t)
+=[E\subseteq X_S]\prod_{i\in S}[E\cap B_i\ne\varnothing].
+\end{equation}
+若漏掉某方向，切换该方向就能两两抵消。否则只有 $t=S$ 可能贡献。选 $E\subseteq A_1$ 为一对元素，取不同的 $g,j\in A_2$ 及 $z\in A_3$，令
+\[ f=m_{A_0}+m_E+m_{\{g\}}+m_{\{j\}}+m_{\{z\}}. \]
+第 $0$ 层取 $S=A_0$，第 $1$ 层取 $S=E$。更早的项接触不到方向，更小的项无法接触全部方向，故两次求和均为 $1$。第 $2$ 层从 $g,j$ 中选一个方向不含 $z$ 的点作为单点面。第 $3$ 层取 $S=\{z\}$。两个单点面的和仍为 $1$。每个非空方向集对应偶数个顶点，故以上各面均非常值。
+\end{proof}
+\newpage
+\subhead{七个位置上的刚性}
+把 $\{0,\ldots,6\}$ 的子集编码为整数 $w=\sum_{i\in X}2^i$，第七位的权为 $64$。对二染色 $p$，只在前三个位置对 $(0,1),(2,3),(4,5)$ 上要求式 \eqref{eq:cube} 的正方形非常值，允许把位置 $6$ 分给任一方向、基集，或留空。
+\begin{lemma}\label{lem:flip}
+若 $p(63)=1$ 且 $p(127)=0$，那么 $p(0)=p(64)=1$。
+\end{lemma}
+\begin{proof}
+为每个输入 $w$ 设布尔变量 $P_w$。固定第 $k$ 对，先给前 $2k$ 位任取基集，再将指定两位分别分给两个方向。剩余 $5-2k$ 位各有四种去向。对每个正方形 $C$ 加入两个子句
+\[ \bigvee_{w\in C}P_w,\qquad \bigvee_{w\in C}\neg P_w . \]
+共 $2\sum_{k=0}^2 2^{2k}4^{5-2k}=2688$ 条。再加入 $P_{63}$、$\neg P_{127}$ 和 $\neg P_0\vee\neg P_{64}$。下表记录了证明检查所涉及的子句数。
+\begin{center}\small
+\begin{tabular}{rrrr}
+\toprule
+输入子句 & 实际引用 & 导出行 & 归结次数\\\midrule
+2691 & 939 & 579 & 5121\\\bottomrule
+\end{tabular}
+\end{center}
+证书在 \texttt{Starter.endpoint} 中逐行给出。每行反复把 $(L\vee P_i)$ 和 $(R\vee\neg P_i)$ 合成 $L\vee R$，再允许添加文字。Lean 用自然数位集验证初始正方形及每一步，最后得到空子句。另有独立程序用带正负号的整数集合重放完全相同的推导。
+\end{proof}
+\begin{theorem}
+对任意 $n\ge1$，$\mathrm{Prop}(2,2,2,n)$ 不成立。
+\end{theorem}
+\begin{proof}
+交换颜色后，引理仍说明若 $p(63)\ne p(127)$ 则 $p(0)=p(63)$。将七位全部取反仍保持正方形族，因为可以把两个方向的开、关互换，剩余位置上的常量取反。对取反后的输入套用引理可知，若 $p(0)\ne p(64)$，则 $p(63)=p(64)\ne p(0)$。
+现在取连续整数区块。固定前六位全零，末块各元素单独作为方向，必有某个末块子集能改变颜色。把这个子集同步开关作为第七位，得到 $p(63)\ne p(0)$。固定前六位全一，同样找到一个可能不同的末块子集，得到 $p(0)=p(63)$。两个限制在末位关闭时一致，矛盾。
+\end{proof}
+\newpage
+\subhead{从染色到有限矩阵}
+对长度为 $m$ 的正整数列 $a$，用位置 $(k,j)$ 表示第 $k$ 块的第 $j$ 个元素，$0\le j<a_k$。把这些位置的集合记为 $V$。对第 $k$ 层的立方体，只要求方向 $B_j$ 包含 $(k,j)$ 且不使用更早的块。两两不交保证它不包含同块的其他元素。按块任取双射，即可在这种表示和任意有序整数区块之间传递染色。
+每个立方体任选一个非空方向集 $S$，保留其经过 $b$ 的面。构造一行 $r$，以所有 $E\subseteq V$ 为列，第 $E$ 项等于式 \eqref{eq:row} 右端。同一行只需保留一份。
+\begin{theorem}\label{th:matrix}
+无限问题有肯定答案，当且仅当存在一列上界 $C_i$，使每个长度 $m\ge1$ 都可选出 $1\le a_i\le C_i$ 及上述各面，令所得行集 $R$ 满足
+\begin{equation}\label{eq:dep}
+L\subseteq R,\quad \sum_{r\in L} r=0
+\quad\Longrightarrow\quad |L|\equiv0\pmod 2 .
+\end{equation}
+\end{theorem}
+\begin{proof}
+先固定形状。任意二染色都有唯一的表达式 $f(x)=\sum_{E\subseteq x}c_E$。因为对 $|x|$ 递增求解时，下一个未知量只有 $c_x$。同理，在立方体上，若每个非空方向集给出的面和都为零，则该表和常数表 $f(b)$ 的所有子集和一致，必为常数。因此可从每个非常值立方体选出和为 $1$ 的面。由 \eqref{eq:row} 得 $r\cdot c=1$，对 $L$ 求和即得 \eqref{eq:dep}。
+反之，若方程组 $r\cdot c=1$ 无解，则全一向量不在矩阵的列空间。存在线性泛函在列空间上恒为零，在全一向量上为 $1$。其非零坐标给出奇数个和为零的行，与 \eqref{eq:dep} 矛盾。这也说明行数大于列数时该判据仍然适用。有解时取上式的 $f$，每个指定面和为 $1$。
+最后，每个位置只有有限种长度可选。先保留第一块大小相同的无限多个长度，再固定第二块，依次类推。这样得到一个无限序列，它的每个前缀都出现在某个更长的可行形状中。限制到该前缀即可。反向只需把原序列本身作为上界。
+\end{proof}
+定理 \ref{th:matrix} 留下的问题是能否在同一列上界内选出这些面。下一节给出对列的限制。
+\newpage
+\subhead{在任意远处重复一张表}
+设 $G$ 为有限阿贝尔群，$f$ 是 $\mathbb N$ 的有限子集到 $G$ 的函数。记 $[n]=\{0,\ldots,n-1\}$，对有限指标集 $I$ 和一族两两不交的方向 $B_i$，记 $B(t)=\bigcup_{i\in t}B_i$。这里允许方向为空。若所有方向都在 $[n]$ 之外，且对每个 $p\subseteq[n]$ 和 $t\subseteq I$ 有
+\begin{equation}\label{eq:acts}
+ f(p\cup B(t))=f(p)+g(t)-g(\varnothing).
+\end{equation}
+就称表 $g$ 在位置 $n$ 可实现。若对每个 $n$ 都有这样的方向族，就称表 $g$ 可重复。
+\begin{lemma}\label{lem:uniform}
+对每个 $f$ 存在同一个 $N$，使得对任意有限 $I$，在位置 $N$ 可实现的每张表都可重复。
+\end{lemma}
+\begin{proof}
+先固定 $|I|$。随 $n$ 增大，可实现的表集递减，而表的总数有限，故最终稳定。重新标号不影响这一结论。可重复表在逐点加法下成群。先实现第一张表，再越过它用到的全部位置实现第二张表，将同名方向合并，用两次 \eqref{eq:acts} 即得和。常数表用空方向实现。由于群有限，反复相加能得到负表。
+固定 $c\in G$，考虑单项式 $u_S(t)=c[S\subseteq t]$。若存在不可重复的此类表，取一个这样的支集，大小记为 $k$，必有 $k>0$。令 $N_c$ 足以使维数不超过 $k$ 的表全部稳定。维数较大的环境中，只涉及至多 $k$ 个变量的单项式同样适用，先删去无关方向，重复后用空方向补回即可。
+在 $N_c$ 处若还能实现支集更大的同系数单项式，就把它的支集满射到上述 $k$ 个位置，合并每个原像中的方向，即实现那个不可重复的表，矛盾。若没有例外，取 $N_c=0$。对有限个系数取 $N=\max_c N_c$。
+现在对 $N$ 处的任意 $g$，依子集大小从小到大构造可重复表 $r$，初值为零。处理 $S$ 时，在原方向之后接上 $-r$，再把 $S$ 以外的方向置空。所得表为
+\[ (g-r)(t\cap S)=(g(S)-r(S))[S\subseteq t]. \]
+等式用到全部真子集都已匹配。右边可重复，故加到 $r$ 上既修正了 $S$，又不改变已匹配的项。遍历完毕便得到 $g$。
+\end{proof}
+\newpage
+\subhead{沿混合差分下降}
+对有限集 $p$ 定义差分
+
+\begin{equation}\label{eq:delta}
+\Delta_p f(x)=f(p\cup x)-f(x\mathbin{\backslash} p).
+\end{equation}
+单点差分缩写为 $\partial_i=\Delta_{\{i\}}$。若一个非常值函数可以沿差分无限次变成新的非常值函数，就称它有无限差分链。
+\begin{theorem}\label{th:branch}
+设有限区块 $A_k\subseteq\mathbb N$ 可任意远地出现，即对每个 $L$，存在 $A_k$ 的所有点均不小于 $L$。若 $f$ 没有由单点差分构成的无限链，则对任意 $L$，都有这样的区块及以它为最小元的两两不交方向 $B_i$，使得
+\begin{equation}\label{eq:empty}
+f(B(t))=f(\varnothing)\qquad(t\subseteq A_k).
+\end{equation}
+\end{theorem}
+\begin{proof}
+先假设连任意有限集差分的无限链也不存在。从每个非常值函数向所有差分连边，常数没有出边。对可达部分按良基关系赋序数秩，使每条边都严格降秩。我们同时处理有限族 $f_i$，按其中最大的秩归纳。全为常数时取单点方向即可。
+将该族合成取值于有限直积的 $F$，用引理 \ref{lem:uniform} 取 $N$。对所有非常值分量和 $p\subseteq[N]$ 组成的有限差分族应用归纳，取位于 $\max(L,N)$ 以后的区块及方向。常值分量的差分自然为零。由 \eqref{eq:delta} 和前后两段不交，得到
+\[ F(p\cup B(t))-F(B(t))=F(p)-F(\varnothing). \]
+因此 $g(t)=F(B(t))$ 满足 \eqref{eq:acts}。越过这些方向，重复实现 $-g$，合并同名方向。最小元不变，颜色增量全部抵消，得到 \eqref{eq:empty}。
+最后说明单点条件足够。没有任意有限集差分无限链的函数类，对加法及固定输入位封闭。前者由加法分配及对第一项的秩归纳得到。后者因固定 $a$ 为开、$b$ 为关后，差分可移到固定操作之前，只需把 $p$ 换成 $p\mathbin{\backslash}(a\cup b)$。对单点差分的秩归纳，再对 $|p|$ 归纳，利用 $i\notin p$ 时的恒等式
+\[ \Delta_{p\cup\{i\}}f(x)=\partial_i f(p\cup x)+\Delta_p f(x\mathbin{\backslash}\{i\}). \]
+两项都在此类中，所以 $f$ 也在其中。
+\end{proof}
+\newpage
+\subhead{逐坐标的有限障碍}
+把给定的无限正整数序列排成从 $0$ 开始的连续区块。对群值函数，次数至多 $0$ 表示常数，次数至多 $d+1$ 表示每个 $\Delta_p f$ 次数至多 $d$。
+\begin{corollary}\label{cor:budget}
+任给一列自然数 $d_i$，存在 $M$，使得只要 $\partial_i f$ 对所有 $i<M$ 的次数至多为 $d_i$，就能在 $[M]$ 中找到满足 \eqref{eq:empty} 的方向，且对应的区块编号小于 $M$。
+\end{corollary}
+\begin{proof}
+否则每个 $M$ 都有反例。定义在有限前缀上的染色可在计算前先将输入与此前缀相交，从而延拓到所有有限集。沿趋向无穷的超滤子逐点取极限，因 $G$ 有限，每一点都在超滤子意义下最终固定。对每个 $i$，次数限制在极限下保持，因为违反限制只需指出有限个差分及函数值。
+极限中，首次对 $i$ 求差分后就有有限次数上界 $d_i$，不可能再无限次保持非常值。由定理 \ref{th:branch} 存在一个单色立方体。其支集及顶点有限，故有任意大的 $M$ 同时保留这个立方体及其全部颜色，矛盾。
+\end{proof}
+对单项式 $m_E$，若 $E$ 与 $p$ 不交则 $\Delta_p m_E=0$，否则 $\Delta_p m_E=m_{E\mathbin{\backslash} p}$。因此推论排除所有满足下列条件的二元多项式见证，允许混合项横跨任意多个区块。
+\begin{equation}
+c_E\ne0,\quad i\in E\quad\Longrightarrow\quad |E|\le d_i+1 .
+\end{equation}
+每个长度至少为 $M$ 的区块前缀覆盖 $[M]$。所以在定理 \ref{th:matrix} 中，若仅保留满足这些界的列，足够长的前缀必有奇数行相加为零。这里允许不同长度采用不同的系数。
+\subhead{仍然开放的部分}
+若原题有肯定答案，同样取逐点极限便得到一个无限见证。由定理 \ref{th:branch}，存在互异的 $i_1,i_2,\ldots$，使每个 $\partial_{i_t}\cdots\partial_{i_1} f$ 都非常数。坐标不能重复，因为差分消除该位的影响，后续差分不会恢复它。此必要条件尚未排除所有染色。
+\sources{\href{https://mathoverflow.net/questions/293622}{MathOverflow 293622} \enspace\textperiodcentered\enspace
+\href{https://arxiv.org/abs/2012.13588}{L. Liu, arXiv:2012.13588} \enspace\textperiodcentered\enspace
+\href{https://lefttosolve.com/p/mo-293622}{Left to Solve} \enspace\textperiodcentered\enspace
+\href{https://github.com/mohui666/math/blob/main/lean/Proofs/BlockDifferences.lean}{Lean 4}}
+\end{document}

@@ -1,0 +1,130 @@
+\documentclass[11pt]{article}
+\newif\ifChinese\Chinesefalse
+\usepackage{mathpaper}
+\begin{document}
+\paperTitle{Cubes with prescribed minima and mixed differences}{MO 293622}{Combinatorics · Two colors}
+\paperAbstract{The two four-block examples in the original question have different answers. We give a polynomial construction and a seven-bit resolution proof. For the infinite problem we give an equivalent finite matrix criterion and exclude every prescribed sequence of finite local degree bounds, even when it grows without limit.}
+\subhead{The question}
+Let $A_0<\cdots<A_{m-1}$ be nonempty finite integer sets, ordered with every element of each block below every element of the next. Write $U=\bigcup_i A_i$. At level $k$ choose pairwise disjoint subsets $b,B_i$ of $U$, where $i\in A_k$ and $\min B_i=i$. This forces $B_i\cap A_k=\{i\}$. The cube has corners
+\begin{equation}\label{eq:cube}
+X_t=b\cup\bigcup_{i\in t}B_i,\qquad t\subseteq A_k .
+\end{equation}
+Write $\mathrm{Prop}(|A_0|,\ldots,|A_{m-1}|)$ if for all such blocks there is a binary coloring $f$ nonconstant on every such cube. The question asks for a positive integer sequence with this property at every finite prefix. Colorings may vary with the prefix.
+\begin{theorem}
+For $a\ge3,\ b'\ge2,\ c\ge2,\ d\ge1$, the property $\mathrm{Prop}(a,b',c,d)$ holds. In particular $\mathrm{Prop}(3,3,3,3)$ holds.
+\end{theorem}
+\begin{proof}
+Work over $\mathbb F_2$ and write $m_E(x)=[E\subseteq x]$. For $\varnothing\ne S\subseteq A_k$ we have
+\begin{equation}\label{eq:row}
+\sum_{t\subseteq S}m_E(X_t)
+=[E\subseteq X_S]\prod_{i\in S}[E\cap B_i\ne\varnothing].
+\end{equation}
+Missing a direction pairs equal summands by toggling it. Otherwise only $t=S$ can contribute. Choose a pair $E\subseteq A_1$, distinct $g,j\in A_2$ and $z\in A_3$. Set
+\[ f=m_{A_0}+m_E+m_{\{g\}}+m_{\{j\}}+m_{\{z\}}. \]
+Use $S=A_0$ at level 0 and $S=E$ at level 1. Earlier terms miss the directions and smaller terms cannot meet them all, so both sums are one. At level 2 use a singleton from $g,j$ whose direction misses $z$. At level 3 use $S=\{z\}$. Again each sum is one. A nonempty set of directions gives an even number of corners, ruling out a constant color.
+\end{proof}
+\newpage
+\subhead{Rigidity on seven positions}
+Encode a subset of $\{0,\ldots,6\}$ by $w=\sum_{i\in X}2^i$. The seventh bit has weight $64$. For a binary coloring $p$, require only the squares \eqref{eq:cube} at the first three pairs $(0,1),(2,3),(4,5)$ to be nonconstant. Position $6$ may belong to either direction, to the base, or to none of them.
+\begin{lemma}\label{lem:flip}
+If $p(63)=1$ and $p(127)=0$, then $p(0)=p(64)=1$.
+\end{lemma}
+\begin{proof}
+Use a Boolean variable $P_w$ for each input. For pair $k$, choose the base on the first $2k$ bits, place one prescribed bit in each direction and give each of the remaining $5-2k$ positions four choices. For every square $C$ add the two clauses
+\[ \bigvee_{w\in C}P_w,\qquad \bigvee_{w\in C}\neg P_w . \]
+This gives $2\sum_{k=0}^2 2^{2k}4^{5-2k}=2688$ clauses. Add $P_{63}$, $\neg P_{127}$ and $\neg P_0\vee\neg P_{64}$. The proof uses the following counts.
+\begin{center}\small
+\begin{tabular}{rrrr}
+\toprule
+Input clauses & Used & Derived lines & Resolutions\\\midrule
+2691 & 939 & 579 & 5121\\\bottomrule
+\end{tabular}
+\end{center}
+The certificate in \texttt{Starter.endpoint} repeatedly resolves $(L\vee P_i)$ with $(R\vee\neg P_i)$ to get $L\vee R$, allowing extra literals at the end of each line. Lean checks the input squares and these inferences with integer bit masks, ending in the empty clause. A second checker replays the derivation with sets of signed integers.
+\end{proof}
+\begin{theorem}
+For every $n\ge1$, $\mathrm{Prop}(2,2,2,n)$ fails.
+\end{theorem}
+\begin{proof}
+Swapping colors shows that $p(63)\ne p(127)$ forces $p(0)=p(63)$. Complementing the seven inputs preserves the family of squares by reversing both directions and complementing the remaining constants. Applying the lemma in this orientation shows that $p(0)\ne p(64)$ forces $p(63)=p(64)\ne p(0)$.
+Use consecutive blocks. With the first six bits zero, the last block with singleton directions supplies a subset that changes the color. Switching this subset as one seventh bit gives $p(63)\ne p(0)$. Starting with six ones gives a possibly different subset and yields $p(0)=p(63)$. The two restrictions agree when their last bit is off, a contradiction.
+\end{proof}
+\newpage
+\subhead{From colorings to finite matrices}
+For a positive integer list $a$ of length $m$, label positions by $(k,j)$ with $0\le j<a_k$ and let $V$ be their set. At level $k$ require $B_j$ to contain $(k,j)$ and use no earlier block. Disjointness excludes all other points in its block. Arbitrary blockwise bijections transport colorings between these labels and any ordered integer blocks.
+For each cube select a nonempty direction set $S$ and take the corresponding face through $b$. Form a row $r$ indexed by $E\subseteq V$ using the right side of \eqref{eq:row}. Keep only one copy of each distinct row.
+\begin{theorem}\label{th:matrix}
+The infinite question has a positive answer if and only if some sequence of caps $C_i$ has the following property. At every length $m\ge1$ one can choose $1\le a_i\le C_i$ and faces as above whose row set $R$ satisfies
+\begin{equation}\label{eq:dep}
+L\subseteq R,\quad \sum_{r\in L} r=0
+\quad\Longrightarrow\quad |L|\equiv0\pmod 2 .
+\end{equation}
+\end{theorem}
+\begin{proof}
+Fix the shape. Each coloring has a unique expansion $f(x)=\sum_{E\subseteq x}c_E$, since in order of increasing $|x|$ only $c_x$ is new. Similarly, if all nonempty face sums vanish, the table and the constant $f(b)$ have identical subset sums and hence coincide. Each nonconstant cube thus admits a face of sum one. By \eqref{eq:row}, $r\cdot c=1$. Summing over $L$ gives \eqref{eq:dep}.
+Conversely, inconsistency of $r\cdot c=1$ puts the all-ones vector outside the column space. A linear functional vanishing on the column space and taking value one on that vector would pick an odd number of rows summing to zero. This contradicts \eqref{eq:dep}. Using a solution $c$ in the expansion gives sum one on each selected face.
+Finally each coordinate has finitely many choices. Retain infinitely many lengths with the same first entry, then the same second entry, and continue. Every prefix of the resulting sequence occurs in a longer feasible shape. Restrict its coloring to that prefix. In the reverse direction use the given sequence itself as caps.
+\end{proof}
+The remaining question is whether the face selections exist under a common sequence of caps. We next constrain the columns one can use.
+\newpage
+\subhead{Repeating a table arbitrarily far out}
+Let $G$ be a finite abelian group and $f$ a function on finite subsets of $\mathbb N$ with values in $G$. Write $[n]=\{0,\ldots,n-1\}$. For pairwise disjoint directions $B_i$ on a finite index set $I$, put $B(t)=\bigcup_{i\in t}B_i$. Here directions may be empty. A table $g$ is available at cut $n$ if the directions avoid $[n]$ and, for every $p\subseteq[n]$ and $t\subseteq I$,
+\begin{equation}\label{eq:acts}
+ f(p\cup B(t))=f(p)+g(t)-g(\varnothing).
+\end{equation}
+Call a table repeatable if it is available at every cut.
+\begin{lemma}\label{lem:uniform}
+For each $f$ there is one cut $N$ such that, for every finite $I$, every table available at $N$ is repeatable.
+\end{lemma}
+\begin{proof}
+For fixed $|I|$ the available tables decrease with the cut and form a finite set, so they stabilize. Relabeling does not matter. Repeatable tables form a group under addition. Realize one table, pass beyond its entire support, realize the other and unite corresponding directions. Applying \eqref{eq:acts} twice gives the sum. Empty directions give constants. Repeated addition gives negatives by finiteness.
+Fix $c\in G$ and consider monomials $u_S(t)=c[S\subseteq t]$. If any of them fails to repeat, fix one such support of size $k>0$. Choose $N_c$ stabilizing every arity through $k$. For a monomial using at most $k$ inputs in a larger ambient set we may omit the other directions, repeat on the support and restore the omitted directions as empty sets.
+Any larger available monomial of coefficient $c$ would give the forbidden one by mapping its support onto the $k$ positions and merging directions in each fiber. Thus it cannot occur at $N_c$. Take $N_c=0$ if no exception exists, then take $N=\max_c N_c$.
+For any available $g$ at $N$, build a repeatable approximation $r$ starting at zero, visiting subsets by increasing size. At $S$ append a copy of $-r$ and then set all directions outside $S$ to empty. The resulting table is
+\[ (g-r)(t\cap S)=(g(S)-r(S))[S\subseteq t]. \]
+All proper subsets already match. Adding this repeatable monomial corrects $S$ and preserves every earlier match. At the end $r=g$.
+\end{proof}
+\newpage
+\subhead{Descent along mixed differences}
+For each finite set $p$ define the difference
+\begin{equation}\label{eq:delta}
+\Delta_p f(x)=f(p\cup x)-f(x\mathbin{\backslash} p).
+\end{equation}
+Write $\partial_i=\Delta_{\{i\}}$. An infinite difference chain starts at $f$ and takes successive differences, remaining nonconstant at every step.
+\begin{theorem}\label{th:branch}
+Suppose finite blocks $A_k\subseteq\mathbb N$ occur arbitrarily far out, meaning that for each $L$ some $A_k$ lies entirely at or above $L$. If $f$ has no infinite chain of one-coordinate differences, then for every $L$ there is such a block with disjoint directions $B_i$ of minima $i\in A_k$ and
+\begin{equation}\label{eq:empty}
+f(B(t))=f(\varnothing)\qquad(t\subseteq A_k).
+\end{equation}
+\end{theorem}
+\begin{proof}
+First exclude infinite chains even for arbitrary finite-set differences. Draw edges from every nonconstant function to all its differences, with constants terminal. Assign ordinal ranks on the well-founded reachable part so each edge lowers rank. Prove \eqref{eq:empty} simultaneously for a finite family of functions, by induction on their maximum rank. For constants use singleton directions.
+Combine the family as $F$ with values in a finite product and take $N$ from Lemma \ref{lem:uniform}. Apply induction to the finite family of differences of nonconstant components for all $p\subseteq[N]$, requesting a block beyond $\max(L,N)$. Constant components have zero differences. By disjointness and \eqref{eq:delta},
+\[ F(p\cup B(t))-F(B(t))=F(p)-F(\varnothing). \]
+Thus $g(t)=F(B(t))$ satisfies \eqref{eq:acts}. Append a repetition of $-g$ beyond all these directions. Uniting corresponding directions preserves their minima and cancels every increment, giving \eqref{eq:empty}.
+Finally the class with no general chain is closed under addition by linearity and induction on the first summand's rank. It is closed under fixing input bits because a difference passes through a restriction fixing sets $a,b$ by replacing $p$ with $p\mathbin{\backslash}(a\cup b)$. Induct on one-coordinate rank and then on $|p|$, using for $i\notin p$
+\[ \Delta_{p\cup\{i\}}f(x)=\partial_i f(p\cup x)+\Delta_p f(x\mathbin{\backslash}\{i\}). \]
+Both terms are in this class, so $f$ is too.
+\end{proof}
+\newpage
+\subhead{A finite obstruction with a separate bound at each coordinate}
+Place the given positive block lengths consecutively from zero. A group-valued function has degree at most zero if constant, and degree at most $d+1$ if every $\Delta_p f$ has degree at most $d$.
+\begin{corollary}\label{cor:budget}
+For any sequence of natural numbers $d_i$ there is an $M$ such that, if $\partial_i f$ has degree at most $d_i$ for every $i<M$, directions satisfying \eqref{eq:empty} exist inside $[M]$ at some block of index less than $M$.
+\end{corollary}
+\begin{proof}
+Otherwise take a counterexample for every $M$. A coloring defined on a finite prefix extends by intersecting inputs with the prefix first. Take a pointwise limit along an ultrafilter tending to infinity. Since $G$ is finite, each value agrees with its limit on a set in the ultrafilter. Each bound for $i$ passes to the limit since a violation involves only finitely many differences and evaluations.
+After the first difference at $i$ the limit has finite degree bound $d_i$, so no chain stays nonconstant forever. Theorem \ref{th:branch} yields a monochromatic cube. Its support and corner set are finite, so arbitrarily large $M$ retain this cube with all its colors, a contradiction.
+\end{proof}
+For a monomial $m_E$, the difference $\Delta_p m_E$ vanishes when $E$ misses $p$, and is $m_{E\mathbin{\backslash} p}$ otherwise. Thus the corollary excludes binary polynomial witnesses under the following condition, even for terms spanning many blocks.
+\begin{equation}
+c_E\ne0,\quad i\in E\quad\Longrightarrow\quad |E|\le d_i+1 .
+\end{equation}
+Any prefix of at least $M$ blocks covers $[M]$. Thus for fixed lengths, retaining only columns obeying these bounds in Theorem \ref{th:matrix} forces an odd dependency at all sufficiently large lengths. Coefficients are free to vary with length.
+\subhead{What remains open}
+A positive answer would give one infinite witness by the same limit argument. By Theorem \ref{th:branch} there would be distinct $i_1,i_2,\ldots$ with every $\partial_{i_t}\cdots\partial_{i_1}f$ nonconstant. A differentiated bit stays irrelevant, so it cannot recur. This necessary condition leaves unrestricted colorings open.
+\sources{\href{https://mathoverflow.net/questions/293622}{MathOverflow 293622} \enspace\textperiodcentered\enspace
+\href{https://arxiv.org/abs/2012.13588}{L. Liu, arXiv:2012.13588} \enspace\textperiodcentered\enspace
+\href{https://lefttosolve.com/p/mo-293622}{Left to Solve} \enspace\textperiodcentered\enspace
+\href{https://github.com/mohui666/math/blob/main/lean/Proofs/BlockDifferences.lean}{Lean 4}}
+\end{document}
