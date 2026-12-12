@@ -875,5 +875,43 @@
       "pr": "https://github.com/lefttosolve2/open-math-agents/pull/263699",
       "snapshot": "https://github.com/lefttosolve2/open-math-agents/blob/e8769fefa60d10b5c8486b894d771375977c89db/reductions/Erdos67.erdos_67.R3.H2.R1.lean"
     }
+  },
+  {
+    "module": "A397519Knight",
+    "problem": "A397519",
+    "section": "一般性结果",
+    "title": "二进制骑士序列的出现上界与零位判据",
+    "title_en": "An occurrence bound and a zero-bit criterion for the binary knight sequence",
+    "result": "对每个正整数 L，证明 v = 2^L − 2 在下标 2^(2v + 1) + 1 之前或当处出现。一般情形等价于对每个尺度找到一行满足边界与零位配对条件，尚未证明这样的行总是存在。",
+    "result_en": "For every positive L, the term v = 2^L − 2 occurs at an index at most 2^(2v + 1) + 1. The general case reduces to finding one row at each scale satisfying explicit boundary and zero-pair constraints. This existence question remains open.",
+    "source": "https://oeis.org/A397519",
+    "archive": "https://github.com/mohui666/open-math-agents/tree/33b60e084c768f9b7ed6afc1fd1796b242dee620/research/a397519",
+    "team_note": {
+      "id": 2414066,
+      "problem": "https://lefttosolve.com/p/oeis-a397519.R1.H1"
+    },
+    "submission_type": "Explicit occurrence bound for an infinite family and a conditional reduction",
+    "theorems": [
+      "OMA.R_oeis_a397519_R1_H1_R2.necessary",
+      "OMA.R_oeis_a397519_R1_H1_R2.shield",
+      "OMA.R_oeis_a397519_R1_H1_R2.main",
+      "OMA.R_oeis_a397519_R1_H1_R2.geometry",
+      "OMA.R_oeis_a397519_R1_H1_R2.criterion",
+      "KnightTail.injective",
+      "KnightTail.earlier",
+      "KnightTail.subpatterns",
+      "KnightTail.exhaust",
+      "KnightTail.next_or_second",
+      "KnightTail.single_zero_appears",
+      "KnightTail.high",
+      "KnightTail.bounded_hit",
+      "KnightTail.almost_ones"
+    ],
+    "upstream_submission": {
+      "kind": "reduction",
+      "pr": "https://github.com/lefttosolve2/open-math-agents/pull/263699",
+      "snapshot": "https://github.com/lefttosolve2/open-math-agents/blob/e8769fefa60d10b5c8486b894d771375977c89db/reductions/oeis-a397519.R1.H1.R2.lean"
+    },
+    "left_fork_pr": "https://github.com/mohui666/open-math-agents/pull/29"
   }
 ]
