@@ -1,0 +1,77 @@
+\documentclass[11pt]{article}
+\newif\ifChinese\Chinesefalse
+\usepackage{mathpaper}
+\begin{document}
+\paperTitle{An occurrence bound and a zero-bit criterion for the binary knight sequence}{OEIS A397519}{Combinatorial number theory · Greedy sequences}
+\paperAbstract{Every number of the form $2^L-2$ occurs in the binary knight sequence. Two candidate rows after each all-ones row give an explicit bound on the first occurrence. For the general problem we replace arbitrarily late compatibility by a pair condition on the zeros of one row at each scale.}
+
+\subhead{Starting from rows of ones}
+Let $Z(v)$ be the positions of the displayed zeros of a nonnegative integer $v$ in binary. The rightmost column is $0$, leading zeros are absent, and $Z(0)=\{0\}$. In row $n$, starting at $n=0$, choose the least unused nonnegative integer $a_n$ whose zeros are free from attack by zeros in earlier rows. A knight attacks at row and column distances $(1,2)$ or $(2,1)$. There is always a choice since every $2^i-1$ with $i\ge1$ has no displayed zeros.
+
+\begin{lemma}\label{lem:free}
+If $Z(a_r)=\varnothing$, then in at least one of rows $r+1$ and $r+2$, column $0$ is free from attack by earlier rows.
+\end{lemma}
+\begin{proof}
+If column $0$ in row $r+1$ is attacked, the attacker must be in column $1$ of row $r-1$, so $r\ge1$. It also attacks column $2$ in row $r+1$, precluding a zero there. Thus column $0$ in row $r+2$ is safe from row $r+1$ as well as from row $r$.
+\end{proof}
+
+\begin{theorem}\label{thm:bound}
+If $Z(v)\subseteq\{0\}$, then
+\begin{equation}\label{eq:bound}
+ \exists n\le 2^{2v+1}+1,\qquad a_n=v.
+\end{equation}
+This holds in particular for every $v=2^L-2$ with $L\ge1$.
+\end{theorem}
+\begin{proof}
+Put $m=2v+1$. The $2^m+1$ distinct values at indices $0$ through $2^m$ include some $a_t\ge 2^m$. For every $1\le i\le m$, the number $2^i-1$ has already appeared in a row $r_i<t$. Otherwise it would have been a smaller available choice in row $t$.
+
+By Lemma \ref{lem:free}, choose $s_i\in\{r_i+1,r_i+2\}$ with column $0$ safe. Then $s_i\le 2^m+1$. Suppose $v$ has not appeared through this bound. At each $s_i$ the value $v$ is available but not chosen, so $a_{s_i}<v$. Consider the map
+\[
+ i\longmapsto (a_{s_i},s_i-r_i-1).
+\]
+The first coordinate recovers $s_i$ by distinctness, and the second then recovers $r_i$, hence $i$. This injects $2v+1$ elements into a set of size at most $2v$, a contradiction. The only possible zero of $2^L-2$ is in column $0$, including when $L=1$.
+\end{proof}
+
+\newpage
+\subhead{From compatibility to pairs of zero positions}
+Call a number compatible with a row if it passes the attack test there, even if it has appeared before. The first hypothesis of the registered reduction is the property $(P)$ given by
+\begin{equation}\label{eq:late}
+ \forall k,N\ge0\ \exists n\ge N,\qquad 2^k\text{ is compatible with row } n.
+\end{equation}
+This suffices for every nonnegative integer to occur. Given $v$, take $k$ so that $Z(v)\subseteq\{0,\ldots,k-1\}$. If $v$ never occurred, \eqref{eq:late} would give infinitely many distinct rows with values below $v$, contradicting distinctness.
+
+\begin{lemma}\label{lem:cover}
+Let $Z\subseteq\mathbb N_0$ and $d\ge1$. Require that for each $j<K$ and each $i\ge0$ with $|i-j|=d$, there exists $u\in Z$ with $|i-u|=d$. This holds precisely when
+\begin{equation}\label{eq:cover}
+\begin{aligned}
+ &j<K,\ d\le j<2d &&\Longrightarrow\quad j\in Z,\\
+ &j<K &&\Longrightarrow\quad j\in Z\ \text{or}\ j+2d\in Z .
+\end{aligned}
+\end{equation}
+\end{lemma}
+\begin{proof}
+Taking $i=j+d$ leaves just $j$ and $j+2d$ as candidates. If $d\le j<2d$, taking $i=j-d$ leaves only $j$ because $j-2d<0$. Conversely, the second condition handles $i$ on the right. For $i$ on the left, use the first condition if $j<2d$, and the second at $j-2d$ otherwise.
+\end{proof}
+
+\begin{theorem}\label{thm:criterion}
+Property $(P)$ is equivalent to the existence, for each $K\ge0$, of one row $n$ whose zero set $Z=Z(a_n)$ satisfies
+\begin{equation}\label{eq:pairs}
+ \{1,2,3\}\subseteq Z,\qquad
+ Z\cap\{j,j+2\}\ne\varnothing,\quad
+ Z\cap\{j,j+4\}\ne\varnothing\quad(0\le j<K).
+\end{equation}
+\end{theorem}
+\begin{proof}
+Under $(P)$ the number $2^{K+4}$ occurs. Every column below $K+4$ in this row is a zero, giving \eqref{eq:pairs}.
+
+Conversely, fix $k,N$. Let $B$ be the highest column displayed in the first $N$ rows, with default $0$. Take $K=\max(k,B)+2$ and a witness $n$ for \eqref{eq:pairs}. The first pair at $j=B+1$ forces a zero above $B$, so $n\ge N$.
+
+Suppose a zero in a preceding row attacks some $j<K$. According to the row distance, take $d=2$ or $d=1$. Condition \eqref{eq:pairs} implies \eqref{eq:cover}, so by Lemma \ref{lem:cover} the attacker also attacks an actual zero in row $n$. This contradicts the construction. All columns $j<k$ are therefore safe, proving \eqref{eq:late}.
+\end{proof}
+
+The criterion permits ones in some low positions, for instance column $0$. Finding such a row at every scale remains open.
+
+\sources{\href{https://oeis.org/A397519}{OEIS A397519}\enspace\textperiodcentered\enspace
+\href{https://lefttosolve.com/p/oeis-a397519.R1.H1}{Registered step}\enspace\textperiodcentered\enspace
+\href{https://github.com/mohui666/math/blob/main/lean/Proofs/A397519Knight.lean}{Lean proof}}
+\end{document}
